@@ -33,7 +33,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
           <Header menuItems={menuItems} />
-          {children}
+          <div className="bg-light text-dark">
+            {children}
+          </div>
       </body>
     </html>
   );
