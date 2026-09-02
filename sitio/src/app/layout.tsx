@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Container from "react-bootstrap/Container";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./globals.scss";
+import Header from "../components/header";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -20,12 +21,20 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const menuItems = [
+    { name: "Quienes somos", href: "/" },
+    { name: "Exhibiciones", href: "/exhibiciones" },
+    { name: "Eventos", href: "/eventos" },
+    { name: "Recursos educativos", href: "/recursos" },
+    { name: "Visitar y contactar", href: "/visitar" },
+  ];
   return (
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+          <Header menuItems={menuItems} />
           {children}
       </body>
     </html>
