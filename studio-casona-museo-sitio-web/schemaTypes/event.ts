@@ -12,33 +12,24 @@ export const event = defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
-      name: 'slug',
-      title: 'Slug',
-      type: 'slug',
-      options: { source: 'title' },
-      validation: (Rule) => Rule.required(),
+      name: 'image',
+      title: 'Image',
+      type: 'image',
+      options: {
+        hotspot: true,
+      },
     }),
     defineField({
       name: 'description',
       title: 'Description',
-      type: 'string',
+      type: 'array',
+      of: [defineArrayMember({ type: 'block' })],
     }),
     defineField({
       name: 'date',
       title: 'Event Date',
       type: 'datetime',
       validation: (Rule) => Rule.required(),
-    }),
-    defineField({
-      name: 'location',
-      title: 'Location',
-      type: 'string',
-    }),
-    defineField({
-      name: 'body',
-      title: 'Body',
-      type: 'array',
-      of: [defineArrayMember({ type: 'block' })],
     }),
   ],
 })

@@ -1,12 +1,22 @@
 import { PortableText, defineQuery, type SanityDocument } from "next-sanity";
 import { notFound } from "next/navigation";
-import { client } from "@/sanity/client";
+import Image from "next/image";
+import { client, urlFor } from "@/src/sanity/client";
 
 const EVENT_QUERY = defineQuery(
-  `*[_type == "event" && slug.current == $slug][0]{ _id, title, date, location, description, body }`
+  `*[_type == "event" && defined(title)]{ _id, title, date, description, body, image }`
 );
 
 const options = { next: { revalidate: 30 } };
+
+const titleToSlug = (title: string) => {
+  return title
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)+/g, "");
+};
 
 export default async function EventPage({
   params,
@@ -14,10 +24,13 @@ export default async function EventPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const event = await client.fetch<SanityDocument | null>(
+  const events = await client.fetch<SanityDocument[]>(
     EVENT_QUERY,
-    { slug },
+    {},
     options
+  );
+  const event = events.find(
+    (candidate) => titleToSlug(candidate.title as string) === slug
   );
 
   if (!event) return notFound();
@@ -28,9 +41,20 @@ export default async function EventPage({
       <p className="text-gray-600 mb-4">
         {new Date(event.date as string).toLocaleDateString()}
       </p>
+      {event.image && (
+        <Image
+          src={urlFor(event.image).width(1200).height(675).url()}
+          alt={event.title as string}
+          width={1200}
+          height={675}
+          className="w-full h-auto mb-6"
+        />
+      )}
       {event.location && <p className="text-gray-700 mb-6">{event.location}</p>}
       {event.description && (
-        <p className="text-lg mb-6">{event.description}</p>
+        <div className="text-lg mb-6">
+          <PortableText value={event.description} />
+        </div>
       )}
       {Array.isArray(event.body) && <PortableText value={event.body} />}
     </article>
