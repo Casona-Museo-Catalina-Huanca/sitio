@@ -1,10 +1,13 @@
 @import "tailwindcss";
 
-$primary: #d94a62;
+$success: rgb(64, 136, 64);
 $danger: #9861cf;
 $warning: #69acdc;
-$secondary: #dda366;
-$light: #fff2d9;
+$primary: #c48542;
+$secondary: #6c6e70;
+$light: #fff4ec;
+$dark: #442d1e;
+$info: #d94a62;
 
 @import "bootstrap/scss/bootstrap";
 
@@ -24,6 +27,10 @@ $light: #fff2d9;
     --foreground: #ededed;
   }
 }
+
+// h1, h2, h3, h4, h5, h6 {
+//   font-family: "Libre Baskerville", "Merriweather", "Cormorant Garamond", serif;
+// }
 
 body {
   background: var(--background);
