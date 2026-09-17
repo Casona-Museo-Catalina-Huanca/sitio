@@ -6,7 +6,7 @@ export default function Header({ menuItems }: HeaderProps) {
     const pathname = usePathname();
     const isActive = (href: string) => pathname === href;
     return (
-        <div className="bg-dark px-5 pt-3 text-light">
+        <div className="bg-dark px-3 pt-3 text-light">
             <div className="fs-1 font-bold flex flex-column gap-0">
                 <h1>Casona Museo Catalina Huanca</h1>
             </div>
@@ -14,7 +14,7 @@ export default function Header({ menuItems }: HeaderProps) {
                 {menuItems.map((item) => (
                     <div key={item.href} className={`px-3 py-2 ${isActive(item.href) ? "bg-light" : ""}`}>
                         <Link href={item.href} className={`text-decoration-none ${isActive(item.href) ? "text-dark" : "text-light"}`}>
-                            {item.name.toLocaleUpperCase()}
+                            {item.name}
                         </Link>
                     </div>
                 ))}
