@@ -9,6 +9,15 @@ $light: #fff4ec;
 $dark: #442d1e;
 $info: #d94a62;
 
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+$custom-colors: (
+  "primary2": #ecd4ba
+);
+
+// Merge custom colors with existing theme colors
+$theme-colors: map-merge($theme-colors, $custom-colors);
+
 @import "bootstrap/scss/bootstrap";
 
 :root {
