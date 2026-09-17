@@ -2,18 +2,24 @@ import { defineArrayMember, defineField, defineType } from 'sanity'
 
 export const event = defineType({
   name: 'event',
-  title: 'Event',
+  title: 'Evento',
   type: 'document',
   fields: [
     defineField({
       name: 'title',
-      title: 'Title',
+      title: 'Título',
       type: 'string',
       validation: (Rule) => Rule.required(),
     }),
     defineField({
+      name: 'date',
+      title: 'Fecha del evento',
+      type: 'datetime',
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
       name: 'image',
-      title: 'Image',
+      title: 'Imagen',
       type: 'image',
       options: {
         hotspot: true,
@@ -21,15 +27,9 @@ export const event = defineType({
     }),
     defineField({
       name: 'description',
-      title: 'Description',
+      title: 'Descripción',
       type: 'array',
       of: [defineArrayMember({ type: 'block' })],
-    }),
-    defineField({
-      name: 'date',
-      title: 'Event Date',
-      type: 'datetime',
-      validation: (Rule) => Rule.required(),
     }),
   ],
 })
