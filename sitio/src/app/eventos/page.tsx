@@ -27,7 +27,7 @@ export default async function EventsPage() {
       <h1 className="text-4xl font-bold mb-8">Events</h1>
       <ul className="space-y-4">
         {events.map((event) => (
-          <li key={event._id} className="p-4 border rounded">
+          <li key={event._id} className="p-4 border border-light">
             {event.image && (
               <Image
                 src={urlFor(event.image).width(640).height(360).url()}
