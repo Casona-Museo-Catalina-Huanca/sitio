@@ -14,7 +14,7 @@ export default async function EventsPage() {
 
   return (
     <div className="p-3 d-flex flex-column gap-3">
-      <h5 className="mb-3">EVENTOS</h5>
+      <h5>EVENTOS</h5>
       {events.map(event => (
         <div key={event._id} className="d-flex bg-primary2">
           {event.image ? (
