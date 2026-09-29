@@ -22,10 +22,9 @@
   },
   "NoticiasPage": {
     "heading": "NOTICIAS",
-    "upcomingHeading": "PRÓXIMOS EVENTOS",
     "eventDate": "Fecha del evento: {date}",
-    "publishedAt": "Publicado el {date}",
-    "defaultImageAlt": "Imagen predeterminada de noticia"
+    "tagEvent": "Evento",
+    "tagNews": "Noticia"
   },
   "ExhibicionesPage": {
     "heading": "EXHIBICIONES"

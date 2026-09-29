@@ -7,12 +7,12 @@ $primary: #c48542;
 $secondary: #6c6e70;
 $light: #fff4ec;
 $dark: #442d1e;
-$info: #d94a62;
+$info: #f08b9c;
 
 @import "bootstrap/scss/functions";
 @import "bootstrap/scss/variables";
 $custom-colors: (
-  "primary2": #ecd4ba
+  "primary2": #eec59a
 );
 
 // Merge custom colors with existing theme colors

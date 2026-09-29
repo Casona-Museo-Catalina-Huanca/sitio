@@ -46,7 +46,7 @@ The Sanity Studio schema is the source of truth for content shape. Content types
 - Portable Text fields (`description`/`body`/`content` in the schemas) are rendered with `<PortableText value={...} />`.
 - Sanity images are resolved through `urlFor(...)` and rendered via `next/image`.
 
-The `noticia` type is a news/blog post that can optionally announce an event: `publishedAt` (required, defaults to now) is the post date, and `eventDate` (optional) is set only when the post is about an event. `noticias/page.tsx` shows upcoming events (`eventDate >= now()`) in their own section at the top, and everything else in a feed sorted by `publishedAt`. The old `/eventos` URLs redirect to `/noticias` via `redirects()` in `sitio/next.config.ts`.
+The `noticia` type is a news/blog post that can optionally announce an event: `publishedAt` (required, defaults to now) is the post date, and `eventDate` (optional) is set only when the post is about an event. `noticias/page.tsx` shows news and events together in a single feed sorted by `publishedAt` and grouped by month; event posts get an "Evento" badge and show their event date instead of the publish date. The old `/eventos` URLs redirect to `/noticias` via `redirects()` in `sitio/next.config.ts`.
 
 Of the route pages, only `noticias` is wired up to Sanity end-to-end; `exhibiciones`, `recursos`, and `visitar` are static placeholder stubs pending the same treatment (there's a corresponding `exhibition` schema already defined in the Studio, unused so far by any page).
 
@@ -71,3 +71,5 @@ There is no per-component `.d.ts` convention yet — all custom prop types are a
 UI is built with `react-bootstrap` components and Bootstrap utility classes, not Tailwind, despite Tailwind being present in the toolchain. `sitio/src/app/globals.scss` imports Bootstrap's SCSS source and overrides its theme color variables (`$primary`, `$secondary`, `$light`, `$dark`, etc.) plus adds a custom `primary2` theme color merged into `$theme-colors` — this is where brand colors are defined, not as CSS custom properties. The Tailwind import and `@theme inline`/`--background`/`--foreground` block are leftover create-next-app scaffolding, only used for the light/dark background/foreground CSS variables.
 
 Headers on information pages are always h5, and text is always div. Never use larger headers except for the main site title. Always left-align text, never center it. Use Bootstrap utility classes for spacing, alignment, and typography rather than custom CSS.
+
+Text is never bold (no `fw-bold`, `<strong>`, or `<b>`). Headers are always uppercase. Text must always contrast with its background: dark text on a light background, or light text on a dark background.

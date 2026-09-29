@@ -9,20 +9,18 @@ export default function Header({ menuItems }: HeaderProps) {
     const isActive = (href: string) => pathname === href;
     return (
         <div className="bg-dark px-3 pt-3 text-light">
-            <div className="d-flex space-between align-items-start">
+            <div className="d-flex justify-content-between align-items-start">
                 <h1>{t("siteTitle")}</h1>
                 <LanguageSwitcher />
             </div>
-            <div className="d-flex mt-2 align-items-end space-between">
-                <div className="d-flex align-items-end space-between">
-                    {menuItems.map((item) => (
-                        <div key={item.href} className={`px-3 py-2 ${isActive(item.href) ? "bg-light" : ""}`}>
-                            <Link href={item.href} className={`text-decoration-none ${isActive(item.href) ? "text-dark" : "text-light"}`}>
-                                {item.name}
-                            </Link>
-                        </div>
-                    ))}
-                </div>
+            <div className="d-flex mt-2 align-items-end">
+                {menuItems.map((item) => (
+                    <div key={item.href} className={`px-3 py-2 ${isActive(item.href) ? "bg-light" : ""}`}>
+                        <Link href={item.href} className={`text-decoration-none ${isActive(item.href) ? "text-dark" : "text-light"}`}>
+                            {item.name}
+                        </Link>
+                    </div>
+                ))}
             </div>
         </div>
     )
