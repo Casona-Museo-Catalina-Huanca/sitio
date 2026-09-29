@@ -1,0 +1,47 @@
+{
+  "Metadata": {
+    "title": "Museo Catalina Huanca",
+    "description": "TODO: Museo Catalina Huanca: una casona llena de vida y arte a pocos minutos del centro de Huancayo. Áreas para eventos sociales y culturales, hospedaje y comida andina."
+  },
+  "Nav": {
+    "home": "TODO: Quienes somos",
+    "exhibitions": "TODO: Exhibiciones",
+    "events": "TODO: Eventos",
+    "resources": "TODO: Recursos educativos",
+    "visit": "TODO: Visitar y contactarnos"
+  },
+  "Header": {
+    "siteTitle": "Museo Catalina Huanca"
+  },
+  "HomePage": {
+    "imageAlt": "TODO: Casona Museo",
+    "welcomeHeading": "TODO: BIENVENIDOS",
+    "welcomeBody": "TODO: Una casona llena de vida y arte a pocos minutos del centro de Huancayo. Áreas para eventos sociales y culturales. Hospedaje y comida andina.",
+    "zoraidaHeading": "ZORAIDA",
+    "zoraidaBody": "TODO: La dueña de la casona. Es su proyecto de pasión a lo largo de su vida."
+  },
+  "EventsPage": {
+    "heading": "TODO: EVENTOS",
+    "defaultImageAlt": "TODO: Evento predeterminado"
+  },
+  "ExhibicionesPage": {
+    "heading": "TODO: EXHIBICIONES"
+  },
+  "RecursosPage": {
+    "heading": "TODO: RECURSOS EDUCATIVOS"
+  },
+  "VisitarPage": {
+    "heading": "TODO: VISITAR Y CONTACTARNOS",
+    "hoursHeading": "TODO: HORARIO DE VISITA",
+    "hoursBody": "TODO: agregar horario de atención",
+    "locationHeading": "TODO: UBICACIÓN",
+    "locationBody": "TODO: agregar dirección",
+    "contactHeading": "TODO: CONTÁCTANOS",
+    "contactBody": "TODO: agregar teléfono y correo electrónico"
+  },
+  "LanguageSwitcher": {
+    "es": "Español",
+    "wl": "Wanka limay",
+    "en": "English"
+  }
+}

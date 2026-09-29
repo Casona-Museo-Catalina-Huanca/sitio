@@ -4,12 +4,25 @@ export const exhibition = defineType({
   name: 'exhibition',
   title: 'Exhibition',
   type: 'document',
+  fieldsets: [
+    {
+      name: 'translations',
+      title: 'English translation (optional)',
+      options: { collapsible: true, collapsed: true },
+    },
+  ],
   fields: [
     defineField({
       name: 'title',
       title: 'Title',
       type: 'string',
       validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'titleEn',
+      title: 'Title (English)',
+      type: 'string',
+      fieldset: 'translations',
     }),
     defineField({
       name: 'slug',
@@ -22,6 +35,12 @@ export const exhibition = defineType({
       name: 'description',
       title: 'Description',
       type: 'string',
+    }),
+    defineField({
+      name: 'descriptionEn',
+      title: 'Description (English)',
+      type: 'string',
+      fieldset: 'translations',
     }),
     defineField({
       name: 'startDate',
@@ -39,6 +58,13 @@ export const exhibition = defineType({
       title: 'Body',
       type: 'array',
       of: [defineArrayMember({ type: 'block' })],
+    }),
+    defineField({
+      name: 'bodyEn',
+      title: 'Body (English)',
+      type: 'array',
+      of: [defineArrayMember({ type: 'block' })],
+      fieldset: 'translations',
     }),
   ],
 })

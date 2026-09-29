@@ -2,43 +2,54 @@ import { defineArrayMember, defineField, defineType } from 'sanity'
 
 export const event = defineType({
   name: 'event',
-  title: 'Event',
+  title: 'Evento',
   type: 'document',
+  fieldsets: [
+    {
+      name: 'translations',
+      title: 'Traducción al inglés (opcional)',
+      options: { collapsible: true, collapsed: true },
+    },
+  ],
   fields: [
     defineField({
       name: 'title',
-      title: 'Title',
+      title: 'Título',
       type: 'string',
       validation: (Rule) => Rule.required(),
     }),
     defineField({
-      name: 'slug',
-      title: 'Slug',
-      type: 'slug',
-      options: { source: 'title' },
-      validation: (Rule) => Rule.required(),
-    }),
-    defineField({
-      name: 'description',
-      title: 'Description',
+      name: 'titleEn',
+      title: 'Título (Inglés)',
       type: 'string',
+      fieldset: 'translations',
     }),
     defineField({
       name: 'date',
-      title: 'Event Date',
+      title: 'Fecha del evento',
       type: 'datetime',
       validation: (Rule) => Rule.required(),
     }),
     defineField({
-      name: 'location',
-      title: 'Location',
-      type: 'string',
+      name: 'image',
+      title: 'Imagen',
+      type: 'image',
+      options: {
+        hotspot: true,
+      },
     }),
     defineField({
-      name: 'body',
-      title: 'Body',
+      name: 'description',
+      title: 'Descripción',
       type: 'array',
       of: [defineArrayMember({ type: 'block' })],
+    }),
+    defineField({
+      name: 'descriptionEn',
+      title: 'Descripción (Inglés)',
+      type: 'array',
+      of: [defineArrayMember({ type: 'block' })],
+      fieldset: 'translations',
     }),
   ],
 })

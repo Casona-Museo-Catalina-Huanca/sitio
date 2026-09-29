@@ -1,5 +1,25 @@
 @import "tailwindcss";
 
+$success: rgb(64, 136, 64);
+$danger: #9861cf;
+$warning: #69acdc;
+$primary: #c48542;
+$secondary: #6c6e70;
+$light: #fff4ec;
+$dark: #442d1e;
+$info: #d94a62;
+
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+$custom-colors: (
+  "primary2": #ecd4ba
+);
+
+// Merge custom colors with existing theme colors
+$theme-colors: map-merge($theme-colors, $custom-colors);
+
+@import "bootstrap/scss/bootstrap";
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -17,8 +37,13 @@
   }
 }
 
+h1, h2, h3, h4, h5, h6 {
+  font-family: Garamond, "Goudy", "Baskerville", "Times New Roman", serif;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: Garamond, "Goudy", "Baskerville", "Times New Roman", serif;
 }
+// not sure if the fonts are showing as desired
