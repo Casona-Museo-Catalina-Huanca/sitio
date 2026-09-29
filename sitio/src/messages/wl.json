@@ -1,0 +1,47 @@
+{
+  "Metadata": {
+    "title": "Museo Catalina Huanca",
+    "description": "TODO: agregar descripción en wanka"
+  },
+  "Nav": {
+    "home": "TODO: agregar descripción en wanka",
+    "exhibitions": "TODO: agregar descripción en wanka",
+    "events": "TODO: agregar descripción en wanka",
+    "resources": "TODO: agregar descripción en wanka",
+    "visit": "TODO: agregar descripción en wanka"
+  },
+  "Header": {
+    "siteTitle": "Museo Catalina Huanca"
+  },
+  "HomePage": {
+    "imageAlt": "TODO: agregar descripción en wanka",
+    "welcomeHeading": "TODO: agregar descripción en wanka",
+    "welcomeBody": "TODO: agregar descripción en wanka",
+    "zoraidaHeading": "ZORAIDA",
+    "zoraidaBody": "TODO: agregar descripción en wanka"
+  },
+  "EventsPage": {
+    "heading": "TODO: agregar descripción en wanka",
+    "defaultImageAlt": "TODO: agregar descripción en wanka"
+  },
+  "ExhibicionesPage": {
+    "heading": "TODO: agregar descripción en wanka"
+  },
+  "RecursosPage": {
+    "heading": "TODO: agregar descripción en wanka"
+  },
+  "VisitarPage": {
+    "heading": "TODO: agregar descripción en wanka",
+    "hoursHeading": "TODO: agregar descripción en wanka",
+    "hoursBody": "TODO: agregar horario de atención",
+    "locationHeading": "TODO: agregar descripción en wanka",
+    "locationBody": "TODO: agregar dirección",
+    "contactHeading": "TODO: agregar descripción en wanka",
+    "contactBody": "TODO: agregar teléfono y correo electrónico"
+  },
+  "LanguageSwitcher": {
+    "es": "Español",
+    "wl": "Wanka limay",
+    "en": "English"
+  }
+}
