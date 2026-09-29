@@ -1,42 +1,42 @@
 {
   "Metadata": {
     "title": "Museo Catalina Huanca",
-    "description": "TODO: agregar descripción en wanka"
+    "description": "TODO: Museo Catalina Huanca: una casona llena de vida y arte a pocos minutos del centro de Huancayo. Áreas para eventos sociales y culturales, hospedaje y comida andina."
   },
   "Nav": {
-    "home": "TODO: agregar descripción en wanka",
-    "exhibitions": "TODO: agregar descripción en wanka",
-    "events": "TODO: agregar descripción en wanka",
-    "resources": "TODO: agregar descripción en wanka",
-    "visit": "TODO: agregar descripción en wanka"
+    "home": "TODO: Quienes somos",
+    "exhibitions": "TODO: Exhibiciones",
+    "events": "TODO: Eventos",
+    "resources": "TODO: Recursos educativos",
+    "visit": "TODO: Visitar y contactarnos"
   },
   "Header": {
     "siteTitle": "Museo Catalina Huanca"
   },
   "HomePage": {
-    "imageAlt": "TODO: agregar descripción en wanka",
-    "welcomeHeading": "TODO: agregar descripción en wanka",
-    "welcomeBody": "TODO: agregar descripción en wanka",
+    "imageAlt": "TODO: Casona Museo",
+    "welcomeHeading": "TODO: BIENVENIDOS",
+    "welcomeBody": "TODO: Una casona llena de vida y arte a pocos minutos del centro de Huancayo. Áreas para eventos sociales y culturales. Hospedaje y comida andina.",
     "zoraidaHeading": "ZORAIDA",
-    "zoraidaBody": "TODO: agregar descripción en wanka"
+    "zoraidaBody": "TODO: La dueña de la casona. Es su proyecto de pasión a lo largo de su vida."
   },
   "EventsPage": {
-    "heading": "TODO: agregar descripción en wanka",
-    "defaultImageAlt": "TODO: agregar descripción en wanka"
+    "heading": "TODO: EVENTOS",
+    "defaultImageAlt": "TODO: Evento predeterminado"
   },
   "ExhibicionesPage": {
-    "heading": "TODO: agregar descripción en wanka"
+    "heading": "TODO: EXHIBICIONES"
   },
   "RecursosPage": {
-    "heading": "TODO: agregar descripción en wanka"
+    "heading": "TODO: RECURSOS EDUCATIVOS"
   },
   "VisitarPage": {
-    "heading": "TODO: agregar descripción en wanka",
-    "hoursHeading": "TODO: agregar descripción en wanka",
+    "heading": "TODO: VISITAR Y CONTACTARNOS",
+    "hoursHeading": "TODO: HORARIO DE VISITA",
     "hoursBody": "TODO: agregar horario de atención",
-    "locationHeading": "TODO: agregar descripción en wanka",
+    "locationHeading": "TODO: UBICACIÓN",
     "locationBody": "TODO: agregar dirección",
-    "contactHeading": "TODO: agregar descripción en wanka",
+    "contactHeading": "TODO: CONTÁCTANOS",
     "contactBody": "TODO: agregar teléfono y correo electrónico"
   },
   "LanguageSwitcher": {
