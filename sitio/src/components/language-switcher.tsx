@@ -10,15 +10,15 @@ export default function LanguageSwitcher() {
     const t = useTranslations("LanguageSwitcher");
 
     return (
-        <div className="px-3 py-2 d-flex gap-2 ms-auto align-items-center">
-            <i className="bi bi-translate text-light" aria-hidden="true" />
+        <div className="d-flex ms-auto align-items-center">
+            <i className="bi bi-translate me-2 text-light" aria-hidden="true" />
             {routing.locales.map((locale, index) => (
                 <Fragment key={locale}>
-                    {index > 0 && <span className="text-light opacity-50" aria-hidden="true">|</span>}
+                    {index > 0 && <span className="text-light" aria-hidden="true">|</span>}
                     <Link
                         href={pathname}
                         locale={locale}
-                        className={`text-decoration-none ${locale === activeLocale ? "fw-bold text-light" : "text-light opacity-75"}`}
+                        className={`text-decoration-none px-2 ${locale === activeLocale ? "text-dark bg-light" : "text-light"}`}
                     >
                         {t(locale)}
                     </Link>

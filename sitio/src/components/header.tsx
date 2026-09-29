@@ -9,8 +9,9 @@ export default function Header({ menuItems }: HeaderProps) {
     const isActive = (href: string) => pathname === href;
     return (
         <div className="bg-dark px-3 pt-3 text-light">
-            <div className="fs-1 font-bold flex flex-column gap-0">
+            <div className="d-flex space-between align-items-start">
                 <h1>{t("siteTitle")}</h1>
+                <LanguageSwitcher />
             </div>
             <div className="d-flex mt-2 align-items-end space-between">
                 <div className="d-flex align-items-end space-between">
@@ -22,7 +23,6 @@ export default function Header({ menuItems }: HeaderProps) {
                         </div>
                     ))}
                 </div>
-                <LanguageSwitcher />
             </div>
         </div>
     )
