@@ -1,14 +1,21 @@
 import { defineArrayMember, defineField, defineType } from 'sanity'
 
-export const event = defineType({
-  name: 'event',
-  title: 'Evento',
+export const noticia = defineType({
+  name: 'noticia',
+  title: 'Noticia',
   type: 'document',
   fieldsets: [
     {
       name: 'translations',
       title: 'Traducción al inglés (opcional)',
       options: { collapsible: true, collapsed: true },
+    },
+  ],
+  orderings: [
+    {
+      title: 'Fecha de publicación (más reciente)',
+      name: 'publishedAtDesc',
+      by: [{ field: 'publishedAt', direction: 'desc' }],
     },
   ],
   fields: [
@@ -25,10 +32,17 @@ export const event = defineType({
       fieldset: 'translations',
     }),
     defineField({
-      name: 'date',
-      title: 'Fecha del evento',
+      name: 'publishedAt',
+      title: 'Fecha de publicación',
       type: 'datetime',
+      initialValue: () => new Date().toISOString(),
       validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'eventDate',
+      title: 'Fecha del evento (opcional)',
+      description: 'Completar solo si la noticia anuncia un evento.',
+      type: 'datetime',
     }),
     defineField({
       name: 'image',

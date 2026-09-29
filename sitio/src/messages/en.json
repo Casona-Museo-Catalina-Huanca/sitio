@@ -6,7 +6,7 @@
   "Nav": {
     "home": "About Us",
     "exhibitions": "Exhibitions",
-    "events": "Events",
+    "news": "News",
     "resources": "Educational Resources",
     "visit": "Visit and Contact Us"
   },
@@ -20,9 +20,12 @@
     "zoraidaHeading": "ZORAIDA",
     "zoraidaBody": "Zoraida is the owner of the casona. It has been her passion project over the course of her life."
   },
-  "EventsPage": {
-    "heading": "EVENTS",
-    "defaultImageAlt": "Default image for events"
+  "NoticiasPage": {
+    "heading": "NEWS",
+    "upcomingHeading": "UPCOMING EVENTS",
+    "eventDate": "Event date: {date}",
+    "publishedAt": "Published {date}",
+    "defaultImageAlt": "Default image for news"
   },
   "ExhibicionesPage": {
     "heading": "EXHIBITIONS"

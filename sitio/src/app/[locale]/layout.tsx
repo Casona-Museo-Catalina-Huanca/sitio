@@ -44,7 +44,7 @@ export default async function RootLayout({
   const menuItems = [
     { name: t("home"), href: "/" },
     { name: t("exhibitions"), href: "/exhibiciones" },
-    { name: t("events"), href: "/eventos" },
+    { name: t("news"), href: "/noticias" },
     { name: t("resources"), href: "/recursos" },
     { name: t("visit"), href: "/visitar" },
   ];

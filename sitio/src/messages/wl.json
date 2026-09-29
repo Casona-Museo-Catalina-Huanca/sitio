@@ -6,7 +6,7 @@
   "Nav": {
     "home": "TODO: Quienes somos",
     "exhibitions": "TODO: Exhibiciones",
-    "events": "TODO: Eventos",
+    "news": "TODO: Noticias",
     "resources": "TODO: Recursos educativos",
     "visit": "TODO: Visitar y contactarnos"
   },
@@ -20,9 +20,12 @@
     "zoraidaHeading": "ZORAIDA",
     "zoraidaBody": "TODO: La dueña de la casona. Es su proyecto de pasión a lo largo de su vida."
   },
-  "EventsPage": {
-    "heading": "TODO: EVENTOS",
-    "defaultImageAlt": "TODO: Evento predeterminado"
+  "NoticiasPage": {
+    "heading": "TODO: NOTICIAS",
+    "upcomingHeading": "TODO: PRÓXIMOS EVENTOS",
+    "eventDate": "TODO: Fecha del evento: {date}",
+    "publishedAt": "TODO: Publicado el {date}",
+    "defaultImageAlt": "TODO: Imagen predeterminada de noticia"
   },
   "ExhibicionesPage": {
     "heading": "TODO: EXHIBICIONES"
