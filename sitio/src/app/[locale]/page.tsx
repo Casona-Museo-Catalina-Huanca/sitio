@@ -5,7 +5,7 @@ export default async function Home() {
   const t = await getTranslations("HomePage");
 
   return (
-    <div className="text-dark">
+    <div className="text-dark mt-2">
       <HomePageCarousel alt={t("imageAlt")} />
       <div className="d-flex flex-column gap-4 p-3">
         <div>

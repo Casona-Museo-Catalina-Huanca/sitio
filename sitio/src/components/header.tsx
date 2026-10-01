@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/src/i18n/navigation";
 import LanguageSwitcher from "@/src/components/language-switcher";
@@ -10,7 +11,10 @@ export default function Header({ menuItems }: HeaderProps) {
     return (
         <div className="bg-dark px-3 pt-3 text-light">
             <div className="d-flex justify-content-between align-items-start">
-                <h1>{t("siteTitle")}</h1>
+                <div className="d-flex align-items-center">
+                    <Image src="/images/logo-sin-texto.png" alt="" width={80} height={80} className="me-2" />
+                    <h1 className="mb-0">{t("siteTitle")}</h1>
+                </div>
                 <LanguageSwitcher />
             </div>
             <div className="d-flex mt-2 align-items-end">
