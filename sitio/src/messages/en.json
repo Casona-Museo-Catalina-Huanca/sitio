@@ -22,7 +22,6 @@
   },
   "NoticiasPage": {
     "heading": "NEWS",
-    "eventDate": "Event date: {date}",
     "tagEvent": "Event",
     "tagNews": "News"
   },
@@ -30,7 +29,11 @@
     "heading": "EXHIBITIONS"
   },
   "RecursosPage": {
-    "heading": "EDUCATIONAL RESOURCES"
+    "heading": "EDUCATIONAL RESOURCES",
+    "description": "These resources are designed for use in the classroom or at home. They are organized by grade level.",
+    "inicial": "PRE-SCHOOL",
+    "primaria": "PRIMARY SCHOOL",
+    "secundaria": "SECONDARY SCHOOL"
   },
   "VisitarPage": {
     "heading": "VISIT AND CONTACT US",

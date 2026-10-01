@@ -22,7 +22,6 @@
   },
   "NoticiasPage": {
     "heading": "NOTICIAS",
-    "eventDate": "Fecha del evento: {date}",
     "tagEvent": "Evento",
     "tagNews": "Noticia"
   },
@@ -30,7 +29,11 @@
     "heading": "EXHIBICIONES"
   },
   "RecursosPage": {
-    "heading": "RECURSOS EDUCATIVOS"
+    "heading": "RECURSOS EDUCATIVOS",
+    "description": "Estos recursos están diseñados para su uso en el aula o en casa. Están organizados por nivel de grado.",
+    "inicial": "INICIAL",
+    "primaria": "PRIMARIA",
+    "secundaria": "SECUNDARIA"
   },
   "VisitarPage": {
     "heading": "VISITAR Y CONTACTARNOS",

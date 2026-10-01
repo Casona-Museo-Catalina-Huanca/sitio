@@ -6,20 +6,19 @@ export default async function Home() {
 
   return (
     <div className="text-dark">
-
       <HomePageCarousel alt={t("imageAlt")} />
       <div className="d-flex flex-column gap-4 p-3">
         <div>
           <h5>{t("welcomeHeading")}</h5>
-          <div>
+          <p>
             {t("welcomeBody")}
-          </div>
+          </p>
         </div>
         <div>
           <h5>{t("zoraidaHeading")}</h5>
-          <div>
+          <p>
             {t("zoraidaBody")}
-          </div>
+          </p>
         </div>
       </div>
     </div>

@@ -2,71 +2,44 @@ import { defineArrayMember, defineField, defineType } from 'sanity'
 
 export const educationalMaterial = defineType({
   name: 'educationalMaterial',
-  title: 'Educational Material',
+  title: 'Recurso educativo',
   type: 'document',
-  fieldsets: [
-    {
-      name: 'translations',
-      title: 'English translation (optional)',
-      options: { collapsible: true, collapsed: true },
-    },
-  ],
   fields: [
     defineField({
-      name: 'title',
-      title: 'Title',
+      name: 'name',
+      title: 'Nombre del recurso',
       type: 'string',
-      validation: (Rule) => Rule.required(),
-    }),
-    defineField({
-      name: 'titleEn',
-      title: 'Title (English)',
-      type: 'string',
-      fieldset: 'translations',
-    }),
-    defineField({
-      name: 'slug',
-      title: 'Slug',
-      type: 'slug',
-      options: { source: 'title' },
       validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: 'description',
-      title: 'Description',
+      title: 'Descripción',
       type: 'string',
     }),
     defineField({
-      name: 'descriptionEn',
-      title: 'Description (English)',
-      type: 'string',
-      fieldset: 'translations',
+      name: 'files',
+      title: 'Archivos',
+      description: 'Se prefiere formato PDF.',
+      type: 'array',
+      of: [defineArrayMember({ type: 'file' })],
+      validation: (Rule) => Rule.required().min(1),
     }),
     defineField({
       name: 'level',
-      title: 'Education Level',
+      title: 'Nivel educativo',
       type: 'string',
       options: {
         list: [
-          { title: 'Elementary', value: 'elementary' },
-          { title: 'Middle School', value: 'middle' },
-          { title: 'High School', value: 'high' },
-          { title: 'General Public', value: 'general' },
+          { title: 'Inicial', value: 'inicial' },
+          { title: 'Primaria', value: 'primaria' },
+          { title: 'Secundaria', value: 'secundaria' },
         ],
+        layout: 'radio',
       },
-    }),
-    defineField({
-      name: 'content',
-      title: 'Content',
-      type: 'array',
-      of: [defineArrayMember({ type: 'block' })],
-    }),
-    defineField({
-      name: 'contentEn',
-      title: 'Content (English)',
-      type: 'array',
-      of: [defineArrayMember({ type: 'block' })],
-      fieldset: 'translations',
+      validation: (Rule) => Rule.required(),
     }),
   ],
+  preview: {
+    select: { title: 'name', subtitle: 'level' },
+  },
 })

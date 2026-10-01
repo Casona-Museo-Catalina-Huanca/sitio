@@ -22,7 +22,6 @@
   },
   "NoticiasPage": {
     "heading": "TODO: NOTICIAS",
-    "eventDate": "TODO: Fecha del evento: {date}",
     "tagEvent": "TODO: Evento",
     "tagNews": "TODO: Noticia"
   },
@@ -30,7 +29,11 @@
     "heading": "TODO: EXHIBICIONES"
   },
   "RecursosPage": {
-    "heading": "TODO: RECURSOS EDUCATIVOS"
+    "heading": "TODO: RECURSOS EDUCATIVOS",
+    "description": "TODO: Estos recursos están diseñados para su uso en el aula o en casa. Están organizados por nivel de grado.",
+    "inicial": "TODO: INICIAL",
+    "primaria": "TODO: PRIMARIA",
+    "secundaria": "TODO: SECUNDARIA"
   },
   "VisitarPage": {
     "heading": "TODO: VISITAR Y CONTACTARNOS",
