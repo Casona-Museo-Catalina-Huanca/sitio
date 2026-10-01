@@ -18,7 +18,10 @@
     "welcomeHeading": "TODO: BIENVENIDOS",
     "welcomeBody": "TODO: Una casona llena de vida y arte a pocos minutos del centro de Huancayo. Áreas para eventos sociales y culturales. Hospedaje y comida andina.",
     "zoraidaHeading": "ZORAIDA",
-    "zoraidaBody": "TODO: La dueña de la casona. Es su proyecto de pasión a lo largo de su vida."
+    "zoraidaBody": "TODO: La dueña de la casona. Es su proyecto de pasión a lo largo de su vida.",
+    "carouselCaptions": {
+      "museum": "TODO: Museo de la cultura wanka"
+    }
   },
   "NoticiasPage": {
     "heading": "TODO: NOTICIAS",

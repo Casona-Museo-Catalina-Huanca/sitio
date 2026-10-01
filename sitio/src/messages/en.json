@@ -18,7 +18,10 @@
     "welcomeHeading": "WELCOME",
     "welcomeBody": "A house full of life and art a few minutes from the center of Huancayo. Areas for social and cultural events, accommodation and Andean food.",
     "zoraidaHeading": "ZORAIDA",
-    "zoraidaBody": "Zoraida is the owner of the casona. It has been her passion project over the course of her life."
+    "zoraidaBody": "Zoraida is the owner of the casona. It has been her passion project over the course of her life.",
+    "carouselCaptions": {
+      "museum": "Museum of Wanka Culture"
+    }
   },
   "NoticiasPage": {
     "heading": "NEWS",

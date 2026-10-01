@@ -10,7 +10,7 @@ export default function LanguageSwitcher() {
     const t = useTranslations("LanguageSwitcher");
 
     return (
-        <div className="d-flex ms-auto align-items-center">
+        <div className="d-flex ms-auto align-items-center pt-3">
             <i className="bi bi-translate me-2 text-light" aria-hidden="true" />
             {routing.locales.map((locale, index) => (
                 <Fragment key={locale}>

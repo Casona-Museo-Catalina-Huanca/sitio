@@ -9,7 +9,7 @@ export default function Header({ menuItems }: HeaderProps) {
     const t = useTranslations("Header");
     const isActive = (href: string) => pathname === href;
     return (
-        <div className="bg-dark px-3 pt-3 text-light">
+        <div className="bg-dark px-3 text-light">
             <div className="d-flex justify-content-between align-items-start">
                 <div className="d-flex align-items-center">
                     <Image src="/images/logo-sin-texto.png" alt="" width={80} height={80} className="me-2" />
