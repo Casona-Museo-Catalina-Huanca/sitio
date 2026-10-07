@@ -1,7 +1,6 @@
 {
   "Metadata": {
-    "title": "Casona Museo Catalina Huanca",
-    "description": "TODO: Casona Museo Catalina Huanca: una casona llena de vida y arte a pocos minutos del centro de Huancayo. Áreas para eventos sociales y culturales, hospedaje y comida andina."
+    "title": "Casona Museo Catalina Huanca"
   },
   "Nav": {
     "home": "TODO: Quienes somos",
@@ -14,15 +13,7 @@
     "siteTitle": "Casona Museo Catalina Huanca"
   },
   "HomePage": {
-    "imageAlt": "TODO: Casona Museo",
-    "welcomeHeading": "TODO: BIENVENIDOS",
-    "welcomeBody": "TODO: Una casona llena de vida y arte a pocos minutos del centro de Huancayo. Áreas para eventos sociales y culturales. Hospedaje y comida andina.",
-    "zoraidaHeading": "ZORAIDA",
-    "zoraidaBody": "TODO: La dueña de la casona. Es su proyecto de pasión a lo largo de su vida.",
-    "carouselCaptions": {
-      "museum": "TODO: Museo de la cultura wanka",
-      "casona": "TODO: La Casona y su jardín de plantas nativas"
-    }
+    "imageAlt": "TODO: Casona Museo"
   },
   "NoticiasPage": {
     "heading": "TODO: NOTICIAS",
@@ -34,7 +25,6 @@
   },
   "RecursosPage": {
     "heading": "TODO: RECURSOS EDUCATIVOS",
-    "description": "TODO: Estos recursos están diseñados para su uso en el aula o en casa. Están organizados por nivel de grado.",
     "inicial": "TODO: INICIAL",
     "primaria": "TODO: PRIMARIA",
     "secundaria": "TODO: SECUNDARIA"
@@ -43,20 +33,15 @@
     "heading": "TODO: VISITAR Y CONTACTARNOS",
     "contactHeading": "TODO: CONTACTOS",
     "hoursHeading": "TODO: HORARIOS",
-    "hoursMuseum": "TODO: MUSEO –– lunes a sábado 10:00 - 17:00. Para grupos más grandes que quieren visitar el museo, escríbale a Zoraida a su Whatsapp.",
-    "hoursRestaurant": "TODO: RESTAURANTE –– Every day 12:00 - 21:30",
     "locationHeading": "TODO: UBICACIÓN",
-    "locationBody": "Malecon Las Brisas 220, Huancayo 12006, Peru",
-    "directionsHeading": "TODO: CÓMO LLEGAR",
-    "directionsBody": "TODO: agregar indicaciones para llegar",
-    "lodging": "TODO: Quedarse en la casona",
-    "phoneDescription": "TODO: Zoraida, la dueña y encargada de la casona museo. Escríbale para hacer preguntas sobre la casona, eventos, recorridos y reservas.",
-    "restaurantName": "TODO: Restaurante Catalina Huanca",
-    "restaurantDescription": "TODO: Cocina del valle del Mantaro, parrillas, cerveza artesanal de la casa, capilla y plazoleta"
+    "directionsHeading": "TODO: CÓMO LLEGAR"
   },
   "LanguageSwitcher": {
     "es": "Español",
     "wl": "Wanka limay",
     "en": "English"
+  },
+  "DraftMode": {
+    "exit": "TODO: Salir de la vista previa"
   }
 }

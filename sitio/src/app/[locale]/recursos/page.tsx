@@ -1,12 +1,14 @@
-import { client } from "@/src/sanity/client";
-import { defineQuery, type SanityDocument } from "next-sanity";
-import { getTranslations } from "next-intl/server";
+import { sanityFetch } from "@/src/sanity/live";
+import { localized } from "@/src/sanity/localized";
+import { defineQuery, stegaClean, type SanityDocument } from "next-sanity";
+import { getLocale, getTranslations } from "next-intl/server";
 
+// Sorted after projecting, so resources are alphabetical in the active language.
 const RECURSOS_QUERY = defineQuery(
-  `*[_type == "educationalMaterial" && defined(name)] | order(name asc){ _id, name, description, level, "files": files[]{ _key, "url": asset->url, "filename": asset->originalFilename } }`
+  `*[_type == "educationalMaterial" && defined(name[language == "es"][0].value)]{ _id, "name": ${localized("name")}, "description": ${localized("description")}, level, "files": files[]{ _key, "url": asset->url, "filename": asset->originalFilename } } | order(name asc)`
 );
 
-const options = { next: { revalidate: 30 } };
+const PAGE_QUERY = defineQuery(`*[_id == "resourcesPage"][0]{ "intro": ${localized("intro")} }`);
 
 // Schema level values, in display order; each doubles as its heading key in the RecursosPage messages.
 const LEVELS = ["inicial", "primaria", "secundaria"] as const;
@@ -24,21 +26,26 @@ function DownloadLink({ url, label }: { url: string; label: string }) {
 }
 
 export default async function RecursosPage() {
-  const t = await getTranslations("RecursosPage");
-  const recursos = await client.fetch<SanityDocument[]>(RECURSOS_QUERY, {}, options);
+  const locale = await getLocale();
+  const [t, { data: recursos }, { data: page }] = await Promise.all([
+    getTranslations("RecursosPage"),
+    sanityFetch({ query: RECURSOS_QUERY, params: { locale } }) as Promise<{ data: SanityDocument[] }>,
+    sanityFetch({ query: PAGE_QUERY, params: { locale } }) as Promise<{ data: { intro?: string } | null }>,
+  ]);
 
   return (
     <div className="d-flex flex-column gap-4 p-3">
       <div>
         <h5>{t("heading")}</h5>
-        <div>{t("description")}</div>
+        {page?.intro && <div>{page.intro}</div>}
       </div>
       {LEVELS.map((level) => (
         <div key={level}>
           <h5>{t(level)}</h5>
           <div className="d-flex flex-column gap-3">
             {recursos
-              .filter((recurso) => recurso.level === level)
+              // level carries invisible edit markers in draft mode, so clean it before comparing.
+              .filter((recurso) => stegaClean(recurso.level) === level)
               .map((recurso) => {
                 const files = (recurso.files ?? []) as ResourceFile[];
                 return (

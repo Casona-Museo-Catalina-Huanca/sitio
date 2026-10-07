@@ -7,6 +7,11 @@ export const client = createClient({
   dataset: process.env.NEXT_PUBLIC_SANITY_DATASET!,
   apiVersion: "2025-09-02",
   useCdn: true,
+  // Stega only encodes strings in draft mode (sanityFetch turns it on there), so the
+  // Presentation tool's click-to-edit overlays know which Studio field to open.
+  stega: {
+    studioUrl: process.env.NEXT_PUBLIC_SANITY_STUDIO_URL || "http://localhost:3333",
+  },
 });
 
 const builder = createImageUrlBuilder(client);

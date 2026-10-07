@@ -19,7 +19,7 @@ export default function Header({ menuItems }: HeaderProps) {
             </div>
             <div className="d-flex mt-2 align-items-end">
                 {menuItems.map((item) => (
-                    <div key={item.href} className={`px-3 py-2 ${isActive(item.href) ? "bg-light" : ""}`}>
+                    <div key={item.href} className={`d-flex align-items-center justify-content-center text-center px-3 py-2 ${isActive(item.href) ? "bg-light" : ""}`}>
                         <Link href={item.href} className={`text-decoration-none ${isActive(item.href) ? "text-dark" : "text-light"}`}>
                             {item.name}
                         </Link>

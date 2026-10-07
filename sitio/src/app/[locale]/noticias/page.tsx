@@ -1,18 +1,16 @@
-import { client } from "@/src/sanity/client";
 import { urlFor } from "@/src/sanity/client";
-import { pickLocalized } from "@/src/sanity/localized";
+import { sanityFetch } from "@/src/sanity/live";
+import { localized } from "@/src/sanity/localized";
 import { defineQuery, PortableText, type SanityDocument } from "next-sanity";
 import { getLocale, getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { Badge, Col, Row } from "react-bootstrap";
 
-// News and events share a single feed ordered by publish date.
+// News and events share a single feed ordered by feedDate: the event date for events, the publish date otherwise.
 // Image dimensions are fetched so images render at their original proportions.
 const NOTICIAS_QUERY = defineQuery(
-  `*[_type == "noticia" && defined(title)] | order(publishedAt desc){ _id, title, titleEn, publishedAt, eventDate, description, descriptionEn, image, "imageDimensions": image.asset->metadata.dimensions }`
+  `*[_type == "noticia" && defined(title[language == "es"][0].value)] | order(coalesce(eventDate, publishedAt) desc){ _id, "title": ${localized("title")}, publishedAt, eventDate, "feedDate": coalesce(eventDate, publishedAt), "description": ${localized("description")}, image, "imageDimensions": image.asset->metadata.dimensions }`
 );
-
-const options = { next: { revalidate: 30 } };
 
 // Render dates in the museum's timezone rather than the server's.
 const TIME_ZONE = "America/Lima";
@@ -24,15 +22,16 @@ const TIMELINE_DOT_SIZE = 14;
 
 // Images keep their proportions but are bounded to this box (px), so they sit below the description as a thumbnail.
 const IMAGE_MAX_WIDTH = 300;
-const IMAGE_MAX_HEIGHT = 300;
+const IMAGE_MAX_HEIGHT = 500;
 
 type MonthGroup = { key: string; date: string; items: SanityDocument[] };
 
-// Groups already-sorted noticias into consecutive months, so only months that have posts get a section.
+// Groups noticias (already sorted by feedDate) into consecutive months, so only months that have posts get a section.
+// Events land in the month of their event date, news in the month of its publish date.
 function groupByMonth(noticias: SanityDocument[]): MonthGroup[] {
   const groups: MonthGroup[] = [];
   for (const noticia of noticias) {
-    const date = noticia.publishedAt as string;
+    const date = noticia.feedDate as string;
     const key = new Date(date).toLocaleDateString("en-CA", { year: "numeric", month: "2-digit", timeZone: TIME_ZONE });
     const last = groups[groups.length - 1];
     if (last?.key === key) {
@@ -45,9 +44,9 @@ function groupByMonth(noticias: SanityDocument[]): MonthGroup[] {
 }
 
 export default async function NoticiasPage() {
-  const [noticias, locale, t] = await Promise.all([
-    client.fetch<SanityDocument[]>(NOTICIAS_QUERY, {}, options),
-    getLocale(),
+  const locale = await getLocale();
+  const [{ data: noticias }, t] = await Promise.all([
+    sanityFetch({ query: NOTICIAS_QUERY, params: { locale } }) as Promise<{ data: SanityDocument[] }>,
     getTranslations("NoticiasPage"),
   ]);
   // English dates render as MM/DD/YYYY; Spanish and Wanka share DD/MM/YYYY.
@@ -64,8 +63,8 @@ export default async function NoticiasPage() {
     new Date(value).toLocaleDateString(monthLocale, { month: "long", year: "numeric", timeZone: TIME_ZONE });
 
   const renderNoticia = (noticia: SanityDocument) => {
-    const title = pickLocalized(locale, noticia.title as string, noticia.titleEn as string | undefined);
-    const description = pickLocalized(locale, noticia.description, noticia.descriptionEn);
+    const title = noticia.title as string;
+    const description = noticia.description;
     const dimensions = noticia.imageDimensions as { width: number; height: number } | undefined;
     const isEvent = Boolean(noticia.eventDate);
 
@@ -83,14 +82,14 @@ export default async function NoticiasPage() {
         <Row className="g-3">
           {/* Events show their event date instead of the publish date. */}
           <Col xs={12} md={2} className="small">
-            <div className="mb-1">
+            <div className="mb-1 d-flex justify-content-between">
               {isEvent
                 ? formatDateTime(noticia.eventDate as string)
                 : formatDate(noticia.publishedAt as string)}
             </div>
-            <Badge bg="" className={`${isEvent ? "text-dark text-bg-info" : "text-dark text-bg-primary2"}`}>
-              {isEvent ? t("tagEvent") : t("tagNews")}
-            </Badge>
+              <Badge bg="" className={`rounded-0 ${isEvent ? "text-dark text-bg-info" : "text-dark text-bg-primary2"}`}>
+                {isEvent ? t("tagEvent") : t("tagNews")}
+              </Badge>
           </Col>
           <Col xs={12} md>
             <div className="mb-2">{title.toLocaleUpperCase()}</div>
@@ -121,10 +120,15 @@ export default async function NoticiasPage() {
           {groupByMonth(noticias).map((group) => (
             <div key={group.key}>
               <div className={`${TIMELINE_ROW} pb-2`}>
-                <h5 className="fs-6 text-uppercase text-dark mb-0">
-                  <i className="bi bi-calendar3 small me-2" aria-hidden="true" />
-                  {formatMonth(group.date)}
-                </h5>
+                {/* Month heading followed by a brown rule running to the right edge of the column.
+                    The rule is a filled span rather than a border, since border-2 would draw all four sides under Tailwind's preflight. */}
+                <div className="d-flex align-items-center gap-3">
+                  <h5 className="fs-6 text-uppercase text-dark mb-0">
+                    {/* <i className="bi bi-calendar3 small me-2" aria-hidden="true" /> */}
+                    {formatMonth(group.date)}
+                  </h5>
+                  <span className="flex-grow-1 bg-dark" style={{ height: 2 }} aria-hidden="true" />
+                </div>
               </div>
               {group.items.map(renderNoticia)}
             </div>

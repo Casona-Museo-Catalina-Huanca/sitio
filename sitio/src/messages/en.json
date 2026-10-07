@@ -1,7 +1,6 @@
 {
   "Metadata": {
-    "title": "Casona Museo Catalina Huanca",
-    "description": "Casona Museo Catalina Huanca: a house full of life and art a few minutes from the center of Huancayo. Areas for social and cultural events, accommodation and Andean food."
+    "title": "Casona Museo Catalina Huanca"
   },
   "Nav": {
     "home": "About Us",
@@ -14,15 +13,7 @@
     "siteTitle": "Casona Museo Catalina Huanca"
   },
   "HomePage": {
-    "imageAlt": "Casona Museo",
-    "welcomeHeading": "WELCOME",
-    "welcomeBody": "A house full of life and art a few minutes from the center of Huancayo. Areas for social and cultural events, accommodation and Andean food.",
-    "zoraidaHeading": "ZORAIDA",
-    "zoraidaBody": "Zoraida is the owner of the casona. It has been her passion project over the course of her life.",
-    "carouselCaptions": {
-      "museum": "Museum of Wanka Culture",
-      "casona": "The Casona and Garden of Native Plants"
-    }
+    "imageAlt": "Casona Museo"
   },
   "NoticiasPage": {
     "heading": "NEWS",
@@ -34,7 +25,6 @@
   },
   "RecursosPage": {
     "heading": "EDUCATIONAL RESOURCES",
-    "description": "These resources are designed for use in the classroom or at home. They are organized by grade level.",
     "inicial": "PRE-SCHOOL",
     "primaria": "PRIMARY SCHOOL",
     "secundaria": "SECONDARY SCHOOL"
@@ -43,20 +33,15 @@
     "heading": "VISIT AND CONTACT US",
     "contactHeading": "CONTACTS",
     "hoursHeading": "HOURS",
-    "hoursMuseum": "MUSEO –– Monday to Saturday, 10:00 - 17:00. For larger groups who want to visit the museum, message Zoraida on WhatsApp.",
-    "hoursRestaurant": "RESTAURANTE –– Every day 12:00 - 21:30",
     "locationHeading": "LOCATION",
-    "locationBody": "Malecon Las Brisas 220, Huancayo 12006, Peru",
-    "directionsHeading": "HOW TO GET THERE",
-    "directionsBody": "From Huancayo, get on any combi (carpool minivan) heading to Chupaca that passes through Pilcomayo. These combis can be found near both of the malls along Ferrocarril and in el Tambo. Get off at the 'paradero' just after the puente Breña and turn left straight down the street.",
-    "lodging": "Stay at the Casona",
-    "phoneDescription": "Zoraida, the owner and manager of the casona museum. Write to her with questions about the casona, events, tours, and reservations.",
-    "restaurantName": "Catalina Huanca Restaurant",
-    "restaurantDescription": "Cuisine of the Mantaro Valley, grilled meats, house craft beer, chapel and plaza"
+    "directionsHeading": "HOW TO GET THERE"
   },
   "LanguageSwitcher": {
     "es": "Español",
     "wl": "Wanka limay",
     "en": "English"
+  },
+  "DraftMode": {
+    "exit": "Exit preview"
   }
 }

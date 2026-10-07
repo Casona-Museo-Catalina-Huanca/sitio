@@ -1,13 +1,11 @@
 /**
- * Picks the localized value of a translatable Sanity field, falling back to
- * the Spanish (base) value when the English translation hasn't been filled
- * in yet. Spanish is always the source of truth; English is a partial,
- * optional overlay on top of it.
+ * GROQ expression that resolves a translatable Sanity field (an internationalized
+ * array of `{ language, value }` items) to the active locale's value, falling back
+ * to Spanish when that translation hasn't been filled in. Spanish is always the
+ * source of truth.
+ *
+ * Queries using it must be fetched with a `locale` param, e.g.
+ * `"title": ${localized("title")}` and `client.fetch(QUERY, { locale })`.
  */
-export function pickLocalized<T>(
-  locale: string,
-  base: T,
-  translated: T | null | undefined
-): T {
-  return locale === "en" && translated ? translated : base;
-}
+export const localized = (field: string) =>
+  `coalesce(${field}[language == $locale][0].value, ${field}[language == "es"][0].value)`;

@@ -1,7 +1,6 @@
 {
   "Metadata": {
-    "title": "Casona Museo Catalina Huanca",
-    "description": "Casona Museo Catalina Huanca: una casona llena de vida y arte a pocos minutos del centro de Huancayo. Áreas para eventos sociales y culturales, hospedaje y comida andina."
+    "title": "Casona Museo Catalina Huanca"
   },
   "Nav": {
     "home": "Quienes somos",
@@ -14,15 +13,7 @@
     "siteTitle": "Casona Museo Catalina Huanca"
   },
   "HomePage": {
-    "imageAlt": "Casona Museo",
-    "welcomeHeading": "BIENVENIDOS",
-    "welcomeBody": "Una casona llena de vida y arte a pocos minutos del centro de Huancayo. Áreas para eventos sociales y culturales. Hospedaje y comida andina.",
-    "zoraidaHeading": "ZORAIDA",
-    "zoraidaBody": "La dueña de la casona. Es su proyecto de pasión a lo largo de su vida.",
-    "carouselCaptions": {
-      "museum": "Museo de la cultura wanka",
-      "casona": "La casona y su jardín de plantas nativas"
-    }
+    "imageAlt": "Casona Museo"
   },
   "NoticiasPage": {
     "heading": "NOTICIAS",
@@ -34,7 +25,6 @@
   },
   "RecursosPage": {
     "heading": "RECURSOS EDUCATIVOS",
-    "description": "Estos recursos están diseñados para su uso en el aula o en casa. Están organizados por nivel de grado.",
     "inicial": "INICIAL",
     "primaria": "PRIMARIA",
     "secundaria": "SECUNDARIA"
@@ -43,20 +33,15 @@
     "heading": "VISITAR Y CONTACTARNOS",
     "contactHeading": "CONTACTOS",
     "hoursHeading": "HORARIOS",
-    "hoursMuseum": "MUSEO –– lunes a sábado 10:00 - 17:00. Para grupos más grandes que quieren visitar el museo, escríbale a Zoraida a su Whatsapp.",
-    "hoursRestaurant": "RESTAURANTE –– todos los días 12:00 - 21:30",
     "locationHeading": "UBICACIÓN",
-    "locationBody": "Malecon Las Brisas 220, Huancayo 12006, Peru",
-    "directionsHeading": "CÓMO LLEGAR",
-    "directionsBody": "Desde Huancayo, sube a cualquier combi con destino a Chupaca que pasa por Pilcomayo. Se puede encontrar estos combis cerca a los centros comericales en Ferrocarril o en el Tambo. Baja en el paradero justo después del puente Breña y dobla a la izquierda e ir de frente hasta la casona museo.",
-    "lodging": "Quedarse en la casona",
-    "phoneDescription": "Zoraida, la dueña y encargada de la casona museo. Escríbale para hacer preguntas sobre la casona, eventos, recorridos y reservas.",
-    "restaurantName": "Restaurante Catalina Huanca",
-    "restaurantDescription": "Cocina del valle del Mantaro, parrillas, cerveza artesanal de la casa, capilla y plazoleta"
+    "directionsHeading": "CÓMO LLEGAR"
   },
   "LanguageSwitcher": {
     "es": "Español",
     "wl": "Wanka limay",
     "en": "English"
+  },
+  "DraftMode": {
+    "exit": "Salir de la vista previa"
   }
 }
