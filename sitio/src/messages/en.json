@@ -20,7 +20,8 @@
     "zoraidaHeading": "ZORAIDA",
     "zoraidaBody": "Zoraida is the owner of the casona. It has been her passion project over the course of her life.",
     "carouselCaptions": {
-      "museum": "Museum of Wanka Culture"
+      "museum": "Museum of Wanka Culture",
+      "casona": "The Casona and Garden of Native Plants"
     }
   },
   "NoticiasPage": {
@@ -40,12 +41,18 @@
   },
   "VisitarPage": {
     "heading": "VISIT AND CONTACT US",
-    "hoursHeading": "VISITING HOURS",
-    "hoursBody": "TODO: translate — TODO: agregar horario de atención",
+    "contactHeading": "CONTACTS",
+    "hoursHeading": "HOURS",
+    "hoursMuseum": "MUSEO –– Monday to Saturday, 10:00 - 17:00. For larger groups who want to visit the museum, message Zoraida on WhatsApp.",
+    "hoursRestaurant": "RESTAURANTE –– Every day 12:00 - 21:30",
     "locationHeading": "LOCATION",
-    "locationBody": "TODO: translate — TODO: agregar dirección",
-    "contactHeading": "CONTACT US",
-    "contactBody": "TODO: translate — TODO: agregar teléfono y correo electrónico"
+    "locationBody": "Malecon Las Brisas 220, Huancayo 12006, Peru",
+    "directionsHeading": "HOW TO GET THERE",
+    "directionsBody": "From Huancayo, get on any combi (carpool minivan) heading to Chupaca that passes through Pilcomayo. These combis can be found near both of the malls along Ferrocarril and in el Tambo. Get off at the 'paradero' just after the puente Breña and turn left straight down the street.",
+    "lodging": "Stay at the Casona",
+    "phoneDescription": "Zoraida, the owner and manager of the casona museum. Write to her with questions about the casona, events, tours, and reservations.",
+    "restaurantName": "Catalina Huanca Restaurant",
+    "restaurantDescription": "Cuisine of the Mantaro Valley, grilled meats, house craft beer, chapel and plaza"
   },
   "LanguageSwitcher": {
     "es": "Español",

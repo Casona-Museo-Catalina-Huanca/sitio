@@ -19,7 +19,7 @@ const TIME_ZONE = "America/Lima";
 
 // Every timeline row (month headings and posts) carries the same left border, so the line runs unbroken down the feed.
 // border-2 sets the width on all sides (and Tailwind's preflight makes every border solid), so the other edges are zeroed explicitly.
-const TIMELINE_ROW = "position-relative border-start border-2 border-top-0 border-end-0 border-bottom-0 border-primary ps-4";
+const TIMELINE_ROW = "position-relative border-start border-2 border-top-0 border-end-0 border-bottom-0 border-dark ps-4";
 const TIMELINE_DOT_SIZE = 14;
 
 // Images keep their proportions but are bounded to this box (px), so they sit below the description as a thumbnail.
@@ -75,7 +75,7 @@ export default async function NoticiasPage() {
             left -1px is the middle of the 2px border (left 0 is its inner edge),
             top is half the date's line height (.small = 0.875rem × 1.5), so it lines up with the date. */}
         <span
-          className="position-absolute translate-middle rounded-circle bg-primary"
+          className="position-absolute translate-middle rounded-circle bg-dark"
           style={{ width: TIMELINE_DOT_SIZE, height: TIMELINE_DOT_SIZE, left: -1, top: "calc(0.875rem * 1.5 / 2 + 17px)" }}
         />
 
@@ -102,7 +102,7 @@ export default async function NoticiasPage() {
                 width={dimensions.width}
                 height={dimensions.height}
                 sizes={`${IMAGE_MAX_WIDTH}px`}
-                className="d-block w-auto h-auto rounded mt-2"
+                className="d-block w-auto h-auto mt-2"
                 style={{ maxWidth: IMAGE_MAX_WIDTH, maxHeight: IMAGE_MAX_HEIGHT }}
               />
             )}

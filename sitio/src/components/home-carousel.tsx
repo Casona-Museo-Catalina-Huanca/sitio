@@ -12,12 +12,16 @@ import Carousel from "react-bootstrap/Carousel";
 // files (es.json / en.json), e.g. `caption: "garden"`.
 const slides: CarouselSlide[] = [
   { images: [{ src: "/images/casona-1.jpg", position: "center 30%" }] },
-  { images: [{ src: "/images/casona-2.jpg", position: "center 27%" }] },
-  { images: [{ src: "/images/casona-3.jpg", position: "center 85%" }] },
+  { images: [
+      { src: "/images/casona-2.jpg", position: "center 27%" }, 
+      { src: "/images/casona-3.jpg", position: "center 85%" },
+    ],
+    caption: "casona", 
+  },
   {
     images: [
       { src: "/images/museo-1.jpg", position: "center" },
-      { src: "/images/museo-2.jpg", position: "center" },
+      { src: "/images/museo-2.jpg", position: "center 40%" },
     ],
     caption: "museum",
   },
@@ -30,7 +34,7 @@ export default function HomePageCarousel({ alt }: { alt: string }) {
     <Carousel>
       {slides.map(({ images, caption }, slideIndex) => (
         <Carousel.Item key={slideIndex}>
-          <div className="d-flex w-100" style={{ height: "450px" }}>
+          <div className="d-flex w-100" style={{ height: "350px" }}>
             {images.map(({ src, position }) => (
               <div key={src} className="position-relative flex-fill h-100">
                 <Image

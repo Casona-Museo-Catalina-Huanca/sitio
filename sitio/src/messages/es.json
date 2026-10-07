@@ -20,7 +20,8 @@
     "zoraidaHeading": "ZORAIDA",
     "zoraidaBody": "La dueña de la casona. Es su proyecto de pasión a lo largo de su vida.",
     "carouselCaptions": {
-      "museum": "Museo de la cultura wanka"
+      "museum": "Museo de la cultura wanka",
+      "casona": "La casona y su jardín de plantas nativas"
     }
   },
   "NoticiasPage": {
@@ -40,12 +41,18 @@
   },
   "VisitarPage": {
     "heading": "VISITAR Y CONTACTARNOS",
-    "hoursHeading": "HORARIO DE VISITA",
-    "hoursBody": "TODO: agregar horario de atención",
+    "contactHeading": "CONTACTOS",
+    "hoursHeading": "HORARIOS",
+    "hoursMuseum": "MUSEO –– lunes a sábado 10:00 - 17:00. Para grupos más grandes que quieren visitar el museo, escríbale a Zoraida a su Whatsapp.",
+    "hoursRestaurant": "RESTAURANTE –– todos los días 12:00 - 21:30",
     "locationHeading": "UBICACIÓN",
-    "locationBody": "TODO: agregar dirección",
-    "contactHeading": "CONTÁCTANOS",
-    "contactBody": "TODO: agregar teléfono y correo electrónico"
+    "locationBody": "Malecon Las Brisas 220, Huancayo 12006, Peru",
+    "directionsHeading": "CÓMO LLEGAR",
+    "directionsBody": "Desde Huancayo, sube a cualquier combi con destino a Chupaca que pasa por Pilcomayo. Se puede encontrar estos combis cerca a los centros comericales en Ferrocarril o en el Tambo. Baja en el paradero justo después del puente Breña y dobla a la izquierda e ir de frente hasta la casona museo.",
+    "lodging": "Quedarse en la casona",
+    "phoneDescription": "Zoraida, la dueña y encargada de la casona museo. Escríbale para hacer preguntas sobre la casona, eventos, recorridos y reservas.",
+    "restaurantName": "Restaurante Catalina Huanca",
+    "restaurantDescription": "Cocina del valle del Mantaro, parrillas, cerveza artesanal de la casa, capilla y plazoleta"
   },
   "LanguageSwitcher": {
     "es": "Español",
