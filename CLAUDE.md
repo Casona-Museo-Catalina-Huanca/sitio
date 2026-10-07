@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository overview
 
-This is the website for Museo Catalina Huanca (Junín, Perú). It is a two-package repo, developed independently:
+This is the website for Casona Museo Catalina Huanca (Junín, Perú). It is a two-package repo, developed independently:
 
 - `sitio/` — public-facing Next.js site (App Router, TypeScript). This is the main deliverable.
 - `studio-casona-museo-sitio-web/` — Sanity Studio, the CMS used to author content (news posts, exhibitions, educational materials) that `sitio` reads.
