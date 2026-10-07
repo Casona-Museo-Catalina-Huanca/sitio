@@ -1,35 +1,23 @@
-import { defineArrayMember, defineField, defineType } from 'sanity'
+import {defineField, defineType} from 'sanity'
+import {requireSpanish, spanishValue} from './localized'
 
 export const noticia = defineType({
   name: 'noticia',
   title: 'Noticia',
   type: 'document',
-  fieldsets: [
-    {
-      name: 'translations',
-      title: 'Traducción al inglés (opcional)',
-      options: { collapsible: true, collapsed: true },
-    },
-  ],
   orderings: [
     {
       title: 'Fecha de publicación (más reciente)',
       name: 'publishedAtDesc',
-      by: [{ field: 'publishedAt', direction: 'desc' }],
+      by: [{field: 'publishedAt', direction: 'desc'}],
     },
   ],
   fields: [
     defineField({
       name: 'title',
       title: 'Título',
-      type: 'string',
-      validation: (Rule) => Rule.required(),
-    }),
-    defineField({
-      name: 'titleEn',
-      title: 'Título (Inglés)',
-      type: 'string',
-      fieldset: 'translations',
+      type: 'internationalizedArrayString',
+      validation: (Rule) => Rule.custom(requireSpanish),
     }),
     defineField({
       name: 'publishedAt',
@@ -55,15 +43,15 @@ export const noticia = defineType({
     defineField({
       name: 'description',
       title: 'Descripción',
-      type: 'array',
-      of: [defineArrayMember({ type: 'block' })],
-    }),
-    defineField({
-      name: 'descriptionEn',
-      title: 'Descripción (Inglés)',
-      type: 'array',
-      of: [defineArrayMember({ type: 'block' })],
-      fieldset: 'translations',
+      type: 'internationalizedArrayBlockContent',
     }),
   ],
+  preview: {
+    select: {title: 'title', media: 'image', publishedAt: 'publishedAt'},
+    prepare: ({title, media, publishedAt}) => ({
+      title: spanishValue(title),
+      subtitle: publishedAt ? new Date(publishedAt).toLocaleDateString('es-PE') : undefined,
+      media,
+    }),
+  },
 })

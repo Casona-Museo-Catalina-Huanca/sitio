@@ -1,4 +1,5 @@
-import { defineArrayMember, defineField, defineType } from 'sanity'
+import {defineArrayMember, defineField, defineType} from 'sanity'
+import {requireSpanish, spanishValue} from './localized'
 
 export const educationalMaterial = defineType({
   name: 'educationalMaterial',
@@ -8,20 +9,20 @@ export const educationalMaterial = defineType({
     defineField({
       name: 'name',
       title: 'Nombre del recurso',
-      type: 'string',
-      validation: (Rule) => Rule.required(),
+      type: 'internationalizedArrayString',
+      validation: (Rule) => Rule.custom(requireSpanish),
     }),
     defineField({
       name: 'description',
       title: 'Descripción',
-      type: 'string',
+      type: 'internationalizedArrayText',
     }),
     defineField({
       name: 'files',
       title: 'Archivos',
       description: 'Se prefiere formato PDF.',
       type: 'array',
-      of: [defineArrayMember({ type: 'file' })],
+      of: [defineArrayMember({type: 'file'})],
       validation: (Rule) => Rule.required().min(1),
     }),
     defineField({
@@ -30,9 +31,9 @@ export const educationalMaterial = defineType({
       type: 'string',
       options: {
         list: [
-          { title: 'Inicial', value: 'inicial' },
-          { title: 'Primaria', value: 'primaria' },
-          { title: 'Secundaria', value: 'secundaria' },
+          {title: 'Inicial', value: 'inicial'},
+          {title: 'Primaria', value: 'primaria'},
+          {title: 'Secundaria', value: 'secundaria'},
         ],
         layout: 'radio',
       },
@@ -40,6 +41,7 @@ export const educationalMaterial = defineType({
     }),
   ],
   preview: {
-    select: { title: 'name', subtitle: 'level' },
+    select: {title: 'name', subtitle: 'level'},
+    prepare: ({title, subtitle}) => ({title: spanishValue(title), subtitle}),
   },
 })

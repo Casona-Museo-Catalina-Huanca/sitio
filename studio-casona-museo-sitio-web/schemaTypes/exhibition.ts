@@ -1,70 +1,48 @@
-import { defineArrayMember, defineField, defineType } from 'sanity'
+import {defineField, defineType} from 'sanity'
+import {requireSpanish, spanishValue} from './localized'
 
 export const exhibition = defineType({
   name: 'exhibition',
-  title: 'Exhibition',
+  title: 'Exhibición',
   type: 'document',
-  fieldsets: [
-    {
-      name: 'translations',
-      title: 'English translation (optional)',
-      options: { collapsible: true, collapsed: true },
-    },
-  ],
   fields: [
     defineField({
       name: 'title',
-      title: 'Title',
-      type: 'string',
-      validation: (Rule) => Rule.required(),
-    }),
-    defineField({
-      name: 'titleEn',
-      title: 'Title (English)',
-      type: 'string',
-      fieldset: 'translations',
+      title: 'Título',
+      type: 'internationalizedArrayString',
+      validation: (Rule) => Rule.custom(requireSpanish),
     }),
     defineField({
       name: 'slug',
       title: 'Slug',
       type: 'slug',
-      options: { source: 'title' },
+      options: {source: (doc) => spanishValue(doc.title as never) ?? ''},
       validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: 'description',
-      title: 'Description',
-      type: 'string',
-    }),
-    defineField({
-      name: 'descriptionEn',
-      title: 'Description (English)',
-      type: 'string',
-      fieldset: 'translations',
+      title: 'Descripción',
+      type: 'internationalizedArrayText',
     }),
     defineField({
       name: 'startDate',
-      title: 'Start Date',
+      title: 'Fecha de inicio',
       type: 'date',
       validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: 'endDate',
-      title: 'End Date',
+      title: 'Fecha de fin',
       type: 'date',
     }),
     defineField({
       name: 'body',
-      title: 'Body',
-      type: 'array',
-      of: [defineArrayMember({ type: 'block' })],
-    }),
-    defineField({
-      name: 'bodyEn',
-      title: 'Body (English)',
-      type: 'array',
-      of: [defineArrayMember({ type: 'block' })],
-      fieldset: 'translations',
+      title: 'Contenido',
+      type: 'internationalizedArrayBlockContent',
     }),
   ],
+  preview: {
+    select: {title: 'title', subtitle: 'startDate'},
+    prepare: ({title, subtitle}) => ({title: spanishValue(title), subtitle}),
+  },
 })
