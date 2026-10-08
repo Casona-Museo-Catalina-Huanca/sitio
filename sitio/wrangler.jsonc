@@ -1,7 +1,7 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"main": ".open-next/worker.js",
-	"name": "sitio",
+	"name": "casona-museo-sitio",
 	"compatibility_date": "2026-10-08",
 	"compatibility_flags": [
 		"nodejs_compat",
