@@ -45,7 +45,7 @@ export default async function Home() {
   return (
     <div className="text-dark mt-2">
       {slides.length > 0 && <HomePageCarousel slides={slides} alt={t("imageAlt")} />}
-      <div className="d-flex flex-column gap-4 p-3">
+      <div className="d-flex flex-column gap-4 px-4 px-md-5 py-3">
         {page?.sections?.map((section) => (
           <div key={section._key}>
             <h5>{section.heading.toLocaleUpperCase()}</h5>

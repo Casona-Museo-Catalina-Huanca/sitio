@@ -118,15 +118,17 @@ export default async function VisitarPage() {
         <h5>{t("locationHeading")}</h5>
         {page?.address && <div>{page.address}</div>}
         {mapSrc && (
-          <div className="ratio ratio-16x9 mt-3">
-            <iframe
-              src={mapSrc}
-              title="Casona Museo Catalina Huanca"
-              style={{ border: 0 }}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            />
+          <div className="col-12 col-md-8 col-lg-6 mt-3">
+            <div className="ratio ratio-16x9">
+              <iframe
+                src={mapSrc}
+                title="Casona Museo Catalina Huanca"
+                style={{ border: 0 }}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+            </div>
           </div>
         )}
       </div>

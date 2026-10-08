@@ -34,7 +34,7 @@ export default async function RecursosPage() {
   ]);
 
   return (
-    <div className="d-flex flex-column gap-4 p-3">
+    <div className="d-flex flex-column gap-4 px-4 px-md-5 py-3">
       <div>
         <h5>{t("heading")}</h5>
         {page?.intro && <div>{page.intro}</div>}

@@ -74,7 +74,8 @@ export default async function RootLayout({
   const { isEnabled: isDraftMode } = await draftMode();
   const menuItems = [
     { name: t("home"), href: "/" },
-    { name: t("exhibitions"), href: "/exhibiciones" },
+    // Hidden until there are exhibitions to show; restore along with EXHIBITIONS_ENABLED in exhibiciones/page.tsx.
+    // { name: t("exhibitions"), href: "/exhibiciones" },
     { name: t("news"), href: "/noticias" },
     { name: t("resources"), href: "/recursos" },
     { name: t("visit"), href: "/visitar" },
