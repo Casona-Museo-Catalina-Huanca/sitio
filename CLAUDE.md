@@ -22,8 +22,14 @@ Run from `sitio/`:
 - `npm run build` — production build
 - `npm run start` — run the production build
 - `npm run lint` — ESLint (flat config, `eslint-config-next` core-web-vitals + typescript rules)
+- `npm run preview` — build with the OpenNext adapter and run the Worker locally on Cloudflare's runtime (http://localhost:8787)
+- `npm run deploy` — build with OpenNext and deploy to Cloudflare Workers (normally done by Cloudflare's Git-connected build on push to `main`)
 
 There is no test script/framework configured in this package.
+
+The site is hosted on Cloudflare Workers via `@opennextjs/cloudflare` (config in `sitio/wrangler.jsonc` and `sitio/open-next.config.ts`). After adding or upgrading dependencies in `sitio`, regenerate the lockfile with `npx npm@10.9.2 install`. Why: Cloudflare's build runs `npm ci` with npm 10.9.2, and npm 11 leaves platform-specific optional packages (e.g. `@rolldown/binding-*`) out of the lockfile, so the Cloudflare install fails with `Missing: ... from lock file`.
+
+The `overrides` entry in `sitio/package.json` pins wrangler's esbuild to Sanity's version (0.28.2). Why: wrangler, Sanity's CLI and OpenNext each pin a different esbuild, and npm hoists only one esbuild platform binary, so without the override wrangler's esbuild install fails with `Expected "x" but got "y"`. Keep it unless those versions line up again.
 
 ### studio-casona-museo-sitio-web (Sanity Studio)
 Run from `studio-casona-museo-sitio-web/`:
