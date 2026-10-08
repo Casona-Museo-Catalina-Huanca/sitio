@@ -61,7 +61,7 @@ export default async function VisitarPage() {
   const mapSrc = map && `https://maps.google.com/maps?q=${map.lat},${map.lng}&z=17&hl=${mapLanguage}&output=embed`;
 
   return (
-    <div className="p-3 d-flex flex-column gap-4">
+    <div className="px-4 px-md-5 py-3 d-flex flex-column gap-4">
       <h5>{t("heading")}</h5>
       <div className="d-flex flex-column gap-2">
         <h5 className="mb-0">{t("contactHeading")}</h5>
