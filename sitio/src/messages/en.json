@@ -10,7 +10,8 @@
     "visit": "Visit and Contact Us"
   },
   "Header": {
-    "siteTitle": "Casona Museo Catalina Huanca"
+    "siteTitle": "Casona Museo Catalina Huanca",
+    "menu": "Menu"
   },
   "HomePage": {
     "imageAlt": "Casona Museo"

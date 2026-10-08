@@ -7,6 +7,12 @@ interface HeaderProps {
   menuItems: MenuItem[];
 };
 
+interface LanguageSwitcherProps {
+  className?: string;
+  // Called when a language is picked, e.g. to close the mobile menu.
+  onSelect?: () => void;
+}
+
 interface CarouselImage {
   key: string;
   src: string;
