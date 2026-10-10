@@ -1,4 +1,4 @@
-import {defineConfig} from 'sanity'
+import {defineConfig, isDev} from 'sanity'
 import {structureTool} from 'sanity/structure'
 import {presentationTool} from 'sanity/presentation'
 import {visionTool} from '@sanity/vision'
@@ -31,7 +31,8 @@ export default defineConfig({
         },
       },
     }),
-    visionTool(),
+    // GROQ query tool for development only; hidden from the client in the deployed Studio.
+    ...(isDev ? [visionTool()] : []),
     esESLocale(),
     internationalizedArray({
       languages: LANGUAGES,
@@ -40,6 +41,9 @@ export default defineConfig({
       languageDisplay: 'titleOnly',
     }),
   ],
+
+  // Releases (scheduling batches of changes) aren't used, so hide the tab.
+  releases: {enabled: false},
 
   schema: {
     types: schemaTypes,
