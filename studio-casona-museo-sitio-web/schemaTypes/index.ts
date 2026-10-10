@@ -17,6 +17,6 @@ export const schemaTypes = [
 ]
 
 // Page-level documents that exist exactly once. Each is stored with its type name as
-// its document ID, pinned at the top of the Studio sidebar, and can't be created,
-// duplicated or deleted.
+// its document ID, listed by hand in structure.ts, and can't be created, duplicated
+// or deleted.
 export const SINGLETON_TYPES = new Set(['siteSettings', 'homePage', 'visitPage', 'resourcesPage'])
