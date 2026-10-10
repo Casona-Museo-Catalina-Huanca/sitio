@@ -1,5 +1,8 @@
 import {defineField, defineType} from 'sanity'
+import {CalendarIcon} from '@sanity/icons/Calendar'
+import {DocumentTextIcon} from '@sanity/icons/DocumentText'
 import {requireSpanish, spanishValue} from './localized'
+import {FIND_NEW_BUTTON, instructionsField, LANGUAGES_NOTE, PUBLISH_STEP} from './instructions'
 
 export const noticia = defineType({
   name: 'noticia',
@@ -13,6 +16,15 @@ export const noticia = defineType({
     },
   ],
   fields: [
+    instructionsField('Cómo agregar una noticia o un evento', [
+      FIND_NEW_BUTTON,
+      `Escriba el título en "Título". ${LANGUAGES_NOTE}`,
+      '"Fecha de publicación" ya tiene la fecha de hoy. No hace falta cambiarla.',
+      'Si es un evento, ponga el día y la hora en "Fecha del evento". Si es solo una noticia, deje ese espacio vacío.',
+      'Si tiene una foto, haga clic en "Subir" debajo de "Imagen" y elija la foto en su computadora. La foto no es obligatoria.',
+      'Escriba el texto de la noticia en "Descripción".',
+      PUBLISH_STEP,
+    ]),
     defineField({
       name: 'title',
       title: 'Título',
@@ -47,11 +59,15 @@ export const noticia = defineType({
     }),
   ],
   preview: {
-    select: {title: 'title', media: 'image', publishedAt: 'publishedAt'},
-    prepare: ({title, media, publishedAt}) => ({
+    select: {title: 'title', media: 'image', publishedAt: 'publishedAt', eventDate: 'eventDate'},
+    // Matches the site: events show their event date, plain news their publish date.
+    prepare: ({title, media, publishedAt, eventDate}) => ({
       title: spanishValue(title),
-      subtitle: publishedAt ? new Date(publishedAt).toLocaleDateString('es-PE') : undefined,
-      media,
+      subtitle: (eventDate ?? publishedAt)
+        ? new Date(eventDate ?? publishedAt).toLocaleDateString('es-PE')
+        : undefined,
+      // Posts without a photo get an icon for their kind: event or plain news.
+      media: media ?? (eventDate ? CalendarIcon : DocumentTextIcon),
     }),
   },
 })

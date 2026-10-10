@@ -5,7 +5,7 @@ import {visionTool} from '@sanity/vision'
 import {esESLocale} from '@sanity/locale-es-es'
 import {internationalizedArray} from 'sanity-plugin-internationalized-array'
 import {schemaTypes, SINGLETON_TYPES} from './schemaTypes'
-import {BASE_LANGUAGE, blockContent, LANGUAGES} from './schemaTypes/localized'
+import {BASE_LANGUAGE, blockContent, LANGUAGES, text} from './schemaTypes/localized'
 import {structure} from './structure'
 import {resolve} from './presentation/resolve'
 
@@ -36,7 +36,7 @@ export default defineConfig({
     internationalizedArray({
       languages: LANGUAGES,
       defaultLanguages: [BASE_LANGUAGE],
-      fieldTypes: ['string', 'text', blockContent],
+      fieldTypes: ['string', text, blockContent],
       languageDisplay: 'titleOnly',
     }),
   ],

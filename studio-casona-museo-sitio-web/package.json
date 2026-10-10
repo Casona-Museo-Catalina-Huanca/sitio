@@ -17,6 +17,7 @@
   "dependencies": {
     "@sanity/icons": "^5.2.3",
     "@sanity/locale-es-es": "^1.2.39",
+    "@sanity/ui": "^4.4.0",
     "@sanity/vision": "^6.18.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",

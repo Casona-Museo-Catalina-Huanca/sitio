@@ -1,32 +1,30 @@
-import {defineArrayMember, defineField, defineType} from 'sanity'
+import {defineArrayMember, defineField, defineType, type ObjectInputProps} from 'sanity'
+import {ClockIcon} from '@sanity/icons/Clock'
+import {HomeIcon} from '@sanity/icons/Home'
+import {BottleIcon} from '@sanity/icons/Bottle'
 import {requireSpanish, spanishValue} from './localized'
+import {pageInstructionsField} from './instructions'
+
+// Preview icon for each "icon" option in the hours list. @sanity/icons has no museum
+// or restaurant icon, so these are the closest matches.
+const HOURS_ICONS = {
+  museum: HomeIcon,
+  restaurant: BottleIcon,
+  other: ClockIcon,
+}
 
 export const visitPage = defineType({
   name: 'visitPage',
-  title: 'Visitar y contactarnos',
+  title: 'Página: Visitar y contactarnos',
   type: 'document',
   fieldsets: [
-    {name: 'contact', title: 'Contacto'},
-    {name: 'restaurant', title: 'Restaurante'},
-    {name: 'lodging', title: 'Hospedaje'},
-    {name: 'location', title: 'Ubicación'},
+    {name: 'contact', title: 'Contactos del museo', options: {collapsible: true, collapsed: false}},
+    {name: 'restaurant', title: 'Detalles del restaurante', options: {collapsible: true, collapsed: false}},
+    {name: 'lodging', title: 'Hospedaje', options: {collapsible: true, collapsed: false}},
+    {name: 'location', title: 'Ubicación', options: {collapsible: true, collapsed: false}},
   ],
   fields: [
-    defineField({
-      name: 'phone',
-      title: 'WhatsApp / teléfono',
-      description: 'Con código de país, por ejemplo: +51 956 639 370',
-      type: 'string',
-      fieldset: 'contact',
-      validation: (Rule) =>
-        Rule.required().regex(/^\+[\d ]+$/, {name: 'número con código de país'}),
-    }),
-    defineField({
-      name: 'phoneDescription',
-      title: 'Descripción del contacto',
-      type: 'internationalizedArrayText',
-      fieldset: 'contact',
-    }),
+    pageInstructionsField('Visitar y contactarnos'),
     defineField({
       name: 'email',
       title: 'Correo electrónico',
@@ -41,6 +39,29 @@ export const visitPage = defineType({
       fieldset: 'contact',
     }),
     defineField({
+      name: 'phone',
+      title: 'WhatsApp / teléfono',
+      description: 'Con código de país, por ejemplo: +51 912 345 678',
+      type: 'string',
+      fieldset: 'contact',
+      validation: (Rule) =>
+        Rule.required()
+        .regex(/^\+[\d ]+$/, {name: 'número con código de país'})
+        .error('El número debe incluir el código de país, por ejemplo: +51 912 345 678'),
+    }),
+    defineField({
+      name: 'phoneDescription',
+      title: 'Descripción del WhatsApp / teléfono. ¿Quién responde? ¿Para qué se puede usar?',
+      type: 'internationalizedArrayText',
+      fieldset: 'contact',
+    }),
+    defineField({
+      name: 'restaurantUrl',
+      title: 'Enlace',
+      type: 'url',
+      fieldset: 'restaurant',
+    }),
+    defineField({
       name: 'restaurantName',
       title: 'Nombre',
       type: 'internationalizedArrayString',
@@ -53,21 +74,15 @@ export const visitPage = defineType({
       fieldset: 'restaurant',
     }),
     defineField({
-      name: 'restaurantUrl',
-      title: 'Enlace',
+      name: 'lodgingUrl',
+      title: 'Enlace del Airbnb',
       type: 'url',
-      fieldset: 'restaurant',
-    }),
-    defineField({
-      name: 'lodgingLabel',
-      title: 'Texto del enlace',
-      type: 'internationalizedArrayString',
       fieldset: 'lodging',
     }),
     defineField({
-      name: 'lodgingUrl',
-      title: 'Enlace (Airbnb)',
-      type: 'url',
+      name: 'lodgingLabel',
+      title: 'Descripción del enlace',
+      type: 'internationalizedArrayString',
       fieldset: 'lodging',
     }),
     defineField({
@@ -111,10 +126,11 @@ export const visitPage = defineType({
             }),
           ],
           preview: {
-            select: {place: 'place', schedule: 'schedule'},
-            prepare: ({place, schedule}) => ({
+            select: {place: 'place', schedule: 'schedule', icon: 'icon'},
+            prepare: ({place, schedule, icon}) => ({
               title: spanishValue(place),
               subtitle: spanishValue(schedule),
+              media: HOURS_ICONS[icon as keyof typeof HOURS_ICONS] ?? HOURS_ICONS.other,
             }),
           },
         }),
@@ -133,6 +149,16 @@ export const visitPage = defineType({
         'Solo cambiar si la casona se muda. Para obtener las coordenadas: abra Google Maps en una computadora, haga clic derecho sobre el lugar y haga clic en los números que aparecen arriba del menú (por ejemplo -12.0545416, -75.2402384) para copiarlos. El primer número es la latitud y el segundo es la longitud.',
       type: 'geopoint',
       fieldset: 'location',
+      // The site only uses latitude and longitude, so hide geopoint's altitude input.
+      components: {
+        input: (props: ObjectInputProps) =>
+          props.renderDefault({
+            ...props,
+            members: props.members.filter(
+              (member) => !(member.kind === 'field' && member.name === 'alt'),
+            ),
+          }),
+      },
     }),
     defineField({
       name: 'directions',
