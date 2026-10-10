@@ -82,7 +82,7 @@ export const FIND_NEW_BUTTON =
   'Para empezar uno nuevo: en la lista de la izquierda, haga clic en el más (+) que está arriba de la lista. Se abre un formulario vacío como este.'
 
 export const PUBLISH_STEP =
-  'Cuando termine, haga clic en el botón verde "Publicar", abajo a la derecha. Hasta que haga clic en "Publicar", nada aparece en la página web. No se preocupe si se cierra la ventana: lo que escribe se guarda solo.'
+  'Cuando termine, haga clic en el botón "Publicar", abajo a la derecha. Hasta que haga clic en "Publicar", nada aparece en la página web. No se preocupe si se cierra la ventana: lo que escribe se guarda solo.'
 
 export const LANGUAGES_NOTE =
   'Solo el español es obligatorio. Puede dejar vacíos el inglés y el Wanka limay.'
@@ -90,6 +90,6 @@ export const LANGUAGES_NOTE =
 // Shown instead of a type's own steps once a document is published and filled in.
 const EDIT_STEPS = [
   'Esto ya está publicado en la página web. Para cambiar algo, haga clic en el texto que quiere cambiar y escriba.',
-  'Cuando termine, haga clic en el botón verde "Publicar", abajo a la derecha. Sus cambios no aparecen en la página web hasta que haga clic en "Publicar". Lo que escribe se guarda solo.',
+  'Cuando termine, haga clic en el botón "Publicar", abajo a la derecha. Sus cambios no aparecen en la página web hasta que haga clic en "Publicar". Lo que escribe se guarda solo.',
   FIND_NEW_BUTTON,
 ]

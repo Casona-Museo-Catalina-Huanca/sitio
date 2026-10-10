@@ -40,6 +40,7 @@ export const structure: StructureResolver = (S) =>
         .id('instrucciones')
         .icon(HelpCircleIcon)
         .child(S.component(UsageManual).id('instrucciones').title('Instrucciones de uso')),
+      singletonItem(S, 'siteSettings', 'Configuración del sitio', CogIcon),
       S.divider().title('Editar las páginas'),
       singletonItem(S, 'homePage', 'Quienes somos', HomeIcon),
       singletonItem(S, 'resourcesPage', 'Recursos educativos', BookIcon),
@@ -48,6 +49,4 @@ export const structure: StructureResolver = (S) =>
       collectionItem(S, 'noticia', 'Noticias y eventos', CalendarIcon),
       collectionItem(S, 'educationalMaterial', 'Recursos educativos', BookIcon),
       collectionItem(S, 'exhibition', 'Exhibiciones', ImagesIcon),
-      S.divider(),
-      singletonItem(S, 'siteSettings', 'Configuración del sitio', CogIcon),
     ])

@@ -28,7 +28,7 @@ const SECTIONS: Section[] = [
     icon: InfoOutlineIcon,
     title: 'Lo más importante',
     items: [
-      'Nada aparece en la página web hasta que haga clic en el botón verde "Publicar", abajo a la derecha.',
+      'Nada aparece en la página web hasta que haga clic en el botón "Publicar", abajo a la derecha.',
       'Lo que escribe se guarda solo. Si se cierra la ventana, no pierde nada.',
       'Si se equivoca antes de publicar, no pasa nada: la página web no cambia.',
     ],
@@ -50,7 +50,7 @@ const SECTIONS: Section[] = [
       'En la lista de la izquierda, bajo "Subir contenido", haga clic en la sección que corresponde. Por ejemplo: "Noticias y eventos".',
       'Haga clic en el más (+) que está arriba de la lista.',
       'Llene el formulario. Arriba del formulario hay un recuadro azul que explica cada paso.',
-      'Haga clic en el botón verde "Publicar".',
+      'Haga clic en el botón "Publicar".',
     ],
   },
   {
@@ -63,7 +63,7 @@ const SECTIONS: Section[] = [
       'Haga clic en "Presentation", en la parte de arriba de la pantalla.',
       'Verá la página web. Busque lo que quiere cambiar y haga clic en ese texto.',
       'Se abre el formulario con ese texto. Cámbielo ahí. Verá el cambio en la página antes de publicarlo.',
-      'Haga clic en el botón verde "Publicar" para que el cambio aparezca en la página web.',
+      'Haga clic en el botón "Publicar" para que el cambio aparezca en la página web.',
     ],
     notes: [
       'También puede hacerlo sin "Presentation": busque la página o la noticia en la lista de la izquierda, haga clic en ella, cambie el texto y haga clic en "Publicar".',
