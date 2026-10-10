@@ -26,16 +26,26 @@ export const blockContent = defineField({
   ],
 })
 
+// Plain multi-line text, shorter than Sanity's default 10 rows so a field with
+// several languages open doesn't take over the form.
+export const text = defineField({
+  name: 'text',
+  type: 'text',
+  rows: 3,
+})
+
 type LocalizedItem = {language?: string; value?: unknown}
 
 const hasContent = (value: unknown) =>
   Array.isArray(value) ? value.length > 0 : Boolean(value)
 
+// Whether an internationalized array field has Spanish content.
+export const hasSpanish = (items: LocalizedItem[] | undefined) =>
+  Boolean(items?.some((item) => item.language === BASE_LANGUAGE && hasContent(item.value)))
+
 // Validation for internationalized array fields that must have Spanish text.
 export const requireSpanish: CustomValidator<LocalizedItem[] | undefined> = (items) =>
-  items?.some((item) => item.language === BASE_LANGUAGE && hasContent(item.value))
-    ? true
-    : 'El texto en español es obligatorio.'
+  hasSpanish(items) ? true : 'El texto en español es obligatorio.'
 
 // Returns the Spanish value of an internationalized array field, for Studio previews.
 export function spanishValue(items: LocalizedItem[] | undefined): string | undefined {

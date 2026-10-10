@@ -3,9 +3,11 @@ import type {StructureBuilder, StructureResolver} from 'sanity/structure'
 import {BookIcon} from '@sanity/icons/Book'
 import {CalendarIcon} from '@sanity/icons/Calendar'
 import {CogIcon} from '@sanity/icons/Cog'
+import {HelpCircleIcon} from '@sanity/icons/HelpCircle'
 import {HomeIcon} from '@sanity/icons/Home'
 import {ImagesIcon} from '@sanity/icons/Images'
 import {PinIcon} from '@sanity/icons/Pin'
+import {UsageManual} from './manual'
 
 // Singletons open straight into their one document, whose ID is the type name.
 const singletonItem = (
@@ -32,6 +34,12 @@ export const structure: StructureResolver = (S) =>
   S.list()
     .title('Contenido')
     .items([
+      // A read-only manual, not a document: nothing to edit, publish or delete.
+      S.listItem()
+        .title('Instrucciones de uso')
+        .id('instrucciones')
+        .icon(HelpCircleIcon)
+        .child(S.component(UsageManual).id('instrucciones').title('Instrucciones de uso')),
       S.divider().title('Editar las páginas'),
       singletonItem(S, 'homePage', 'Quienes somos', HomeIcon),
       singletonItem(S, 'resourcesPage', 'Recursos educativos', BookIcon),

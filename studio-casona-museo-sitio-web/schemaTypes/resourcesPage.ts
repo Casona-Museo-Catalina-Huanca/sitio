@@ -1,14 +1,16 @@
 import {defineField, defineType} from 'sanity'
+import {pageInstructionsField} from './instructions'
 
 export const resourcesPage = defineType({
   name: 'resourcesPage',
-  title: 'Página de recursos educativos',
+  title: 'Página: Recursos educativos',
   type: 'document',
   fields: [
+    pageInstructionsField('Recursos educativos'),
     defineField({
       name: 'intro',
       title: 'Introducción',
-      description: 'Texto que aparece arriba de la lista de recursos.',
+      description: 'El texto que aparece arriba de la lista de recursos. Pon una descripción breve de los recursos educativos y cómo se pueden usar.',
       type: 'internationalizedArrayText',
     }),
   ],
