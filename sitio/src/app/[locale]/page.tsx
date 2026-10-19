@@ -8,15 +8,16 @@ import HomePageCarousel from "@/src/components/home-carousel";
 
 const HOME_QUERY = defineQuery(
   `*[_id == "homePage"][0]{
-    "carousel": carousel[]{ _key, "caption": ${localized("caption")}, images[]{ _key, asset, crop, hotspot } },
+    "carousel": carousel[]{ _key, "caption": ${localized("caption")}, images[]{ _key, asset, crop, hotspot, "lqip": asset->metadata.lqip } },
     "sections": sections[]{ _key, "heading": ${localized("heading")}, "body": ${localized("body")} }
   }`
 );
 
-// Carousel photos are requested at this width (px); next/image resizes them further per screen.
-const CAROUSEL_IMAGE_WIDTH = 1920;
-
-type SanityCarouselImage = SanityImageSource & { _key: string; hotspot?: { x: number; y: number } };
+type SanityCarouselImage = SanityImageSource & {
+  _key: string;
+  hotspot?: { x: number; y: number };
+  lqip?: string;
+};
 
 type HomePage = {
   carousel?: { _key: string; caption?: string; images?: SanityCarouselImage[] }[];
@@ -37,8 +38,10 @@ export default async function Home() {
     caption: slide.caption,
     images: (slide.images ?? []).map((image) => ({
       key: image._key,
-      src: urlFor(image).width(CAROUSEL_IMAGE_WIDTH).url(),
+      // The carousel's image loader adds the width for each screen size.
+      src: urlFor(image).url(),
       position: image.hotspot ? `${image.hotspot.x * 100}% ${image.hotspot.y * 100}%` : "center",
+      blurDataURL: image.lqip,
     })),
   }));
 

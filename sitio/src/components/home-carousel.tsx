@@ -1,6 +1,7 @@
 "use client";
 
-import Image from "next/image";
+// Loads photos straight from Sanity's image CDN at each screen size, skipping the Worker's image resizing.
+import { Image } from "next-sanity/image";
 import Carousel from "react-bootstrap/Carousel";
 
 // Slides come from the "Página de inicio" document in Sanity (see the home page).
@@ -11,7 +12,7 @@ export default function HomePageCarousel({ slides, alt }: { slides: CarouselSlid
       {slides.map(({ key, images, caption }, slideIndex) => (
         <Carousel.Item key={key}>
           <div className="d-flex w-100" style={{ height: "350px" }}>
-            {images.map(({ key, src, position }) => (
+            {images.map(({ key, src, position, blurDataURL }) => (
               <div key={key} className="position-relative flex-fill h-100">
                 <Image
                   src={src}
@@ -20,7 +21,12 @@ export default function HomePageCarousel({ slides, alt }: { slides: CarouselSlid
                   sizes={`${Math.round(100 / images.length)}vw`}
                   className="object-fit-cover"
                   style={{ objectPosition: position }}
-                  priority={slideIndex === 0}
+                  // Load every slide up front so photos are ready before the carousel rotates to them;
+                  // only the first slide jumps the queue.
+                  loading="eager"
+                  fetchPriority={slideIndex === 0 ? "high" : "auto"}
+                  placeholder={blurDataURL ? "blur" : "empty"}
+                  blurDataURL={blurDataURL}
                 />
               </div>
             ))}

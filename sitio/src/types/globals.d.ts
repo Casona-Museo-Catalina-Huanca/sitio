@@ -18,6 +18,8 @@ interface CarouselImage {
   src: string;
   // CSS object-position: which part of the photo stays visible when it's cropped.
   position: string;
+  // Tiny blurred preview from Sanity, shown while the full photo loads.
+  blurDataURL?: string;
 }
 
 interface CarouselSlide {
