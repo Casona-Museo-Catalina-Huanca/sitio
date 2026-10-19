@@ -1,4 +1,4 @@
-import {defineConfig, isDev} from 'sanity'
+import {defineConfig, defineLocaleResourceBundle, isDev} from 'sanity'
 import {structureTool} from 'sanity/structure'
 import {presentationTool} from 'sanity/presentation'
 import {visionTool} from '@sanity/vision'
@@ -41,6 +41,17 @@ export default defineConfig({
       languageDisplay: 'titleOnly',
     }),
   ],
+
+  i18n: {
+    bundles: [
+      // Shorter label for the form tab that shows every field (Sanity's own is "Todos los campos").
+      defineLocaleResourceBundle({
+        locale: 'es-ES',
+        namespace: 'studio',
+        resources: {'inputs.object.field-group-tabs.all-fields-title': 'Todos'},
+      }),
+    ],
+  },
 
   // Releases (scheduling batches of changes) aren't used, so hide the tab.
   releases: {enabled: false},

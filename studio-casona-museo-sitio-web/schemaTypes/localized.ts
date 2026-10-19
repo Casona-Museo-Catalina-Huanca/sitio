@@ -34,9 +34,9 @@ export const text = defineField({
   rows: 3,
 })
 
-type LocalizedItem = {language?: string; value?: unknown}
+export type LocalizedItem = {language?: string; value?: unknown}
 
-const hasContent = (value: unknown) =>
+export const hasContent = (value: unknown) =>
   Array.isArray(value) ? value.length > 0 : Boolean(value)
 
 // Whether an internationalized array field has Spanish content.

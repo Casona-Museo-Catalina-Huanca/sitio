@@ -77,6 +77,9 @@ const SECTIONS: Section[] = [
       'Cada texto tiene espacio para español, inglés y Wanka limay.',
       'Solo el español es obligatorio. Si deja vacío el inglés o el Wanka limay, la página web muestra el texto en español.',
     ],
+    notes: [
+      'Para traducir al Wanka limay: abra una página o una noticia y haga clic en la pestaña "Falta traducir al Wanka limay", arriba del formulario. Solo verá los textos que todavía no tienen traducción. Cuando termine, haga clic en "Publicar".',
+    ],
   },
   {
     icon: ImageIcon,

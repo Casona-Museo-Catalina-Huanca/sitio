@@ -5,6 +5,7 @@ import {siteSettings} from './siteSettings'
 import {homePage} from './homePage'
 import {visitPage} from './visitPage'
 import {resourcesPage} from './resourcesPage'
+import {withTranslationTab} from './translationTab'
 
 export const schemaTypes = [
   siteSettings,
@@ -14,7 +15,7 @@ export const schemaTypes = [
   noticia,
   exhibition,
   educationalMaterial,
-]
+].map(withTranslationTab)
 
 // Page-level documents that exist exactly once. Each is stored with its type name as
 // its document ID, listed by hand in structure.ts, and can't be created, duplicated
