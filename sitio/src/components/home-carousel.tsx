@@ -6,7 +6,16 @@ import Carousel from "react-bootstrap/Carousel";
 
 // Slides come from the "Página de inicio" document in Sanity (see the home page).
 // Each slide shows its images side by side, splitting the width evenly.
-export default function HomePageCarousel({ slides, alt }: { slides: CarouselSlide[]; alt: string }) {
+export default function HomePageCarousel({
+  slides,
+  alt,
+  onFirstSlideImageLoad,
+}: {
+  slides: CarouselSlide[];
+  alt: string;
+  // Called once for each photo on the first slide when it finishes loading.
+  onFirstSlideImageLoad?: () => void;
+}) {
   return (
     <Carousel>
       {slides.map(({ key, images, caption }, slideIndex) => (
@@ -27,6 +36,7 @@ export default function HomePageCarousel({ slides, alt }: { slides: CarouselSlid
                   fetchPriority={slideIndex === 0 ? "high" : "auto"}
                   placeholder={blurDataURL ? "blur" : "empty"}
                   blurDataURL={blurDataURL}
+                  onLoad={slideIndex === 0 ? onFirstSlideImageLoad : undefined}
                 />
               </div>
             ))}

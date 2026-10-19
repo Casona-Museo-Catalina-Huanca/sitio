@@ -4,7 +4,7 @@ import { localized } from "@/src/sanity/localized";
 import { defineQuery, PortableText, type PortableTextBlock } from "next-sanity";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { SanityImageSource } from "@sanity/image-url";
-import HomePageCarousel from "@/src/components/home-carousel";
+import HomePageContent from "@/src/components/home-page-content";
 
 const HOME_QUERY = defineQuery(
   `*[_id == "homePage"][0]{
@@ -47,15 +47,16 @@ export default async function Home() {
 
   return (
     <div className="text-dark mt-2">
-      {slides.length > 0 && <HomePageCarousel slides={slides} alt={t("imageAlt")} />}
-      <div className="d-flex flex-column gap-4 px-4 px-md-5 py-3">
-        {page?.sections?.map((section) => (
-          <div key={section._key}>
-            <h5>{section.heading.toLocaleUpperCase()}</h5>
-            <PortableText value={section.body} />
-          </div>
-        ))}
-      </div>
+      <HomePageContent slides={slides} alt={t("imageAlt")}>
+        <div className="d-flex flex-column gap-4 px-4 px-md-5 py-3">
+          {page?.sections?.map((section) => (
+            <div key={section._key}>
+              <h5>{section.heading.toLocaleUpperCase()}</h5>
+              <PortableText value={section.body} />
+            </div>
+          ))}
+        </div>
+      </HomePageContent>
     </div>
   );
 }

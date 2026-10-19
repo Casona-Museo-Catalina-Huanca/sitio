@@ -89,7 +89,8 @@ export default async function RootLayout({
       <body className="min-h-full flex flex-col">
         <NextIntlClientProvider>
           <Header menuItems={menuItems} />
-          <div className="bg-light text-dark">
+          {/* Fills the rest of the screen so the light background shows even while the page is blank. */}
+          <div className="bg-light text-dark flex-grow-1">
             {children}
           </div>
           {isDraftMode && <DisableDraftMode />}
