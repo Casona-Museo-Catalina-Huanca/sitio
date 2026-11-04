@@ -89,7 +89,7 @@ export default async function NoticiasPage() {
                 <div>{formatDate((isEvent ? noticia.eventDate : noticia.publishedAt) as string)}</div>
                 {isEvent && <div>{formatTime(noticia.eventDate as string)}</div>}
               </div>
-                <Badge bg="" className={`rounded-0 ${isEvent ? "text-dark text-bg-info" : "text-dark text-bg-primary2"}`}>
+                <Badge bg="" className={`rounded-0 fw-normal ${isEvent ? "text-dark text-bg-info" : "text-dark text-bg-primary2"}`}>
                   {isEvent ? t("tagEvent") : t("tagNews")}
                 </Badge>
             </Col>
