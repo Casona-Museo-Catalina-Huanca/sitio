@@ -4,10 +4,10 @@ import {pageInstructionsField} from './instructions'
 
 export const homePage = defineType({
   name: 'homePage',
-  title: 'Página: Quienes somos',
+  title: 'Página: Quiénes somos',
   type: 'document',
   fields: [
-    pageInstructionsField('Quienes somos'),
+    pageInstructionsField('Quiénes somos'),
     defineField({
       name: 'carousel',
       title: 'Carrusel de fotos',

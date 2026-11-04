@@ -9,6 +9,7 @@ import { notFound } from "next/navigation";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import "@/src/app/globals.scss";
 import DisableDraftMode from "@/src/components/disable-draft-mode";
+import Footer from "@/src/components/footer";
 import Header from "@/src/components/header";
 import { routing } from "@/src/i18n/routing";
 import { SanityLive, sanityFetch } from "@/src/sanity/live";
@@ -93,6 +94,7 @@ export default async function RootLayout({
           <div className="bg-light text-dark flex-grow-1">
             {children}
           </div>
+          <Footer />
           {isDraftMode && <DisableDraftMode />}
         </NextIntlClientProvider>
         {/* Keeps content up to date as it changes in Sanity (drafts too, in draft mode). */}

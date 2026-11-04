@@ -3,7 +3,7 @@
     "title": "Casona Museo Catalina Huanca"
   },
   "Nav": {
-    "home": "Quienes somos",
+    "home": "Quiénes somos",
     "exhibitions": "Exhibiciones",
     "news": "Noticias",
     "resources": "Recursos educativos",
@@ -12,6 +12,10 @@
   "Header": {
     "siteTitle": "Casona Museo Catalina Huanca",
     "menu": "Menú"
+  },
+  "Footer": {
+    "nameLine1": "Casona Museo",
+    "nameLine2": "Catalina Huanca"
   },
   "HomePage": {
     "imageAlt": "Casona Museo"

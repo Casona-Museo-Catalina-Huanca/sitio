@@ -13,6 +13,10 @@
     "siteTitle": "Casona Museo Catalina Huanca",
     "menu": "Menu"
   },
+  "Footer": {
+    "nameLine1": "Casona Museo",
+    "nameLine2": "Catalina Huanca"
+  },
   "HomePage": {
     "imageAlt": "Casona Museo"
   },

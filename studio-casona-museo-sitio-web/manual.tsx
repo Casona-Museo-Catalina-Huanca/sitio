@@ -37,7 +37,7 @@ const SECTIONS: Section[] = [
     icon: ThListIcon,
     title: 'Cómo está organizado',
     items: [
-      '"Editar las páginas" tiene los textos fijos de cada página: Quienes somos, Recursos educativos y Visitar y contactarnos.',
+      '"Editar las páginas" tiene los textos fijos de cada página: Quiénes somos, Recursos educativos y Visitar y contactarnos.',
       '"Subir contenido" tiene las cosas que se agregan una por una: noticias y eventos, recursos educativos y exhibiciones.',
       '"Configuración del sitio" tiene la descripción de la página que muestran Google y las redes sociales. Casi nunca hace falta cambiarla.',
     ],

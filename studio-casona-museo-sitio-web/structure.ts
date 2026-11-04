@@ -42,7 +42,7 @@ export const structure: StructureResolver = (S) =>
         .child(S.component(UsageManual).id('instrucciones').title('Instrucciones de uso')),
       singletonItem(S, 'siteSettings', 'Configuración del sitio', CogIcon),
       S.divider().title('Editar las páginas'),
-      singletonItem(S, 'homePage', 'Quienes somos', HomeIcon),
+      singletonItem(S, 'homePage', 'Quiénes somos', HomeIcon),
       singletonItem(S, 'resourcesPage', 'Recursos educativos', BookIcon),
       singletonItem(S, 'visitPage', 'Visitar y contactarnos', PinIcon),
       S.divider().title('Subir contenido'),
