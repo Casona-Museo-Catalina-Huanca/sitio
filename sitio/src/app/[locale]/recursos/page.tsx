@@ -70,7 +70,7 @@ export default async function RecursosPage() {
                       const files = (recurso.files ?? []) as ResourceFile[];
                       return (
                         // Text on the left; with a single file, its links sit on the right, centered on the box's height.
-                        <div key={recurso._id} className="bg-white text-dark border rounded px-3 py-2 d-flex align-items-center gap-3">
+                        <div key={recurso._id} className="bg-white text-dark px-3 py-2 d-flex align-items-center gap-3">
                           <div className="flex-grow-1" style={{ minWidth: 0 }}>
                             <div className="fs-5 d-flex align-items-center">
                               <i className="bi bi-file-earmark-text me-2" aria-hidden="true" />

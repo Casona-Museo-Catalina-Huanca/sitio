@@ -17,8 +17,8 @@ const TIME_ZONE = "America/Lima";
 
 // Every timeline row (month headings and posts) carries the same left border, so the line runs unbroken down the feed.
 // border-2 sets the width on all sides (and Tailwind's preflight makes every border solid), so the other edges are zeroed explicitly.
-const TIMELINE_ROW = "position-relative border-start border-2 border-top-0 border-end-0 border-bottom-0 border-dark ps-4";
-const TIMELINE_DOT_SIZE = 14;
+const TIMELINE_ROW = "position-relative ps-4";
+// const TIMELINE_DOT_SIZE = 14;
 
 // Images keep their proportions but are bounded to this box (px), so they sit below the description as a thumbnail.
 const IMAGE_MAX_WIDTH = 300;
@@ -49,16 +49,17 @@ export default async function NoticiasPage() {
     sanityFetch({ query: NOTICIAS_QUERY, params: { locale } }) as Promise<{ data: SanityDocument[] }>,
     getTranslations("NoticiasPage"),
   ]);
-  // English dates render as MM/DD/YYYY; Spanish and Wanka share DD/MM/YYYY.
-  const dateLocale = locale === "en" ? "en-US" : "es-PE";
-  const numericDate = { day: "2-digit", month: "2-digit", year: "numeric", timeZone: TIME_ZONE } as const;
-
-  const formatDate = (value: string) =>
-    new Date(value).toLocaleDateString(dateLocale, numericDate);
-  const formatDateTime = (value: string) =>
-    new Date(value).toLocaleString(dateLocale, { ...numericDate, hour: "numeric", minute: "2-digit" });
   // Month names use generic "es": es-PE spells September "setiembre", and we want "septiembre".
   const monthLocale = locale === "en" ? "en-US" : "es";
+  // Times use es-PE for "5:00 p. m."; generic "es" gives a 24-hour "17:00".
+  const timeLocale = locale === "en" ? "en-US" : "es-PE";
+
+  // Dates in words without the year (the month heading above shows it): "20 de agosto" in Spanish and Wanka, "August 20" in English.
+  const formatDate = (value: string) =>
+    new Date(value).toLocaleDateString(monthLocale, { day: "numeric", month: "long", timeZone: TIME_ZONE });
+  // "5:00 p. m." in Spanish and Wanka, "5:00 PM" in English.
+  const formatTime = (value: string) =>
+    new Date(value).toLocaleTimeString(timeLocale, { hour: "numeric", minute: "2-digit", timeZone: TIME_ZONE });
   const formatMonth = (value: string) =>
     new Date(value).toLocaleDateString(monthLocale, { month: "long", year: "numeric", timeZone: TIME_ZONE });
 
@@ -73,19 +74,18 @@ export default async function NoticiasPage() {
         {/* Timeline dot. translate-middle centers it on the point given by left/top:
             left -1px is the middle of the 2px border (left 0 is its inner edge),
             top is half the date's line height (.small = 0.875rem × 1.5), so it lines up with the date. */}
-        <span
+        {/* <span
           className="position-absolute translate-middle rounded-circle bg-dark"
           style={{ width: TIMELINE_DOT_SIZE, height: TIMELINE_DOT_SIZE, left: -1, top: "calc(0.875rem * 1.5 / 2 + 17px)" }}
-        />
+        /> */}
 
         {/* Reads left to right: date and tag | title, description, then image (if any). Stacks on small screens. */}
         <Row className="g-3">
-          {/* Events show their event date instead of the publish date. */}
+          {/* Events show their event date, with the time on the line below, instead of the publish date. */}
           <Col xs={12} md={2} className="small">
-            <div className="mb-1 d-flex justify-content-between">
-              {isEvent
-                ? formatDateTime(noticia.eventDate as string)
-                : formatDate(noticia.publishedAt as string)}
+            <div className="mb-1">
+              <div>{formatDate((isEvent ? noticia.eventDate : noticia.publishedAt) as string)}</div>
+              {isEvent && <div>{formatTime(noticia.eventDate as string)}</div>}
             </div>
               <Badge bg="" className={`rounded-0 ${isEvent ? "text-dark text-bg-info" : "text-dark text-bg-primary2"}`}>
                 {isEvent ? t("tagEvent") : t("tagNews")}
