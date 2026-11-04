@@ -6,17 +6,40 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Col, Row } from "react-bootstrap";
 import HomePageContent from "@/src/components/home-page-content";
 
+// Each fixed text section of the home page (see homePage.ts in the Studio), resolved to the active locale.
+const section = (field: string) =>
+  `"${field}": ${field}{ "heading": ${localized("heading")}, "body": ${localized("body")} }`;
+
 const HOME_QUERY = defineQuery(
   `*[_id == "homePage"][0]{
     ${CAROUSEL_PROJECTION},
-    "sections": sections[]{ _key, "heading": ${localized("heading")}, "body": ${localized("body")} }
+    ${section("welcome")},
+    ${section("mission")},
+    ${section("vision")},
+    ${section("about")}
   }`
 );
 
+type HomeSection = { heading?: string; body?: PortableTextBlock[] } | null;
+
 type HomePage = {
   carousel?: SanityCarousel;
-  sections?: { _key: string; heading: string; body: PortableTextBlock[] }[];
+  welcome?: HomeSection;
+  mission?: HomeSection;
+  vision?: HomeSection;
+  about?: HomeSection;
 };
+
+// Renders nothing for a section the client hasn't filled in yet.
+function Section({ section }: { section?: HomeSection }) {
+  if (!section?.heading && !section?.body) return null;
+  return (
+    <>
+      {section.heading && <h5>{section.heading.toLocaleUpperCase()}</h5>}
+      {section.body && <PortableText value={section.body} />}
+    </>
+  );
+}
 
 export default async function Home() {
   const locale = await getLocale();
@@ -34,12 +57,24 @@ export default async function Home() {
           {/* Same centered column as the other pages; the carousel above stays full width. */}
           <Row className="justify-content-center">
             <Col lg={9} xl={7} className="d-flex flex-column gap-4">
-              {page?.sections?.map((section) => (
-                <div key={section._key}>
-                  <h5>{section.heading.toLocaleUpperCase()}</h5>
-                  <PortableText value={section.body} />
-                </div>
-              ))}
+              <div>
+                <Section section={page?.welcome} />
+              </div>
+              {/* Mission and vision side by side in white boxes; they stack on small screens. */}
+              <Row className="g-4">
+                {[page?.mission, page?.vision]
+                  .filter((section) => section?.heading || section?.body)
+                  .map((section, index) => (
+                  <Col key={index} xs={12} md={6}>
+                    <div className="bg-white h-100 p-3">
+                      <Section section={section} />
+                    </div>
+                  </Col>
+                ))}
+              </Row>
+              <div>
+                <Section section={page?.about} />
+              </div>
             </Col>
           </Row>
         </div>
