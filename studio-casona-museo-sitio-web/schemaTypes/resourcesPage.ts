@@ -1,5 +1,6 @@
 import {defineField, defineType} from 'sanity'
 import {pageInstructionsField} from './instructions'
+import {carouselField} from './carousel'
 
 export const resourcesPage = defineType({
   name: 'resourcesPage',
@@ -7,6 +8,7 @@ export const resourcesPage = defineType({
   type: 'document',
   fields: [
     pageInstructionsField('Recursos educativos'),
+    carouselField(),
     defineField({
       name: 'intro',
       title: 'Introducción',

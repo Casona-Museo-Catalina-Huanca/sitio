@@ -21,7 +21,6 @@
     "imageAlt": "Casona Museo"
   },
   "NoticiasPage": {
-    "heading": "NOTICIAS",
     "tagEvent": "Evento",
     "tagNews": "Noticia"
   },
@@ -29,13 +28,14 @@
     "heading": "EXHIBICIONES"
   },
   "RecursosPage": {
-    "heading": "RECURSOS EDUCATIVOS",
     "inicial": "INICIAL",
     "primaria": "PRIMARIA",
-    "secundaria": "SECUNDARIA"
+    "secundaria": "SECUNDARIA",
+    "imageAlt": "Casona Museo",
+    "download": "descargar",
+    "open": "abrir"
   },
   "VisitarPage": {
-    "heading": "VISITAR Y CONTACTARNOS",
     "contactHeading": "CONTACTOS",
     "hoursHeading": "HORARIOS",
     "locationHeading": "UBICACIÓN",

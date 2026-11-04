@@ -113,22 +113,19 @@ export default async function NoticiasPage() {
 
   return (
     <div className="px-4 px-md-5 py-3">
-      {/* Narrow centered column with wide side margins; text stays left-aligned. */}
-      <Row className="justify-content-left">
+      {/* Narrow centered column with equal side margins; text stays left-aligned. */}
+      <Row className="justify-content-center">
         <Col lg={9} xl={7}>
-          <h5 className="mb-3">{t("heading")}</h5>
           {groupByMonth(noticias).map((group) => (
             <div key={group.key}>
               <div className={`${TIMELINE_ROW} pb-2`}>
-                {/* Month heading followed by a brown rule running to the right edge of the column.
+                {/* Month heading with a brown rule right below it, running to the right edge of the column.
                     The rule is a filled span rather than a border, since border-2 would draw all four sides under Tailwind's preflight. */}
-                <div className="d-flex align-items-center gap-3">
-                  <h5 className="fs-6 text-uppercase text-dark mb-0">
-                    {/* <i className="bi bi-calendar3 small me-2" aria-hidden="true" /> */}
-                    {formatMonth(group.date)}
-                  </h5>
-                  <span className="flex-grow-1 bg-dark" style={{ height: 2 }} aria-hidden="true" />
-                </div>
+                <h5 className="fs-6 text-uppercase text-dark mb-1">
+                  {/* <i className="bi bi-calendar3 small me-2" aria-hidden="true" /> */}
+                  {formatMonth(group.date)}
+                </h5>
+                <span className="d-block bg-dark" style={{ height: 2 }} aria-hidden="true" />
               </div>
               {group.items.map(renderNoticia)}
             </div>

@@ -21,7 +21,6 @@
     "imageAlt": "TODO: Casona Museo"
   },
   "NoticiasPage": {
-    "heading": "TODO: NOTICIAS",
     "tagEvent": "TODO: Evento",
     "tagNews": "TODO: Noticia"
   },
@@ -29,13 +28,14 @@
     "heading": "TODO: EXHIBICIONES"
   },
   "RecursosPage": {
-    "heading": "TODO: RECURSOS EDUCATIVOS",
     "inicial": "TODO: INICIAL",
     "primaria": "TODO: PRIMARIA",
-    "secundaria": "TODO: SECUNDARIA"
+    "secundaria": "TODO: SECUNDARIA",
+    "imageAlt": "TODO: Casona Museo",
+    "download": "TODO: descargar",
+    "open": "TODO: abrir"
   },
   "VisitarPage": {
-    "heading": "TODO: VISITAR Y CONTACTARNOS",
     "contactHeading": "TODO: CONTACTOS",
     "hoursHeading": "TODO: HORARIOS",
     "locationHeading": "TODO: UBICACIÓN",

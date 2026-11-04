@@ -16,15 +16,17 @@ export default async function Footer() {
         }>,
     ]);
     return (
-        <footer className="bg-dark text-light px-3 py-3 d-flex align-items-center gap-4 justify-content-between">
-            <div className="d-flex align-items-center gap-2 text-start">
+        // Logo and contact info side by side from md up; on narrow screens the info stacks below the logo, left-aligned.
+        <footer className="bg-dark text-light px-3 py-3 d-flex flex-column flex-md-row align-items-start align-items-md-center gap-3 gap-md-4 justify-content-between">
+            <div className="d-flex align-items-center gap-2 text-start flex-shrink-0">
                 <Image src="/images/logo-sin-texto.png" alt="" width={60} height={60} />
                 <div>
                     <h4 className="mb-0">{tFooter("nameLine1")}</h4>
                     <h4 className="mb-0">{tFooter("nameLine2")}</h4>
                 </div>
             </div>
-            <div className="d-flex flex-column gap-1 align-items-end text-center">
+            {/* text-break lets a long address or email wrap instead of overflowing. */}
+            <div className="d-flex flex-column gap-1 align-items-start align-items-md-end text-start text-md-end text-break" style={{ minWidth: 0 }}>
                 <Link href="/visitar" className="text-light text-decoration-none">{t("visit")}</Link>
                 {visit?.address && <div>{visit.address}</div>}
                 {visit?.email && (

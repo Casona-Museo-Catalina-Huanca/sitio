@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import HomePageCarousel from "@/src/components/home-carousel";
+import PhotoCarousel from "@/src/components/photo-carousel";
 
 // Show the page anyway after this long (ms), so a slow or broken photo never leaves it blank.
 const REVEAL_TIMEOUT = 4000;
@@ -30,7 +30,7 @@ export default function HomePageContent({
   return (
     <div className={`fade ${ready ? "show" : ""}`}>
       {slides.length > 0 && (
-        <HomePageCarousel
+        <PhotoCarousel
           slides={slides}
           alt={alt}
           onFirstSlideImageLoad={() => setLoadedCount((count) => count + 1)}
