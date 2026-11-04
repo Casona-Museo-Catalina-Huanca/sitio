@@ -31,6 +31,8 @@ The site is hosted on Cloudflare Workers via `@opennextjs/cloudflare` (config in
 
 The `overrides` entry in `sitio/package.json` pins wrangler's esbuild to Sanity's version (0.28.2). Why: wrangler, Sanity's CLI and OpenNext each pin a different esbuild, and npm hoists only one esbuild platform binary, so without the override wrangler's esbuild install fails with `Expected "x" but got "y"`. Keep it unless those versions line up again.
 
+The `overrides` entry also pins `@swc/core` (loaded by next-intl's plugin when `next.config.ts` loads) to 1.16.2. Why: from 1.16.12, SWC ships its native binary compressed and unpacks it into a cache folder it validates strictly, and Cloudflare's build machines fail that check for both `~/.cache` and `/tmp` (`ERR_SWC_NATIVE_CACHE`, "cache root has a parent writable by another user"), so the build can't load next.config. Setting `SWC_NATIVE_BINDING_CACHE` doesn't help there. Before raising this pin, check that the new SWC version builds on Cloudflare.
+
 ### studio-casona-museo-sitio-web (Sanity Studio)
 Run from `studio-casona-museo-sitio-web/`:
 - `npm install` — install deps

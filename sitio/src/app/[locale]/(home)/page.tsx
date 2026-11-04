@@ -35,7 +35,14 @@ function Section({ section }: { section?: HomeSection }) {
   if (!section?.heading && !section?.body) return null;
   return (
     <>
-      {section.heading && <h5>{section.heading.toLocaleUpperCase()}</h5>}
+      {/* inline-block shrinks the wrapper to the heading's width, so the dark rule under it ends where the text does.
+          The rule is a filled span rather than a border, matching the other pages' heading rules. */}
+      {section.heading && (
+        <div className="d-inline-block mb-2">
+          <h5 className="mb-1">{section.heading.toLocaleUpperCase()}</h5>
+          <span className="d-block bg-dark" style={{ height: 2 }} aria-hidden="true" />
+        </div>
+      )}
       {section.body && <PortableText value={section.body} />}
     </>
   );

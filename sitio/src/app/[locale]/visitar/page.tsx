@@ -48,11 +48,12 @@ const HOURS_ICONS: Record<string, string> = {
 // Shows a URL without its protocol and "www.", e.g. facebook.com/CasonaMuseoCatalinaHuanca.
 const displayUrl = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "");
 
-// Section heading with a dark rule underneath, matching the recursos and noticias pages.
+// Section heading with a dark rule underneath, matching the home and recursos pages; inline-block makes
+// the rule end where the heading text does.
 // The rule is a filled span rather than a border, since border-2 would draw all four sides under Tailwind's preflight.
 function SectionHeading({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mb-2">
+    <div className="d-inline-block mb-2">
       <h5 className="mb-2">{children}</h5>
       <span className="d-block bg-dark" style={{ height: 2 }} aria-hidden="true" />
     </div>

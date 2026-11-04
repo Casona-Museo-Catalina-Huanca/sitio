@@ -79,34 +79,37 @@ export default async function NoticiasPage() {
           style={{ width: TIMELINE_DOT_SIZE, height: TIMELINE_DOT_SIZE, left: -1, top: "calc(0.875rem * 1.5 / 2 + 17px)" }}
         /> */}
 
-        {/* Reads left to right: date and tag | title, description, then image (if any). Stacks on small screens. */}
-        <Row className="g-3">
-          {/* Events show their event date, with the time on the line below, instead of the publish date. */}
-          <Col xs={12} md={2} className="small">
-            <div className="mb-1">
-              <div>{formatDate((isEvent ? noticia.eventDate : noticia.publishedAt) as string)}</div>
-              {isEvent && <div>{formatTime(noticia.eventDate as string)}</div>}
-            </div>
-              <Badge bg="" className={`rounded-0 ${isEvent ? "text-dark text-bg-info" : "text-dark text-bg-primary2"}`}>
-                {isEvent ? t("tagEvent") : t("tagNews")}
-              </Badge>
-          </Col>
-          <Col xs={12} md>
-            <div className="mb-2">{title.toLocaleUpperCase()}</div>
-            {description && <PortableText value={description} />}
-            {noticia.image && dimensions && (
-              <Image
-                src={urlFor(noticia.image).width(IMAGE_MAX_WIDTH * 2).url()}
-                alt={title}
-                width={dimensions.width}
-                height={dimensions.height}
-                sizes={`${IMAGE_MAX_WIDTH}px`}
-                className="d-block w-auto h-auto mt-2"
-                style={{ maxWidth: IMAGE_MAX_WIDTH, maxHeight: IMAGE_MAX_HEIGHT }}
-              />
-            )}
-          </Col>
-        </Row>
+        {/* Each post sits in a white box with no border or rounding.
+            Reads left to right: date and tag | title, description, then image (if any). Stacks on small screens. */}
+        <div className="bg-white p-3">
+          <Row className="g-3">
+            {/* Events show their event date, with the time on the line below, instead of the publish date. */}
+            <Col xs={12} md={2} className="small">
+              <div className="mb-1">
+                <div>{formatDate((isEvent ? noticia.eventDate : noticia.publishedAt) as string)}</div>
+                {isEvent && <div>{formatTime(noticia.eventDate as string)}</div>}
+              </div>
+                <Badge bg="" className={`rounded-0 ${isEvent ? "text-dark text-bg-info" : "text-dark text-bg-primary2"}`}>
+                  {isEvent ? t("tagEvent") : t("tagNews")}
+                </Badge>
+            </Col>
+            <Col xs={12} md>
+              <div className="mb-2">{title.toLocaleUpperCase()}</div>
+              {description && <PortableText value={description} />}
+              {noticia.image && dimensions && (
+                <Image
+                  src={urlFor(noticia.image).width(IMAGE_MAX_WIDTH * 2).url()}
+                  alt={title}
+                  width={dimensions.width}
+                  height={dimensions.height}
+                  sizes={`${IMAGE_MAX_WIDTH}px`}
+                  className="d-block w-auto h-auto mt-2"
+                  style={{ maxWidth: IMAGE_MAX_WIDTH, maxHeight: IMAGE_MAX_HEIGHT }}
+                />
+              )}
+            </Col>
+          </Row>
+        </div>
       </div>
     );
   };
@@ -119,13 +122,15 @@ export default async function NoticiasPage() {
           {groupByMonth(noticias).map((group) => (
             <div key={group.key}>
               <div className={`${TIMELINE_ROW} pb-2`}>
-                {/* Month heading with a brown rule right below it, running to the right edge of the column.
+                {/* Month heading with a brown rule right below it; inline-block makes the rule end where the heading text does.
                     The rule is a filled span rather than a border, since border-2 would draw all four sides under Tailwind's preflight. */}
-                <h5 className="fs-6 text-uppercase text-dark mb-1">
-                  {/* <i className="bi bi-calendar3 small me-2" aria-hidden="true" /> */}
-                  {formatMonth(group.date)}
-                </h5>
-                <span className="d-block bg-dark" style={{ height: 2 }} aria-hidden="true" />
+                <div className="d-inline-block">
+                  <h5 className="fs-6 text-uppercase text-dark mb-1">
+                    {/* <i className="bi bi-calendar3 small me-2" aria-hidden="true" /> */}
+                    {formatMonth(group.date)}
+                  </h5>
+                  <span className="d-block bg-dark" style={{ height: 2 }} aria-hidden="true" />
+                </div>
               </div>
               {group.items.map(renderNoticia)}
             </div>

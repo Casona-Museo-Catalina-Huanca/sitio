@@ -39,6 +39,7 @@
   "overrides": {
     "wrangler": {
       "esbuild": "0.28.2"
-    }
+    },
+    "@swc/core": "1.16.2"
   }
 }

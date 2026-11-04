@@ -56,9 +56,9 @@ export default async function RecursosPage() {
             {page?.intro && <div>{page.intro}</div>}
             {LEVELS.map((level) => (
               <div key={level}>
-                {/* Heading with a dark rule underneath.
+                {/* Heading with a dark rule underneath; inline-block makes the rule end where the heading text does.
                     The rule is a filled span rather than a border, matching the month rules on noticias. */}
-                <div className="mb-3">
+                <div className="d-inline-block mb-3">
                   <h5 className="mb-2">{t(level)}</h5>
                   <span className="d-block bg-dark" style={{ height: 2 }} aria-hidden="true" />
                 </div>
