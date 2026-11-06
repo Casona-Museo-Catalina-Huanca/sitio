@@ -38,7 +38,14 @@ export const homePage = defineType({
     sectionField('welcome', 'Bienvenida', 'El primer texto, debajo del carrusel.'),
     sectionField('mission', 'Misión', 'Se muestra al lado de la visión.'),
     sectionField('vision', 'Visión', 'Se muestra al lado de la misión.'),
-    sectionField('about', 'Acerca del museo', 'El último texto de la página.'),
+    sectionField('about', 'Acerca del museo', 'Se muestra antes de la leyenda.'),
+    defineField({
+      name: 'legend',
+      title: 'La leyenda de Catalina Huanca',
+      description:
+        'El archivo PDF de la leyenda. Se muestra al final de la página, para descargarlo o abrirlo.',
+      type: 'file',
+    }),
   ],
   preview: {
     prepare: () => ({title: 'Página de inicio'}),

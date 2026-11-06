@@ -1,8 +1,7 @@
 import { urlFor } from "@/src/sanity/client";
 import { sanityFetch } from "@/src/sanity/live";
 import { localized } from "@/src/sanity/localized";
-import type { SanityImageSource } from "@sanity/image-url";
-import { defineQuery, PortableText, stegaClean, type PortableTextBlock } from "next-sanity";
+import { defineQuery, PortableText, stegaClean } from "next-sanity";
 import { getLocale, getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { Col, Row } from "react-bootstrap";
@@ -35,31 +34,6 @@ const VISIT_QUERY = defineQuery(
   }`
 );
 
-type VisitPage = {
-  email?: string;
-  educationEmail?: string;
-  phone?: string;
-  facebookUrl?: string;
-  restaurantName?: string;
-  restaurantDescription?: string;
-  restaurantUrl?: string;
-  restaurantPhone?: string;
-  shopName?: string;
-  shopPhone?: string;
-  lodgingLabel?: string;
-  lodgingUrl?: string;
-  hours?: { _key: string; place: string; schedule: string }[];
-  admissionPrices?: { _key: string; category: string; price?: number }[];
-  groupVisits?: string;
-  freeEntry?: string;
-  team?: { _key: string; role: string; name?: string }[];
-  address?: string;
-  mapLocation?: { lat: number; lng: number };
-  directions?: PortableTextBlock[];
-  directionsMap?: SanityImageSource & { asset?: unknown };
-  directionsMapDimensions?: { width: number; height: number };
-};
-
 // Shows a URL without its protocol and "www.", e.g. facebook.com/CasonaMuseoCatalinaHuanca.
 const displayUrl = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "");
 
@@ -69,7 +43,7 @@ const telHref = (phone: string) => `tel:${stegaClean(phone).replace(/\s/g, "")}`
 // Section heading with a dark rule underneath, matching the home and recursos pages; inline-block makes
 // the rule end where the heading text does.
 // The rule is a filled span rather than a border, since border-2 would draw all four sides under Tailwind's preflight.
-function SectionHeading({ children }: { children: React.ReactNode }) {
+function SectionHeading({ children }: SectionHeadingProps) {
   return (
     <div className="d-inline-block mb-2">
       <h5 className="mb-2">{children}</h5>
@@ -81,7 +55,7 @@ function SectionHeading({ children }: { children: React.ReactNode }) {
 // One entry of a section (opening times, prices, a group of contacts) in a white box with no border or
 // rounding, matching the home page and noticias boxes: a header line (with an icon, outside the contacts
 // section), with the details below it.
-function InfoBlock({ icon, header, children }: { icon?: string; header: React.ReactNode; children?: React.ReactNode }) {
+function InfoBlock({ icon, header, children }: InfoBlockProps) {
   return (
     <div className="bg-white text-dark p-3">
       <div>
@@ -95,7 +69,7 @@ function InfoBlock({ icon, header, children }: { icon?: string; header: React.Re
 
 // A contact line with a label in front, e.g. "Información general: correo@ejemplo.com", and an optional
 // icon before the label.
-function LabeledLine({ icon, label, children }: { icon?: string; label: string; children: React.ReactNode }) {
+function LabeledLine({ icon, label, children }: LabeledLineProps) {
   return (
     <div>
       {icon && <i className={`bi ${icon} me-2`} aria-hidden="true" />}
@@ -105,7 +79,7 @@ function LabeledLine({ icon, label, children }: { icon?: string; label: string; 
 }
 
 // An external link that opens in a new tab.
-function ExternalLink({ href, children }: { href: string; children: React.ReactNode }) {
+function ExternalLink({ href, children }: ExternalLinkProps) {
   return (
     <a href={href} target="_blank" rel="noopener noreferrer">
       {children}

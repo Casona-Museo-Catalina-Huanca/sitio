@@ -12,7 +12,7 @@ export default async function Footer() {
         getTranslations("Nav"),
         getTranslations("Footer"),
         sanityFetch({ query: FOOTER_QUERY, params: { locale } }) as Promise<{
-            data: { address?: string; email?: string } | null;
+            data: FooterContact | null;
         }>,
     ]);
     return (

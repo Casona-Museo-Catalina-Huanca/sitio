@@ -17,7 +17,10 @@
     "name": "Casona Museo Catalina Huanca"
   },
   "HomePage": {
-    "imageAlt": "TODO: Casona Museo"
+    "imageAlt": "TODO: Casona Museo",
+    "legend": "TODO: La leyenda de Catalina Huanca",
+    "download": "TODO: descargar",
+    "open": "TODO: abrir"
   },
   "NoticiasPage": {
     "tagEvent": "TODO: Evento",

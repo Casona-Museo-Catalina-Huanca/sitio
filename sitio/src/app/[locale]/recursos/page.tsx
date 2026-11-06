@@ -1,10 +1,11 @@
-import { CAROUSEL_PROJECTION, toCarouselSlides, type SanityCarousel } from "@/src/sanity/carousel";
+import { CAROUSEL_PROJECTION, toCarouselSlides } from "@/src/sanity/carousel";
 import { sanityFetch } from "@/src/sanity/live";
 import { localized } from "@/src/sanity/localized";
 import { defineQuery, stegaClean, type SanityDocument } from "next-sanity";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Col, Row } from "react-bootstrap";
 import PhotoCarousel from "@/src/components/photo-carousel";
+import FileLinks from "@/src/components/file-links";
 
 // Sorted after projecting, so resources are alphabetical in the active language.
 const RECURSOS_QUERY = defineQuery(
@@ -13,28 +14,10 @@ const RECURSOS_QUERY = defineQuery(
 
 const PAGE_QUERY = defineQuery(`*[_id == "resourcesPage"][0]{ ${CAROUSEL_PROJECTION}, "intro": ${localized("intro")} }`);
 
-type ResourcesPage = { carousel?: SanityCarousel; intro?: string };
 
 // Schema level values, in display order; each doubles as its heading key in the RecursosPage messages.
 const LEVELS = ["inicial", "primaria", "secundaria"] as const;
 
-type ResourceFile = { _key: string; url: string; filename: string };
-
-// Icon-only links. title shows the label in the browser's own tooltip after hovering a moment,
-// and aria-label gives screen readers the same label, since the links have no visible text.
-// Sanity's CDN sends a download header when ?dl= is present; the download attribute alone is ignored cross-origin.
-function FileLinks({ url, downloadLabel, openLabel }: { url: string; downloadLabel: string; openLabel: string }) {
-  return (
-    <div className="d-flex gap-3 fs-3 flex-shrink-0">
-      <a href={`${url}?dl=`} aria-label={downloadLabel} title={downloadLabel}>
-        <i className="bi bi-download" aria-hidden="true" />
-      </a>
-      <a href={url} target="_blank" rel="noopener noreferrer" aria-label={openLabel} title={openLabel}>
-        <i className="bi bi-box-arrow-up-right" aria-hidden="true" />
-      </a>
-    </div>
-  );
-}
 
 export default async function RecursosPage() {
   const locale = await getLocale();

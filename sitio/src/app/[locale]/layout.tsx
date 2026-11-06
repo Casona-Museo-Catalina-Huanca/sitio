@@ -39,7 +39,7 @@ export async function generateMetadata(): Promise<Metadata> {
     getTranslations("Metadata"),
     // stega off: invisible edit markers must never end up in <head>.
     sanityFetch({ query: SITE_SETTINGS_QUERY, params: { locale }, stega: false }) as Promise<{
-      data: { description?: string } | null;
+      data: SiteSettings | null;
     }>,
   ]);
   return {

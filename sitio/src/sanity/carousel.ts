@@ -1,19 +1,9 @@
 import { urlFor } from "@/src/sanity/client";
 import { localized } from "@/src/sanity/localized";
-import type { SanityImageSource } from "@sanity/image-url";
 
 // GROQ projection for a page's "carousel" field (see carousel.ts in the Studio), for use inside a page query:
 // `*[_id == "homePage"][0]{ ${CAROUSEL_PROJECTION}, ... }`. Needs a { locale } param.
 export const CAROUSEL_PROJECTION = `"carousel": carousel[]{ _key, "caption": ${localized("caption")}, images[]{ _key, asset, crop, hotspot, "lqip": asset->metadata.lqip } }`;
-
-type SanityCarouselImage = SanityImageSource & {
-  _key: string;
-  asset?: unknown;
-  hotspot?: { x: number; y: number };
-  lqip?: string;
-};
-
-export type SanityCarousel = { _key: string; caption?: string; images?: SanityCarouselImage[] }[];
 
 // The Studio hotspot marks the part of each photo that stays visible when it's cropped,
 // so it maps straight onto CSS object-position.

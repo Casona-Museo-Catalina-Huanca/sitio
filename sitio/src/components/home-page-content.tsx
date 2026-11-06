@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState } from "react";
 import PhotoCarousel from "@/src/components/photo-carousel";
 
 // Show the page anyway after this long (ms), so a slow or broken photo never leaves it blank.
@@ -11,11 +11,7 @@ export default function HomePageContent({
   slides,
   alt,
   children,
-}: {
-  slides: CarouselSlide[];
-  alt: string;
-  children: ReactNode;
-}) {
+}: HomePageContentProps) {
   const firstSlideImageCount = slides[0]?.images.length ?? 0;
   const [loadedCount, setLoadedCount] = useState(0);
   const [timedOut, setTimedOut] = useState(false);

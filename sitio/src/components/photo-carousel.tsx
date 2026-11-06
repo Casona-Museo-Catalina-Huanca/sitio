@@ -10,12 +10,7 @@ export default function PhotoCarousel({
   slides,
   alt,
   onFirstSlideImageLoad,
-}: {
-  slides: CarouselSlide[];
-  alt: string;
-  // Called once for each photo on the first slide when it finishes loading.
-  onFirstSlideImageLoad?: () => void;
-}) {
+}: PhotoCarouselProps) {
   return (
     <Carousel>
       {slides.map(({ key, images, caption }, slideIndex) => (

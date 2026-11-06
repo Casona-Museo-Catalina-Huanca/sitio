@@ -26,8 +26,6 @@ const IMAGE_MAX_HEIGHT = 500;
 // Width requested from Sanity: about twice the widest the post column gets, for sharp images on high-density screens.
 const IMAGE_REQUEST_WIDTH = 1600;
 
-type MonthGroup = { key: string; date: string; items: SanityDocument[] };
-
 // Groups noticias (already sorted by feedDate) into consecutive months, so only months that have posts get a section.
 // Events land in the month of their event date, news in the month of its publish date.
 function groupByMonth(noticias: SanityDocument[]): MonthGroup[] {
