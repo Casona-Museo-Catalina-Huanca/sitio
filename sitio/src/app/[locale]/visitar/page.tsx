@@ -22,7 +22,7 @@ const VISIT_QUERY = defineQuery(
     shopPhone,
     "lodgingLabel": ${localized("lodgingLabel")},
     lodgingUrl,
-    "hours": hours[]{ _key, icon, "place": ${localized("place")}, "schedule": ${localized("schedule")} },
+    "hours": hours[]{ _key, "place": ${localized("place")}, "schedule": ${localized("schedule")} },
     "admissionPrices": admissionPrices[]{ _key, "category": ${localized("category")}, price },
     "groupVisits": ${localized("groupVisits")},
     "freeEntry": ${localized("freeEntry")},
@@ -48,7 +48,7 @@ type VisitPage = {
   shopPhone?: string;
   lodgingLabel?: string;
   lodgingUrl?: string;
-  hours?: { _key: string; icon?: string; place: string; schedule: string }[];
+  hours?: { _key: string; place: string; schedule: string }[];
   admissionPrices?: { _key: string; category: string; price?: number }[];
   groupVisits?: string;
   freeEntry?: string;
@@ -58,13 +58,6 @@ type VisitPage = {
   directions?: PortableTextBlock[];
   directionsMap?: SanityImageSource & { asset?: unknown };
   directionsMapDimensions?: { width: number; height: number };
-};
-
-// Bootstrap icon for each "icon" option in the visitPage hours schema.
-const HOURS_ICONS: Record<string, string> = {
-  museum: "bi-bank",
-  restaurant: "bi-fork-knife",
-  other: "bi-clock",
 };
 
 // Shows a URL without its protocol and "www.", e.g. facebook.com/CasonaMuseoCatalinaHuanca.
@@ -134,7 +127,7 @@ export default async function VisitarPage() {
   const mapSrc = map && `https://maps.google.com/maps?q=${map.lat},${map.lng}&z=17&hl=${mapLanguage}&output=embed`;
   const drawnMap = page?.directionsMap?.asset ? page.directionsMap : undefined;
   const drawnMapDimensions = page?.directionsMapDimensions;
-  const hasAdmission = Boolean(page?.admissionPrices?.length || page?.groupVisits || page?.freeEntry);
+  const hasAdmission = Boolean(page?.hours?.length || page?.admissionPrices?.length || page?.groupVisits || page?.freeEntry);
   const team = page?.team?.filter((member) => member.name) ?? [];
   const hasMuseumContacts = Boolean(
     page?.email || page?.educationEmail || (page?.shopName && page.shopPhone) || page?.phone ||
@@ -144,27 +137,23 @@ export default async function VisitarPage() {
   return (
     <div className="px-4 px-md-5 py-3">
       {/* Same centered column as the noticias and recursos pages, so text doesn't run across wide screens.
-          Visiting information comes first, then contacts (the museum's team, the museum and the restaurant). */}
+          Visiting information (hours, prices, notes) comes first, then location, then contacts (the museum's team, the museum and the restaurant). */}
       <Row className="justify-content-center">
         <Col lg={9} xl={7} className="d-flex flex-column gap-4">
-          <div>
-            <SectionHeading>{t("hoursHeading")}</SectionHeading>
-            <div className="d-flex flex-column gap-2">
-              {page?.hours?.map((entry) => (
-                <InfoBlock
-                  key={entry._key}
-                  icon={HOURS_ICONS[stegaClean(entry.icon) ?? "other"] ?? HOURS_ICONS.other}
-                  header={entry.place.toLocaleUpperCase()}
-                >
-                  {entry.schedule}
-                </InfoBlock>
-              ))}
-            </div>
-          </div>
           {hasAdmission && (
             <div>
               <SectionHeading>{t("admissionHeading")}</SectionHeading>
               <div className="d-flex flex-column gap-2">
+                {/* All opening hours (museum, restaurant) share one box, one labeled line per place. */}
+                {page?.hours?.length ? (
+                  <InfoBlock icon="bi-clock-fill" header={t("hoursHeading")}>
+                    {page.hours.map((entry) => (
+                      <LabeledLine key={entry._key} label={entry.place}>
+                        {entry.schedule}
+                      </LabeledLine>
+                    ))}
+                  </InfoBlock>
+                ) : null}
                 {/* All prices share one box: each type of ticket on the left, its price on the right. */}
                 {page?.admissionPrices?.length ? (
                   <InfoBlock icon="bi-ticket-perforated" header={t("pricesHeader")}>

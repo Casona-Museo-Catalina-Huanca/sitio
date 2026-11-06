@@ -6,18 +6,8 @@ import {
   type StringRule,
 } from 'sanity'
 import {ClockIcon} from '@sanity/icons/Clock'
-import {HomeIcon} from '@sanity/icons/Home'
-import {BottleIcon} from '@sanity/icons/Bottle'
 import {requireSpanish, spanishValue} from './localized'
 import {pageInstructionsField} from './instructions'
-
-// Preview icon for each "icon" option in the hours list. @sanity/icons has no museum
-// or restaurant icon, so these are the closest matches.
-const HOURS_ICONS = {
-  museum: HomeIcon,
-  restaurant: BottleIcon,
-  other: ClockIcon,
-}
 
 // WhatsApp / phone numbers must include the country code, since the site builds tel: links from them.
 const phoneValidation = (Rule: StringRule) =>
@@ -131,21 +121,6 @@ export const visitPage = defineType({
           type: 'object',
           fields: [
             defineField({
-              name: 'icon',
-              title: 'Ícono',
-              type: 'string',
-              options: {
-                list: [
-                  {title: 'Museo', value: 'museum'},
-                  {title: 'Restaurante', value: 'restaurant'},
-                  {title: 'Otro', value: 'other'},
-                ],
-                layout: 'radio',
-                direction: 'horizontal',
-              },
-              initialValue: 'other',
-            }),
-            defineField({
               name: 'place',
               title: 'Lugar',
               description: 'Por ejemplo: Museo',
@@ -161,11 +136,11 @@ export const visitPage = defineType({
             }),
           ],
           preview: {
-            select: {place: 'place', schedule: 'schedule', icon: 'icon'},
-            prepare: ({place, schedule, icon}) => ({
+            select: {place: 'place', schedule: 'schedule'},
+            prepare: ({place, schedule}) => ({
               title: spanishValue(place),
               subtitle: spanishValue(schedule),
-              media: HOURS_ICONS[icon as keyof typeof HOURS_ICONS] ?? HOURS_ICONS.other,
+              media: ClockIcon,
             }),
           },
         }),

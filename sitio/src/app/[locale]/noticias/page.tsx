@@ -20,9 +20,11 @@ const TIME_ZONE = "America/Lima";
 const TIMELINE_ROW = "position-relative ps-4";
 // const TIMELINE_DOT_SIZE = 14;
 
-// Images keep their proportions but are bounded to this box (px), so they sit below the description as a thumbnail.
-const IMAGE_MAX_WIDTH = 300;
+// Images keep their proportions and are bounded only by height (px); a wide image may fill the post's
+// full column width, as long as it stays under this height.
 const IMAGE_MAX_HEIGHT = 500;
+// Width requested from Sanity: about twice the widest the post column gets, for sharp images on high-density screens.
+const IMAGE_REQUEST_WIDTH = 1600;
 
 type MonthGroup = { key: string; date: string; items: SanityDocument[] };
 
@@ -98,13 +100,13 @@ export default async function NoticiasPage() {
               {description && <PortableText value={description} />}
               {noticia.image && dimensions && (
                 <Image
-                  src={urlFor(noticia.image).width(IMAGE_MAX_WIDTH * 2).url()}
+                  src={urlFor(noticia.image).width(IMAGE_REQUEST_WIDTH).url()}
                   alt={title}
                   width={dimensions.width}
                   height={dimensions.height}
-                  sizes={`${IMAGE_MAX_WIDTH}px`}
+                  sizes="(max-width: 768px) 100vw, 800px"
                   className="d-block w-auto h-auto mt-2"
-                  style={{ maxWidth: IMAGE_MAX_WIDTH, maxHeight: IMAGE_MAX_HEIGHT }}
+                  style={{ maxWidth: "100%", maxHeight: IMAGE_MAX_HEIGHT }}
                 />
               )}
             </Col>
