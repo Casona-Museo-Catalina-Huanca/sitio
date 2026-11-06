@@ -1,4 +1,10 @@
-import {defineArrayMember, defineField, defineType, type ObjectInputProps} from 'sanity'
+import {
+  defineArrayMember,
+  defineField,
+  defineType,
+  type ObjectInputProps,
+  type StringRule,
+} from 'sanity'
 import {ClockIcon} from '@sanity/icons/Clock'
 import {HomeIcon} from '@sanity/icons/Home'
 import {BottleIcon} from '@sanity/icons/Bottle'
@@ -13,13 +19,21 @@ const HOURS_ICONS = {
   other: ClockIcon,
 }
 
+// WhatsApp / phone numbers must include the country code, since the site builds tel: links from them.
+const phoneValidation = (Rule: StringRule) =>
+  Rule.regex(/^\+[\d ]+$/, {name: 'número con código de país'}).error(
+    'El número debe incluir el código de país, por ejemplo: +51 912 345 678',
+  )
+
 export const visitPage = defineType({
   name: 'visitPage',
   title: 'Página: Visitar y contactarnos',
   type: 'document',
   fieldsets: [
+    {name: 'admission', title: 'Visitas al museo', options: {collapsible: true, collapsed: false}},
     {name: 'contact', title: 'Contactos del museo', options: {collapsible: true, collapsed: false}},
     {name: 'restaurant', title: 'Detalles del restaurante', options: {collapsible: true, collapsed: false}},
+    {name: 'shop', title: 'Tienda de souvenirs', options: {collapsible: true, collapsed: false}},
     {name: 'lodging', title: 'Hospedaje', options: {collapsible: true, collapsed: false}},
     {name: 'location', title: 'Ubicación', options: {collapsible: true, collapsed: false}},
   ],
@@ -27,10 +41,26 @@ export const visitPage = defineType({
     pageInstructionsField('Visitar y contactarnos'),
     defineField({
       name: 'email',
-      title: 'Correo electrónico',
+      title: 'Correo de información general',
       type: 'string',
       fieldset: 'contact',
       validation: (Rule) => Rule.email(),
+    }),
+    defineField({
+      name: 'educationEmail',
+      title: 'Correo de educación',
+      description: 'Para preguntas sobre visitas educativas y materiales educativos',
+      type: 'string',
+      fieldset: 'contact',
+      validation: (Rule) => Rule.email(),
+    }),
+    defineField({
+      name: 'phone',
+      title: 'WhatsApp del museo',
+      description: 'Con código de país, por ejemplo: +51 912 345 678',
+      type: 'string',
+      fieldset: 'contact',
+      validation: phoneValidation,
     }),
     defineField({
       name: 'facebookUrl',
@@ -39,25 +69,8 @@ export const visitPage = defineType({
       fieldset: 'contact',
     }),
     defineField({
-      name: 'phone',
-      title: 'WhatsApp / teléfono',
-      description: 'Con código de país, por ejemplo: +51 912 345 678',
-      type: 'string',
-      fieldset: 'contact',
-      validation: (Rule) =>
-        Rule.required()
-        .regex(/^\+[\d ]+$/, {name: 'número con código de país'})
-        .error('El número debe incluir el código de país, por ejemplo: +51 912 345 678'),
-    }),
-    defineField({
-      name: 'phoneDescription',
-      title: 'Descripción del WhatsApp / teléfono. ¿Quién responde? ¿Para qué se puede usar?',
-      type: 'internationalizedArrayText',
-      fieldset: 'contact',
-    }),
-    defineField({
       name: 'restaurantUrl',
-      title: 'Enlace',
+      title: 'Página de Facebook del restaurante',
       type: 'url',
       fieldset: 'restaurant',
     }),
@@ -72,6 +85,28 @@ export const visitPage = defineType({
       title: 'Descripción',
       type: 'internationalizedArrayText',
       fieldset: 'restaurant',
+    }),
+    defineField({
+      name: 'restaurantPhone',
+      title: 'WhatsApp / teléfono del restaurante',
+      description: 'Con código de país, por ejemplo: +51 912 345 678',
+      type: 'string',
+      fieldset: 'restaurant',
+      validation: phoneValidation,
+    }),
+    defineField({
+      name: 'shopName',
+      title: 'Nombre',
+      type: 'internationalizedArrayString',
+      fieldset: 'shop',
+    }),
+    defineField({
+      name: 'shopPhone',
+      title: 'WhatsApp / teléfono de la tienda',
+      description: 'Con código de país, por ejemplo: +51 912 345 678',
+      type: 'string',
+      fieldset: 'shop',
+      validation: phoneValidation,
     }),
     defineField({
       name: 'lodgingUrl',
@@ -137,6 +172,88 @@ export const visitPage = defineType({
       ],
     }),
     defineField({
+      name: 'admissionPrices',
+      title: 'Precios de entrada',
+      type: 'array',
+      fieldset: 'admission',
+      of: [
+        defineArrayMember({
+          name: 'admissionPrice',
+          title: 'Precio',
+          type: 'object',
+          fields: [
+            defineField({
+              name: 'category',
+              title: 'Tipo de entrada',
+              description: 'Por ejemplo: Entrada general',
+              type: 'internationalizedArrayString',
+              validation: (Rule) => Rule.custom(requireSpanish),
+            }),
+            defineField({
+              name: 'price',
+              title: 'Precio en soles',
+              description: 'Solo el número, por ejemplo: 5',
+              type: 'number',
+              validation: (Rule) => Rule.required().min(0),
+            }),
+          ],
+          preview: {
+            select: {category: 'category', price: 'price'},
+            prepare: ({category, price}) => ({
+              title: spanishValue(category),
+              subtitle: typeof price === 'number' ? `S/ ${price.toFixed(2)}` : undefined,
+            }),
+          },
+        }),
+      ],
+    }),
+    defineField({
+      name: 'groupVisits',
+      title: 'Visitas de grupos',
+      description: 'Por ejemplo: cómo reservar una visita para un grupo de estudiantes',
+      type: 'internationalizedArrayText',
+      fieldset: 'admission',
+    }),
+    defineField({
+      name: 'freeEntry',
+      title: 'Fechas de ingreso libre',
+      description: 'Por ejemplo: dónde encontrar las actividades gratuitas para la comunidad',
+      type: 'internationalizedArrayText',
+      fieldset: 'admission',
+    }),
+    defineField({
+      name: 'team',
+      title: 'Organigrama',
+      description: 'Las personas a cargo del museo',
+      type: 'array',
+      of: [
+        defineArrayMember({
+          name: 'teamMember',
+          title: 'Persona',
+          type: 'object',
+          fields: [
+            defineField({
+              name: 'role',
+              title: 'Cargo',
+              description: 'Por ejemplo: Directora promotora',
+              type: 'internationalizedArrayString',
+              validation: (Rule) => Rule.custom(requireSpanish),
+            }),
+            defineField({
+              name: 'name',
+              title: 'Nombre',
+              type: 'string',
+              validation: (Rule) => Rule.required(),
+            }),
+          ],
+          preview: {
+            select: {role: 'role', name: 'name'},
+            prepare: ({role, name}) => ({title: name, subtitle: spanishValue(role)}),
+          },
+        }),
+      ],
+    }),
+    defineField({
       name: 'address',
       title: 'Dirección',
       type: 'string',
@@ -164,6 +281,13 @@ export const visitPage = defineType({
       name: 'directions',
       title: 'Cómo llegar',
       type: 'internationalizedArrayBlockContent',
+      fieldset: 'location',
+    }),
+    defineField({
+      name: 'directionsMap',
+      title: 'Mapa dibujado de cómo llegar',
+      description: 'Se muestra debajo de "Cómo llegar"',
+      type: 'image',
       fieldset: 'location',
     }),
   ],

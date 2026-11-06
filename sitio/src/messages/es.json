@@ -39,7 +39,17 @@
     "contactHeading": "CONTACTOS",
     "hoursHeading": "HORARIOS",
     "locationHeading": "UBICACIÓN",
-    "directionsHeading": "CÓMO LLEGAR"
+    "directionsHeading": "CÓMO LLEGAR",
+    "admissionHeading": "VISITAS AL MUSEO",
+    "teamHeading": "EQUIPO",
+    "directionsMapAlt": "Mapa dibujado de cómo llegar a la casona museo",
+    "pricesHeader": "ENTRADAS",
+    "museumContactsHeader": "MUSEO",
+    "restaurantContactsHeader": "RESTAURANTE",
+    "generalInfoLabel": "Información general",
+    "educationLabel": "Educación",
+    "whatsappLabel": "WhatsApp",
+    "facebookLabel": "Facebook"
   },
   "LanguageSwitcher": {
     "es": "Español",
