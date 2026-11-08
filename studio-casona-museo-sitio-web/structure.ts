@@ -3,6 +3,7 @@ import type {StructureBuilder, StructureResolver} from 'sanity/structure'
 import {BookIcon} from '@sanity/icons/Book'
 import {CalendarIcon} from '@sanity/icons/Calendar'
 import {CogIcon} from '@sanity/icons/Cog'
+import {CubeIcon} from '@sanity/icons/Cube'
 import {HelpCircleIcon} from '@sanity/icons/HelpCircle'
 import {HomeIcon} from '@sanity/icons/Home'
 import {ImagesIcon} from '@sanity/icons/Images'
@@ -48,5 +49,7 @@ export const structure: StructureResolver = (S) =>
       S.divider().title('Subir contenido'),
       collectionItem(S, 'noticia', 'Noticias y eventos', CalendarIcon),
       collectionItem(S, 'educationalMaterial', 'Recursos educativos', BookIcon),
+      collectionItem(S, 'artifact', 'Artefactos', CubeIcon),
+      S.divider().title('Reorganizar las exhibiciones'),
       collectionItem(S, 'exhibition', 'Exhibiciones', ImagesIcon),
     ])

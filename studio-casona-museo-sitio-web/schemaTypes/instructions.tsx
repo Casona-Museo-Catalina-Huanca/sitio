@@ -2,8 +2,6 @@ import {Card, Flex, Stack, Text} from '@sanity/ui'
 import {defineField, getPublishedId, useEditState, useFormValue} from 'sanity'
 import {hasSpanish} from './localized'
 
-type LocalizedItems = {language?: string; value?: unknown}[] | undefined
-
 // A read-only box of step-by-step instructions shown at the top of a document form.
 // It never stores a value; it only replaces the field's rendering. New or unfinished
 // documents get the full steps; once a document is published with a Spanish title
@@ -13,8 +11,8 @@ export function instructionsField(title: string, steps: string[], titleField = '
     const id = getPublishedId(String(useFormValue(['_id']) ?? ''))
     const type = String(useFormValue(['_type']) ?? '')
     const {published} = useEditState(id, type)
-    const titleValue = useFormValue([titleField]) as LocalizedItems
-    const description = useFormValue(['description']) as LocalizedItems
+    const titleValue = useFormValue([titleField]) as LocalizedItem[] | undefined
+    const description = useFormValue(['description']) as LocalizedItem[] | undefined
 
     const isComplete = Boolean(published) && hasSpanish(titleValue) && hasSpanish(description)
     return isComplete ? (
@@ -51,15 +49,7 @@ export function pageInstructionsField(pageName: string) {
   })
 }
 
-function InstructionsBox({
-  title,
-  steps,
-  numbered = true,
-}: {
-  title: string
-  steps: string[]
-  numbered?: boolean
-}) {
+function InstructionsBox({title, steps, numbered = true}: InstructionsBoxProps) {
   return (
     <Card tone="primary" padding={4} radius={2} border>
       <Stack gap={4}>

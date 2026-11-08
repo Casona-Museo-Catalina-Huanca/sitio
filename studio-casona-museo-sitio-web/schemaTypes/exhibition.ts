@@ -1,4 +1,4 @@
-import {defineField, defineType} from 'sanity'
+import {defineArrayMember, defineField, defineType} from 'sanity'
 import {requireSpanish, spanishValue} from './localized'
 import {FIND_NEW_BUTTON, instructionsField, LANGUAGES_NOTE, PUBLISH_STEP} from './instructions'
 
@@ -9,50 +9,51 @@ export const exhibition = defineType({
   fields: [
     instructionsField('Cómo agregar una exhibición', [
       FIND_NEW_BUTTON,
-      `Escriba el nombre de la exhibición en "Título". ${LANGUAGES_NOTE}`,
-      'En "Slug", haga clic en el botón "Generar". Esto crea la dirección de la exhibición en la página web.',
-      'Escriba un resumen corto en "Descripción".',
-      'Ponga el día en que empieza en "Fecha de inicio". Si ya sabe cuándo termina, póngalo en "Fecha de fin".',
-      'Escriba el texto completo en "Contenido".',
+      `Escriba el nombre de la exhibición en "Nombre de la exhibición". ${LANGUAGES_NOTE}`,
+      'Escriba de qué trata la exhibición en "Descripción".',
+      'Si quiere, suba una foto en "Foto de portada". Es la foto que aparece en la lista de exhibiciones. Si no sube una, se usa la foto del primer artefacto.',
+      'En "Artefactos", haga clic en "Agregar elemento" y elija un artefacto. Repita esto para cada artefacto de la exhibición.',
+      'Para cambiar el orden, arrastre cada artefacto con los puntitos que tiene a la izquierda. La página web los muestra en este orden.',
       PUBLISH_STEP,
     ]),
     defineField({
       name: 'title',
-      title: 'Título',
+      title: 'Nombre de la exhibición',
       type: 'internationalizedArrayString',
       validation: (Rule) => Rule.custom(requireSpanish),
-    }),
-    defineField({
-      name: 'slug',
-      title: 'Slug',
-      type: 'slug',
-      options: {source: (doc) => spanishValue(doc.title as never) ?? ''},
-      validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: 'description',
       title: 'Descripción',
       type: 'internationalizedArrayText',
     }),
+    // Shown in the exhibitions list; the site falls back to the first artifact's image.
     defineField({
-      name: 'startDate',
-      title: 'Fecha de inicio',
-      type: 'date',
-      validation: (Rule) => Rule.required(),
+      name: 'coverImage',
+      title: 'Foto de portada',
+      description: 'Opcional. Si la deja vacía, se usa la foto del primer artefacto.',
+      type: 'image',
     }),
+    // Weak references, so an artifact can still be deleted while an exhibition lists it.
+    // Artifacts can also be added from the artifact's own form (ArtifactExhibitionsInput).
     defineField({
-      name: 'endDate',
-      title: 'Fecha de fin',
-      type: 'date',
-    }),
-    defineField({
-      name: 'body',
-      title: 'Contenido',
-      type: 'internationalizedArrayBlockContent',
+      name: 'artifacts',
+      title: 'Artefactos',
+      description: 'Los artefactos de esta exhibición, en el orden en que aparecen en la página web.',
+      type: 'array',
+      of: [defineArrayMember({type: 'reference', to: [{type: 'artifact'}], weak: true})],
+      validation: (Rule) => Rule.unique(),
     }),
   ],
   preview: {
-    select: {title: 'title', subtitle: 'startDate'},
-    prepare: ({title, subtitle}) => ({title: spanishValue(title), subtitle}),
+    select: {title: 'title', artifacts: 'artifacts', media: 'coverImage'},
+    prepare: ({title, artifacts, media}) => {
+      const count = Array.isArray(artifacts) ? artifacts.length : 0
+      return {
+        title: spanishValue(title),
+        subtitle: count === 1 ? '1 artefacto' : `${count} artefactos`,
+        media,
+      }
+    },
   },
 })

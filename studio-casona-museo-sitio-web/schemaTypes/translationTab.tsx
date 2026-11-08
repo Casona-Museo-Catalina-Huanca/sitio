@@ -2,14 +2,12 @@ import {useState} from 'react'
 import {Card, Stack, Text} from '@sanity/ui'
 import {TranslateIcon} from '@sanity/icons/Translate'
 import type {DocumentDefinition, FieldDefinition, ObjectInputProps, ObjectMember} from 'sanity'
-import {hasContent, hasSpanish, type LocalizedItem} from './localized'
+import {hasContent, hasSpanish} from './localized'
 
 // A tab at the top of every document form for the Wanka limay translator. It shows only
 // the fields that have Spanish text but no Wanka limay translation yet.
 const TRANSLATION_GROUP = 'translation'
 const TRANSLATION_LANGUAGE = 'wl'
-
-type SchemaNode = {type?: string; of?: SchemaNode[]; fields?: SchemaNode[]}
 
 // Whether a schema field is translatable, or holds translatable fields (e.g. an array of
 // carousel slides with captions).

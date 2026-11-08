@@ -1,4 +1,3 @@
-import type {ComponentType} from 'react'
 import {Box, Card, Container, Flex, Heading, Stack, Text} from '@sanity/ui'
 import {AddIcon} from '@sanity/icons/Add'
 import {EditIcon} from '@sanity/icons/Edit'
@@ -8,22 +7,10 @@ import {ThListIcon} from '@sanity/icons/ThList'
 import {TranslateIcon} from '@sanity/icons/Translate'
 import {TrashIcon} from '@sanity/icons/Trash'
 
-type Section = {
-  icon: ComponentType
-  title: string
-  // A sentence shown above the items.
-  intro?: string
-  items: string[]
-  // Numbered for steps done in order; bulleted for general information.
-  numbered?: boolean
-  // Extra tips shown below the items, as plain paragraphs.
-  notes?: string[]
-}
-
 // Written for a client who is new to computers: one idea per sentence, usted, and the
 // exact button names the Studio shows in Spanish. Keep it in step with the schema and
 // structure.ts when either changes.
-const SECTIONS: Section[] = [
+const SECTIONS: UsageManualSection[] = [
   {
     icon: InfoOutlineIcon,
     title: 'Lo más importante',
@@ -38,7 +25,8 @@ const SECTIONS: Section[] = [
     title: 'Cómo está organizado',
     items: [
       '"Editar las páginas" tiene los textos fijos de cada página: Quiénes somos, Recursos educativos y Visitar y contactarnos.',
-      '"Subir contenido" tiene las cosas que se agregan una por una: noticias y eventos, recursos educativos y exhibiciones.',
+      '"Subir contenido" tiene las cosas que se agregan una por una: noticias y eventos, recursos educativos, exhibiciones y artefactos.',
+      'Una exhibición es una lista de artefactos. Primero suba cada artefacto en "Artefactos". Después, en "Exhibiciones", elija qué artefactos van en cada exhibición y en qué orden.',
       '"Configuración del sitio" tiene la descripción de la página que muestran Google y las redes sociales. Casi nunca hace falta cambiarla.',
     ],
   },
@@ -123,11 +111,7 @@ export function UsageManual() {
   )
 }
 
-function ManualSection({
-  section: {icon: Icon, title, intro, items, numbered, notes},
-}: {
-  section: Section
-}) {
+function ManualSection({section: {icon: Icon, title, intro, items, numbered, notes}}: ManualSectionProps) {
   return (
     <Card padding={4} radius={2} border>
       <Stack gap={4}>

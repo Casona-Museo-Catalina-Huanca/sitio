@@ -34,8 +34,6 @@ export const text = defineField({
   rows: 3,
 })
 
-export type LocalizedItem = {language?: string; value?: unknown}
-
 export const hasContent = (value: unknown) =>
   Array.isArray(value) ? value.length > 0 : Boolean(value)
 
@@ -49,6 +47,7 @@ export const requireSpanish: CustomValidator<LocalizedItem[] | undefined> = (ite
 
 // Returns the Spanish value of an internationalized array field, for Studio previews.
 export function spanishValue(items: LocalizedItem[] | undefined): string | undefined {
-  const value = items?.find((item) => item.language === BASE_LANGUAGE)?.value
+  if (!Array.isArray(items)) return undefined
+  const value = items.find((item) => item.language === BASE_LANGUAGE)?.value
   return typeof value === 'string' ? value : undefined
 }

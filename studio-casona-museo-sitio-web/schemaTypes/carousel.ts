@@ -55,7 +55,7 @@ export const carouselField = () =>
     ],
     // Repeats the per-slide checks at the top of the field, so an empty slide is flagged even while the list is collapsed.
     validation: (Rule) =>
-      Rule.custom((slides?: {images?: {asset?: unknown}[]}[]) =>
+      Rule.custom((slides?: CarouselSlideValue[]) =>
         (slides ?? []).every((slide) => slide.images?.length && slide.images.every((image) => image.asset))
           ? true
           : 'Hay una diapositiva sin foto. Suba una foto o borre esa diapositiva.',

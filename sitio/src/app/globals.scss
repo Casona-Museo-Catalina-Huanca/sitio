@@ -9,6 +9,11 @@ $light: #fff4ec;
 $dark: #442d1e;
 $info: #f08b9c;
 
+// Range inputs (the artifact audio timeline): a dark thumb on a light brown line.
+$form-range-thumb-bg: $dark;
+$form-range-thumb-active-bg: $dark;
+$form-range-track-bg: rgba($dark, 0.25);
+
 @import "bootstrap/scss/functions";
 @import "bootstrap/scss/variables";
 $custom-colors: (

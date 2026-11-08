@@ -26,9 +26,6 @@
     "tagEvent": "Event",
     "tagNews": "News"
   },
-  "ExhibicionesPage": {
-    "heading": "EXHIBITIONS"
-  },
   "RecursosPage": {
     "inicial": "PRE-SCHOOL",
     "primaria": "PRIMARY SCHOOL",
@@ -60,5 +57,10 @@
   },
   "DraftMode": {
     "exit": "Exit preview"
+  },
+  "AudioPlayer": {
+    "play": "Play",
+    "pause": "Pause",
+    "timeline": "Audio progress"
   }
 }

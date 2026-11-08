@@ -52,6 +52,32 @@ interface FileLinksProps {
   openLabel: string;
 }
 
+// A photo for ImageTextBox, built from a Sanity image by toBoxImage.
+interface BoxImage {
+  src: string;
+  // The photo's original size, so it renders whole at its own proportions.
+  width: number;
+  height: number;
+  // Tiny blurred preview from Sanity, shown while the full photo loads.
+  blurDataURL?: string;
+}
+
+interface ImageTextBoxProps {
+  title: string;
+  description?: string;
+  image?: BoxImage;
+  // When set, the whole box links here.
+  href?: string;
+  // When set, an audio player is shown below the description.
+  audioUrl?: string;
+}
+
+interface AudioPlayerProps {
+  src: string;
+  // What the recording is about, read out by screen readers on the play button and timeline.
+  label: string;
+}
+
 interface SectionHeadingProps {
   children: import("react").ReactNode;
 }
@@ -130,6 +156,39 @@ interface VisitPage {
   directions?: import("next-sanity").PortableTextBlock[];
   directionsMap?: import("@sanity/image-url").SanityImageSource & { asset?: unknown };
   directionsMapDimensions?: { width: number; height: number };
+}
+
+// An image field as projected by BOX_IMAGE_PROJECTION; null when the field is empty.
+interface SanityBoxImage {
+  asset?: import("@sanity/image-url").SanityImageSource;
+  dimensions?: { width: number; height: number };
+  lqip?: string;
+}
+
+// One exhibition on the exhibitions list page.
+interface ExhibitionListItem {
+  _id: string;
+  title: string;
+  // The Spanish title, which the exhibition's URL is built from.
+  spanishTitle: string;
+  description?: string;
+  coverImage?: SanityBoxImage | null;
+  // The first of the exhibition's artifacts that has an image, used when there's no cover image.
+  artifactImage?: SanityBoxImage | null;
+}
+
+interface ExhibitionArtifact {
+  _id: string;
+  title: string;
+  description?: string;
+  image?: SanityBoxImage | null;
+  audioUrl?: string | null;
+}
+
+interface ExhibitionDetail {
+  title: string;
+  description?: string;
+  artifacts?: ExhibitionArtifact[] | null;
 }
 
 interface SiteSettings {

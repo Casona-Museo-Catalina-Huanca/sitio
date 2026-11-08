@@ -26,9 +26,6 @@
     "tagEvent": "Evento",
     "tagNews": "Noticia"
   },
-  "ExhibicionesPage": {
-    "heading": "EXHIBICIONES"
-  },
   "RecursosPage": {
     "inicial": "INICIAL",
     "primaria": "PRIMARIA",
@@ -60,5 +57,10 @@
   },
   "DraftMode": {
     "exit": "Salir de la vista previa"
+  },
+  "AudioPlayer": {
+    "play": "Escuchar",
+    "pause": "Pausar",
+    "timeline": "Avance del audio"
   }
 }

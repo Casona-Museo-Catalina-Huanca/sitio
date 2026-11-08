@@ -1,5 +1,6 @@
 import {noticia} from './noticia'
 import {exhibition} from './exhibition'
+import {artifact} from './artifact'
 import {educationalMaterial} from './educationalMaterial'
 import {siteSettings} from './siteSettings'
 import {homePage} from './homePage'
@@ -14,6 +15,7 @@ export const schemaTypes = [
   resourcesPage,
   noticia,
   exhibition,
+  artifact,
   educationalMaterial,
 ].map(withTranslationTab)
 
