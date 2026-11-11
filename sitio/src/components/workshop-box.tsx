@@ -27,16 +27,22 @@ export default function WorkshopBox({ number, title, tag, sections, defaultOpen 
         >
           {number}
         </div>
-        <div className="px-3 py-2 flex-grow-1" style={{ minWidth: 0 }}>
-          {title.toLocaleUpperCase()}
+        {/* Title and tag share a wrapping row, so on narrow screens the tag drops below the title instead of squeezing it. */}
+        <div
+          className="px-3 py-2 flex-grow-1 d-flex flex-wrap align-items-center column-gap-3 row-gap-1"
+          style={{ minWidth: 0 }}
+        >
+          <div className="flex-grow-1" style={{ minWidth: 0 }}>
+            {title.toLocaleUpperCase()}
+          </div>
+          {/* The tag sits at the right, just before the chevron, styled like the noticias tags.
+              text-bg-* picks dark or light text to contrast with each theme color. */}
+          {tag && (
+            <Badge bg="" className={`rounded-0 fw-normal flex-shrink-0 text-bg-${tag.color}`}>
+              {tag.label}
+            </Badge>
+          )}
         </div>
-        {/* The tag sits at the right, just before the chevron, styled like the noticias tags.
-            text-bg-* picks dark or light text to contrast with each theme color. */}
-        {tag && (
-          <Badge bg="" className={`rounded-0 fw-normal flex-shrink-0 text-bg-${tag.color}`}>
-            {tag.label}
-          </Badge>
-        )}
         {/* Same size as the file icons on this page: up while closed, down while open. */}
         <i className={`bi ${open ? "bi-chevron-up" : "bi-chevron-down"} fs-5 px-3`} aria-hidden="true" />
       </button>

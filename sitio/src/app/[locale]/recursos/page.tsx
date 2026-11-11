@@ -15,12 +15,12 @@ const LEVELS = ["inicial", "primaria", "secundaria"] as const;
 const RECURSOS_QUERY = defineQuery(
   `*[_type == "educationalMaterial" && defined(name[language == "es"][0].value) && level in $levels]{ _id, "name": ${localized("name")}, "description": ${localized("description")}, level, "files": files[]{ _key, "url": asset->url, "filename": asset->originalFilename } } | order(name asc)`
 );
-// Workshop documents, oldest first, so each keeps its number as new ones are added. Workshops with no Spanish name are left out.
+// Workshop documents, oldest first, which is their order within each category group. Workshops with no Spanish name are left out.
 const WORKSHOPS_QUERY = defineQuery(
   `*[_type == "workshop" && defined(title[language == "es"][0].value)] | order(_createdAt asc){ _id, "title": ${localized("title")}, category, duration, "audience": ${localized("audience")}, "mediation": ${localized("mediation")}, "activity": ${localized("activity")}, "result": ${localized("result")} }`
 );
 // The workshop category values set in the Studio, each with its tag's theme color (from globals.scss).
-// Each value doubles as its tag label key in the RecursosPage messages.
+// Each value doubles as its tag label key in the RecursosPage messages, and this order is the order the groups show in.
 const WORKSHOP_CATEGORY_COLORS = {
   arte: "danger",
   plantas: "success",
@@ -29,6 +29,25 @@ const WORKSHOP_CATEGORY_COLORS = {
   objetos: "info",
 } as const;
 type WorkshopCategory = keyof typeof WORKSHOP_CATEGORY_COLORS;
+const WORKSHOP_CATEGORIES = Object.keys(WORKSHOP_CATEGORY_COLORS) as WorkshopCategory[];
+
+// A workshop's category, or undefined if it has none or one this page doesn't know.
+// category carries invisible edit markers in draft mode, so clean it before looking it up.
+function workshopCategory(workshop: Workshop): WorkshopCategory | undefined {
+  const cleanCategory = stegaClean(workshop.category);
+  return cleanCategory && cleanCategory in WORKSHOP_CATEGORY_COLORS ? (cleanCategory as WorkshopCategory) : undefined;
+}
+
+// Groups the workshops by category, in WORKSHOP_CATEGORIES order, keeping them oldest first within each group.
+// Workshops without a known category go last.
+function groupWorkshops(workshops: Workshop[]): Workshop[] {
+  const rank = (workshop: Workshop) => {
+    const category = workshopCategory(workshop);
+    return category ? WORKSHOP_CATEGORIES.indexOf(category) : WORKSHOP_CATEGORIES.length;
+  };
+  // sort is stable, so the query's oldest-first order holds within each category.
+  return [...workshops].sort((a, b) => rank(a) - rank(b));
+}
 
 export default async function RecursosPage() {
   const locale = await getLocale();
@@ -55,7 +74,7 @@ export default async function RecursosPage() {
             </div>
             {page?.workshopsIntro && <div>{page.workshopsIntro}</div>}
             <ol className="list-unstyled d-flex flex-column gap-3 mb-0">
-              {(workshops ?? []).map((workshop, index) => {
+              {groupWorkshops(workshops ?? []).map((workshop, index) => {
                 // Subsections in display order, each with its label; empty ones are left out.
                 const sections = [
                   // Stored as a number of minutes; the message adds the word "minutos" in each language.
@@ -68,11 +87,8 @@ export default async function RecursosPage() {
                   { label: t("workshop.activity"), text: workshop.activity },
                   { label: t("workshop.result"), text: workshop.result },
                 ].filter((section): section is { label: string; text: string } => Boolean(section.text));
-                // category carries invisible edit markers in draft mode, so clean it before looking up its label.
-                const cleanCategory = stegaClean(workshop.category);
-                const category =
-                  cleanCategory && cleanCategory in WORKSHOP_CATEGORY_COLORS ? (cleanCategory as WorkshopCategory) : undefined;
-                // The first taller starts open, so visitors see that the boxes open.
+                const category = workshopCategory(workshop);
+                // Numbered in display order. The first taller starts open, so visitors see that the boxes open.
                 return (
                   <WorkshopBox
                     key={workshop._id}
@@ -89,14 +105,16 @@ export default async function RecursosPage() {
         </Row>
         <Row className="justify-content-center">
           <Col lg={9} xl={7} className="d-flex flex-column gap-4">
+            {/* Same heading with a dark rule underneath as Talleres above. */}
+            <div className="d-inline-block align-self-start">
+              <h5 className="mb-2">{t("materialsHeading")}</h5>
+              <span className="d-block bg-dark" style={{ height: 2 }} aria-hidden="true" />
+            </div>
             {page?.intro && <div>{page.intro}</div>}
             {LEVELS.map((level) => (
               <div key={level}>
-                {/* Heading with a dark rule underneath; inline-block makes the rule end where the heading text does.
-                    The rule is a filled span rather than a border, matching the month rules on noticias. */}
                 <div className="d-inline-block mb-3">
-                  <h5 className="mb-2">{t(level)}</h5>
-                  <span className="d-block bg-dark" style={{ height: 2 }} aria-hidden="true" />
+                  <h5 className="mb-2 p-2 bg-dark text-light">{t(level)}</h5>
                 </div>
                 <div className="d-flex flex-column gap-3">
                   {(recursos ?? [])
@@ -105,8 +123,12 @@ export default async function RecursosPage() {
                     .map((recurso) => {
                       const files = recurso.files ?? [];
                       return (
-                        // Text on the left; with a single file, its links sit on the right, centered on the box's height.
-                        <div key={recurso._id} className="bg-white text-dark px-3 py-2 d-flex align-items-center gap-3">
+                        // Text on the left; with a single file, its links sit on the right, at the top when there's a
+                        // description so they stay beside the name, otherwise centered on the box's height.
+                        <div
+                          key={recurso._id}
+                          className={`bg-white text-dark px-3 py-2 d-flex gap-3 ${recurso.description ? "align-items-start" : "align-items-center"}`}
+                        >
                           <div className="flex-grow-1" style={{ minWidth: 0 }}>
                             <div className="fs-5 d-flex align-items-center">
                               <i className="bi bi-file-earmark-text me-2" aria-hidden="true" />
