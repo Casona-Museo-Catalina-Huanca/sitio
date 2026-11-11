@@ -8,6 +8,7 @@ import {HelpCircleIcon} from '@sanity/icons/HelpCircle'
 import {HomeIcon} from '@sanity/icons/Home'
 import {ImagesIcon} from '@sanity/icons/Images'
 import {PinIcon} from '@sanity/icons/Pin'
+import {ThListIcon} from '@sanity/icons/ThList'
 import {UsageManual} from './manual'
 
 // Singletons open straight into their one document, whose ID is the type name.
@@ -49,6 +50,7 @@ export const structure: StructureResolver = (S) =>
       S.divider().title('Subir contenido'),
       collectionItem(S, 'noticia', 'Noticias y eventos', CalendarIcon),
       collectionItem(S, 'educationalMaterial', 'Recursos educativos', BookIcon),
+      collectionItem(S, 'workshop', 'Talleres', ThListIcon),
       collectionItem(S, 'artifact', 'Artefactos', CubeIcon),
       S.divider().title('Reorganizar las exhibiciones'),
       collectionItem(S, 'exhibition', 'Exhibiciones', ImagesIcon),

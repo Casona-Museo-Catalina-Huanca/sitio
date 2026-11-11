@@ -30,9 +30,25 @@
     "inicial": "PRE-SCHOOL",
     "primaria": "PRIMARY SCHOOL",
     "secundaria": "SECONDARY SCHOOL",
+    "workshopsHeading": "WORKSHOPS",
     "imageAlt": "Casona Museo",
     "download": "download",
-    "open": "open"
+    "open": "open",
+    "workshop": {
+      "duration": "Duration",
+      "minutes": "{count, plural, one {# minute} other {# minutes}}",
+      "audience": "Audience",
+      "mediation": "Method",
+      "activity": "Activity",
+      "result": "Outcome",
+      "categories": {
+        "arte": "Art and performance",
+        "plantas": "Native plants",
+        "vestimenta": "Huanca clothing",
+        "arquitectura": "Architecture",
+        "objetos": "Museum objects"
+      }
+    }
   },
   "VisitarPage": {
     "contactHeading": "CONTACTS",

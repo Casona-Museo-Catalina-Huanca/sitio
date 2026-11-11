@@ -25,7 +25,8 @@ const SECTIONS: UsageManualSection[] = [
     title: 'Cómo está organizado',
     items: [
       '"Editar las páginas" tiene los textos fijos de cada página: Quiénes somos, Recursos educativos y Visitar y contactarnos.',
-      '"Subir contenido" tiene las cosas que se agregan una por una: noticias y eventos, recursos educativos, exhibiciones y artefactos.',
+      '"Subir contenido" tiene las cosas que se agregan una por una: noticias y eventos, recursos educativos, talleres, exhibiciones y artefactos.',
+      'Cada taller tiene su nombre, tiempo, público, mediación, actividad y resultado. Los talleres se muestran en la página Recursos educativos, numerados en el orden en que se subieron.',
       'Una exhibición es una lista de artefactos. Primero suba cada artefacto en "Artefactos". Después, en "Exhibiciones", elija qué artefactos van en cada exhibición y en qué orden.',
       '"Configuración del sitio" tiene la descripción de la página que muestran Google y las redes sociales. Casi nunca hace falta cambiarla.',
     ],

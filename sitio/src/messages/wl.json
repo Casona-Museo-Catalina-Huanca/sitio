@@ -30,9 +30,25 @@
     "inicial": "TODO: INICIAL",
     "primaria": "TODO: PRIMARIA",
     "secundaria": "TODO: SECUNDARIA",
+    "workshopsHeading": "TODO: TALLERES",
     "imageAlt": "TODO: Casona Museo",
     "download": "TODO: descargar",
-    "open": "TODO: abrir"
+    "open": "TODO: abrir",
+    "workshop": {
+      "duration": "TODO: Tiempo",
+      "minutes": "TODO: {count} minutos",
+      "audience": "TODO: Público",
+      "mediation": "TODO: Mediación",
+      "activity": "TODO: Actividad",
+      "result": "TODO: Resultado",
+      "categories": {
+        "arte": "TODO: Arte y performance",
+        "plantas": "TODO: Plantas nativas",
+        "vestimenta": "TODO: Vestimenta huanca",
+        "arquitectura": "TODO: Arquitectura",
+        "objetos": "TODO: Objetos del museo"
+      }
+    }
   },
   "VisitarPage": {
     "contactHeading": "TODO: CONTACTOS",

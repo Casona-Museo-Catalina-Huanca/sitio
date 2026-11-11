@@ -1,30 +1,42 @@
 import { CAROUSEL_PROJECTION, toCarouselSlides } from "@/src/sanity/carousel";
 import { sanityFetch } from "@/src/sanity/live";
 import { localized } from "@/src/sanity/localized";
-import { defineQuery, stegaClean, type SanityDocument } from "next-sanity";
+import { defineQuery, stegaClean } from "next-sanity";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Col, Row } from "react-bootstrap";
 import PhotoCarousel from "@/src/components/photo-carousel";
 import FileLinks from "@/src/components/file-links";
+import WorkshopBox from "@/src/components/workshop-box";
 
-// Sorted after projecting, so resources are alphabetical in the active language.
-const RECURSOS_QUERY = defineQuery(
-  `*[_type == "educationalMaterial" && defined(name[language == "es"][0].value)]{ _id, "name": ${localized("name")}, "description": ${localized("description")}, level, "files": files[]{ _key, "url": asset->url, "filename": asset->originalFilename } } | order(name asc)`
-);
-
-const PAGE_QUERY = defineQuery(`*[_id == "resourcesPage"][0]{ ${CAROUSEL_PROJECTION}, "intro": ${localized("intro")} }`);
-
-
-// Schema level values, in display order; each doubles as its heading key in the RecursosPage messages.
+const PAGE_QUERY = defineQuery(`*[_id == "resourcesPage"][0]{ ${CAROUSEL_PROJECTION}, "workshopsIntro": ${localized("workshopsIntro")}, "intro": ${localized("intro")} }`);
 const LEVELS = ["inicial", "primaria", "secundaria"] as const;
 
+// Fetch educational materials filtered by level and locale, ordered by name.
+const RECURSOS_QUERY = defineQuery(
+  `*[_type == "educationalMaterial" && defined(name[language == "es"][0].value) && level in $levels]{ _id, "name": ${localized("name")}, "description": ${localized("description")}, level, "files": files[]{ _key, "url": asset->url, "filename": asset->originalFilename } } | order(name asc)`
+);
+// Workshop documents, oldest first, so each keeps its number as new ones are added. Workshops with no Spanish name are left out.
+const WORKSHOPS_QUERY = defineQuery(
+  `*[_type == "workshop" && defined(title[language == "es"][0].value)] | order(_createdAt asc){ _id, "title": ${localized("title")}, category, duration, "audience": ${localized("audience")}, "mediation": ${localized("mediation")}, "activity": ${localized("activity")}, "result": ${localized("result")} }`
+);
+// The workshop category values set in the Studio, each with its tag's theme color (from globals.scss).
+// Each value doubles as its tag label key in the RecursosPage messages.
+const WORKSHOP_CATEGORY_COLORS = {
+  arte: "danger",
+  plantas: "success",
+  vestimenta: "primary2",
+  arquitectura: "warning",
+  objetos: "info",
+} as const;
+type WorkshopCategory = keyof typeof WORKSHOP_CATEGORY_COLORS;
 
 export default async function RecursosPage() {
   const locale = await getLocale();
-  const [t, { data: recursos }, { data: page }] = await Promise.all([
+  const [t, { data: page }, { data: workshops }, { data: recursos }] = await Promise.all([
     getTranslations("RecursosPage"),
-    sanityFetch({ query: RECURSOS_QUERY, params: { locale } }) as Promise<{ data: SanityDocument[] }>,
     sanityFetch({ query: PAGE_QUERY, params: { locale } }) as Promise<{ data: ResourcesPage | null }>,
+    sanityFetch({ query: WORKSHOPS_QUERY, params: { locale } }) as Promise<{ data: Workshop[] | null }>,
+    sanityFetch({ query: RECURSOS_QUERY, params: { locale, levels: LEVELS } }) as Promise<{ data: EducationalMaterial[] | null }>,
   ]);
   const slides = toCarouselSlides(page?.carousel);
 
@@ -34,6 +46,47 @@ export default async function RecursosPage() {
       {slides.length > 0 && <PhotoCarousel slides={slides} alt={t("imageAlt")} />}
       <div className="px-4 px-md-5 py-3">
         {/* Same centered column as the noticias page, so the boxes don't stretch across wide screens. */}
+        <Row className="justify-content-center">
+          <Col lg={9} xl={7} className="d-flex flex-column gap-4 mb-4">
+            {/* Same heading with a dark rule underneath as the grade levels below. */}
+            <div className="d-inline-block align-self-start">
+              <h5 className="mb-2">{t("workshopsHeading")}</h5>
+              <span className="d-block bg-dark" style={{ height: 2 }} aria-hidden="true" />
+            </div>
+            {page?.workshopsIntro && <div>{page.workshopsIntro}</div>}
+            <ol className="list-unstyled d-flex flex-column gap-3 mb-0">
+              {(workshops ?? []).map((workshop, index) => {
+                // Subsections in display order, each with its label; empty ones are left out.
+                const sections = [
+                  // Stored as a number of minutes; the message adds the word "minutos" in each language.
+                  {
+                    label: t("workshop.duration"),
+                    text: workshop.duration ? t("workshop.minutes", { count: workshop.duration }) : undefined,
+                  },
+                  { label: t("workshop.audience"), text: workshop.audience },
+                  { label: t("workshop.mediation"), text: workshop.mediation },
+                  { label: t("workshop.activity"), text: workshop.activity },
+                  { label: t("workshop.result"), text: workshop.result },
+                ].filter((section): section is { label: string; text: string } => Boolean(section.text));
+                // category carries invisible edit markers in draft mode, so clean it before looking up its label.
+                const cleanCategory = stegaClean(workshop.category);
+                const category =
+                  cleanCategory && cleanCategory in WORKSHOP_CATEGORY_COLORS ? (cleanCategory as WorkshopCategory) : undefined;
+                // The first taller starts open, so visitors see that the boxes open.
+                return (
+                  <WorkshopBox
+                    key={workshop._id}
+                    number={index + 1}
+                    title={workshop.title}
+                    tag={category && { label: t(`workshop.categories.${category}`), color: WORKSHOP_CATEGORY_COLORS[category] }}
+                    sections={sections}
+                    defaultOpen={index === 0}
+                  />
+                );
+              })}
+            </ol>
+          </Col>
+        </Row>
         <Row className="justify-content-center">
           <Col lg={9} xl={7} className="d-flex flex-column gap-4">
             {page?.intro && <div>{page.intro}</div>}
@@ -46,11 +99,11 @@ export default async function RecursosPage() {
                   <span className="d-block bg-dark" style={{ height: 2 }} aria-hidden="true" />
                 </div>
                 <div className="d-flex flex-column gap-3">
-                  {recursos
+                  {(recursos ?? [])
                     // level carries invisible edit markers in draft mode, so clean it before comparing.
                     .filter((recurso) => stegaClean(recurso.level) === level)
                     .map((recurso) => {
-                      const files = (recurso.files ?? []) as ResourceFile[];
+                      const files = recurso.files ?? [];
                       return (
                         // Text on the left; with a single file, its links sit on the right, centered on the box's height.
                         <div key={recurso._id} className="bg-white text-dark px-3 py-2 d-flex align-items-center gap-3">

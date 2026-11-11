@@ -33,6 +33,9 @@ export const resolve: PresentationPluginOptions['resolve'] = {
     resourcesPage: defineLocations({
       locations: [{title: 'Recursos', href: '/recursos'}],
     }),
+    workshop: defineLocations({
+      locations: [{title: 'Recursos', href: '/recursos'}],
+    }),
     noticia: defineLocations({
       locations: [{title: 'Noticias', href: '/noticias'}],
     }),

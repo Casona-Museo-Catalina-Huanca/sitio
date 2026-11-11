@@ -78,6 +78,16 @@ interface AudioPlayerProps {
   label: string;
 }
 
+// One numbered taller on the recursos page; the sections arrive already labeled and translated.
+interface WorkshopBoxProps {
+  number: number;
+  title: string;
+  // The workshop's category label, already translated, and its theme color name (e.g. "success").
+  tag?: { label: string; color: string };
+  sections: { label: string; text: string }[];
+  defaultOpen?: boolean;
+}
+
 interface SectionHeadingProps {
   children: import("react").ReactNode;
 }
@@ -124,13 +134,39 @@ interface HomePage {
 
 interface ResourcesPage {
   carousel?: SanityCarousel;
+  // Shown above the workshops list.
+  workshopsIntro?: string;
+  // Shown above the downloadable resources.
   intro?: string;
+}
+
+// One workshop document on the Recursos educativos page.
+interface Workshop {
+  _id: string;
+  title: string;
+  // One of the Studio's category values, e.g. "objetos".
+  category?: string;
+  // In minutes.
+  duration?: number;
+  audience?: string;
+  mediation?: string;
+  activity?: string;
+  result?: string;
 }
 
 interface ResourceFile {
   _key: string;
   url: string;
   filename: string;
+}
+
+// One educationalMaterial document on the Recursos educativos page, with its fields resolved to the active locale.
+interface EducationalMaterial {
+  _id: string;
+  name: string;
+  description?: string;
+  level: "inicial" | "primaria" | "secundaria";
+  files?: ResourceFile[] | null;
 }
 
 interface VisitPage {

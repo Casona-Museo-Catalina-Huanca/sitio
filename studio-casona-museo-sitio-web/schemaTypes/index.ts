@@ -6,6 +6,7 @@ import {siteSettings} from './siteSettings'
 import {homePage} from './homePage'
 import {visitPage} from './visitPage'
 import {resourcesPage} from './resourcesPage'
+import {workshop} from './workshop'
 import {withTranslationTab} from './translationTab'
 
 export const schemaTypes = [
@@ -17,6 +18,7 @@ export const schemaTypes = [
   exhibition,
   artifact,
   educationalMaterial,
+  workshop,
 ].map(withTranslationTab)
 
 // Page-level documents that exist exactly once. Each is stored with its type name as

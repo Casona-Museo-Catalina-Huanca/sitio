@@ -30,9 +30,25 @@
     "inicial": "INICIAL",
     "primaria": "PRIMARIA",
     "secundaria": "SECUNDARIA",
+    "workshopsHeading": "TALLERES",
     "imageAlt": "Casona Museo",
     "download": "descargar",
-    "open": "abrir"
+    "open": "abrir",
+    "workshop": {
+      "duration": "Tiempo",
+      "minutes": "{count, plural, one {# minuto} other {# minutos}}",
+      "audience": "Público",
+      "mediation": "Mediación",
+      "activity": "Actividad",
+      "result": "Resultado",
+      "categories": {
+        "arte": "Arte y performance",
+        "plantas": "Plantas nativas",
+        "vestimenta": "Vestimenta huanca",
+        "arquitectura": "Arquitectura",
+        "objetos": "Objetos del museo"
+      }
+    }
   },
   "VisitarPage": {
     "contactHeading": "CONTACTOS",

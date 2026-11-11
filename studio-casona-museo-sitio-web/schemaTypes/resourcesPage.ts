@@ -10,9 +10,16 @@ export const resourcesPage = defineType({
     pageInstructionsField('Recursos educativos'),
     carouselField(),
     defineField({
+      name: 'workshopsIntro',
+      title: 'Descripción de los talleres',
+      description: 'El texto que aparece arriba de la lista de talleres. Ponga una descripción breve de los talleres que ofrece el museo.',
+      type: 'internationalizedArrayText',
+    }),
+    // Kept under its old name "intro" so the text already written isn't lost.
+    defineField({
       name: 'intro',
-      title: 'Introducción',
-      description: 'El texto que aparece arriba de la lista de recursos. Pon una descripción breve de los recursos educativos y cómo se pueden usar.',
+      title: 'Descripción de los recursos descargables',
+      description: 'El texto que aparece arriba de la lista de recursos para descargar. Ponga una descripción breve de los recursos educativos y cómo se pueden usar.',
       type: 'internationalizedArrayText',
     }),
   ],
