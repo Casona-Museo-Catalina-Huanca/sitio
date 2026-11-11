@@ -8,7 +8,9 @@ import PhotoCarousel from "@/src/components/photo-carousel";
 import FileLinks from "@/src/components/file-links";
 import WorkshopBox from "@/src/components/workshop-box";
 
-const PAGE_QUERY = defineQuery(`*[_id == "resourcesPage"][0]{ ${CAROUSEL_PROJECTION}, "workshopsIntro": ${localized("workshopsIntro")}, "intro": ${localized("intro")} }`);
+const PAGE_QUERY = defineQuery(
+  `*[_id == "resourcesPage"][0]{ ${CAROUSEL_PROJECTION}, "workshopsIntro": ${localized("workshopsIntro")}, floriachaVideo, "floriachaDescription": ${localized("floriachaDescription")}, "intro": ${localized("intro")} }`
+);
 const LEVELS = ["inicial", "primaria", "secundaria"] as const;
 
 // Fetch educational materials filtered by level and locale, ordered by name.
@@ -29,7 +31,32 @@ const WORKSHOP_CATEGORY_COLORS = {
   objetos: "info",
 } as const;
 type WorkshopCategory = keyof typeof WORKSHOP_CATEGORY_COLORS;
+// Each section's anchor id, and the jump-to box's links in page order, each labeled with its message key under
+// jumpLinks (not capitalized like the headings). Add a section here when it gets its own heading on the page.
+const WORKSHOPS_SECTION_ID = "talleres";
+const FLORIACHA_SECTION_ID = "floriacha-y-santucha";
+const MATERIALS_SECTION_ID = "recursos-digitales";
+const JUMP_SECTIONS = [
+  { id: WORKSHOPS_SECTION_ID, labelKey: "jumpLinks.workshops" },
+  { id: FLORIACHA_SECTION_ID, labelKey: "jumpLinks.floriacha" },
+  { id: MATERIALS_SECTION_ID, labelKey: "jumpLinks.materials" },
+] as const;
+
 const WORKSHOP_CATEGORIES = Object.keys(WORKSHOP_CATEGORY_COLORS) as WorkshopCategory[];
+
+// The video id from a YouTube link (youtube.com/watch?v=…, youtu.be/…, youtube.com/shorts/… or /embed/…), or undefined.
+function youtubeVideoId(url: string | undefined): string | undefined {
+  if (!url) return undefined;
+  try {
+    const parsed = new URL(url);
+    const host = parsed.hostname.replace(/^(www\.|m\.)/, "");
+    if (host === "youtu.be") return parsed.pathname.slice(1) || undefined;
+    if (host !== "youtube.com") return undefined;
+    return parsed.searchParams.get("v") ?? parsed.pathname.match(/^\/(?:shorts|embed|live)\/([^/]+)/)?.[1];
+  } catch {
+    return undefined;
+  }
+}
 
 // A workshop's category, or undefined if it has none or one this page doesn't know.
 // category carries invisible edit markers in draft mode, so clean it before looking it up.
@@ -58,17 +85,41 @@ export default async function RecursosPage() {
     sanityFetch({ query: RECURSOS_QUERY, params: { locale, levels: LEVELS } }) as Promise<{ data: EducationalMaterial[] | null }>,
   ]);
   const slides = toCarouselSlides(page?.carousel);
+  // The link carries invisible edit markers in draft mode, so clean it before reading the video id.
+  const floriachaVideoId = youtubeVideoId(stegaClean(page?.floriachaVideo));
+  // The Floriacha y Santucha section, and its jump-to link, only show once it has a video or a description.
+  const showFloriacha = Boolean(floriachaVideoId || page?.floriachaDescription);
+  const jumpSections = JUMP_SECTIONS.filter((section) => section.id !== FLORIACHA_SECTION_ID || showFloriacha);
 
   return (
     <div className="text-dark mt-2">
       {/* Full-width carousel above the content column, as on the home page. */}
       {slides.length > 0 && <PhotoCarousel slides={slides} alt={t("imageAlt")} />}
-      <div className="px-4 px-md-5 py-3">
+      {/* position-relative anchors the jump-to box to this area's top right corner. */}
+      <div className="px-4 px-md-5 py-3 position-relative">
+        {/* Jump-to box, on extra-wide screens only, where there's room beside the main column.
+            The outer layer runs this area's full height, so the sticky box inside stays in view while scrolling. */}
+        <nav className="d-none d-xl-block position-absolute top-0 end-0 h-100 pt-3 pe-5" aria-label={t("jumpTo")}>
+          <div className="position-sticky bg-white text-dark px-3 py-2" style={{ top: 16, width: 200 }}>
+            {/* Same heading with a dark rule underneath as the section headings. */}
+            <div className="d-inline-block mb-2">
+              <h5 className="mb-2">{t("jumpTo")}</h5>
+              <span className="d-block bg-dark" style={{ height: 2 }} aria-hidden="true" />
+            </div>
+            <div className="d-flex flex-column gap-1">
+              {jumpSections.map((section) => (
+                <a key={section.id} href={`#${section.id}`} className="link-dark text-decoration-none">
+                  {t(section.labelKey)}
+                </a>
+              ))}
+            </div>
+          </div>
+        </nav>
         {/* Same centered column as the noticias page, so the boxes don't stretch across wide screens. */}
         <Row className="justify-content-center">
           <Col lg={9} xl={7} className="d-flex flex-column gap-4 mb-4">
             {/* Same heading with a dark rule underneath as the grade levels below. */}
-            <div className="d-inline-block align-self-start">
+            <div id={WORKSHOPS_SECTION_ID} className="d-inline-block align-self-start">
               <h5 className="mb-2">{t("workshopsHeading")}</h5>
               <span className="d-block bg-dark" style={{ height: 2 }} aria-hidden="true" />
             </div>
@@ -103,10 +154,36 @@ export default async function RecursosPage() {
             </ol>
           </Col>
         </Row>
+        {showFloriacha && (
+          <Row className="justify-content-center">
+            <Col lg={9} xl={7} className="d-flex flex-column gap-4 mb-4">
+              {/* Same heading with a dark rule underneath as Talleres above. */}
+              <div id={FLORIACHA_SECTION_ID} className="d-inline-block align-self-start">
+                <h5 className="mb-2">{t("floriachaHeading")}</h5>
+                <span className="d-block bg-dark" style={{ height: 2 }} aria-hidden="true" />
+              </div>
+              {/* The video fills the column at 16:9 and waits for a click to play (no autoplay).
+                  It uses youtube.com rather than youtube-nocookie.com, whose player stayed black in some browsers.
+                  rel=0 keeps the suggestions shown after the video to the museum's own channel. */}
+              {floriachaVideoId && (
+                <div className="ratio ratio-16x9">
+                  <iframe
+                    src={`https://www.youtube.com/embed/${encodeURIComponent(floriachaVideoId)}?rel=0`}
+                    title={t("jumpLinks.floriacha")}
+                    allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                  />
+                </div>
+              )}
+              {page?.floriachaDescription && <div>{page.floriachaDescription}</div>}
+            </Col>
+          </Row>
+        )}
         <Row className="justify-content-center">
           <Col lg={9} xl={7} className="d-flex flex-column gap-4">
             {/* Same heading with a dark rule underneath as Talleres above. */}
-            <div className="d-inline-block align-self-start">
+            <div id={MATERIALS_SECTION_ID} className="d-inline-block align-self-start">
               <h5 className="mb-2">{t("materialsHeading")}</h5>
               <span className="d-block bg-dark" style={{ height: 2 }} aria-hidden="true" />
             </div>

@@ -136,6 +136,9 @@ interface ResourcesPage {
   carousel?: SanityCarousel;
   // Shown above the workshops list.
   workshopsIntro?: string;
+  // The Floriacha y Santucha section: a YouTube link and the text shown below the video.
+  floriachaVideo?: string;
+  floriachaDescription?: string;
   // Shown above the downloadable resources.
   intro?: string;
 }

@@ -31,7 +31,14 @@
     "primaria": "TODO: PRIMARIA",
     "secundaria": "TODO: SECUNDARIA",
     "workshopsHeading": "TODO: TALLERES",
-    "materialsHeading": "TODO: PARA APRENDER EN CASA",
+    "materialsHeading": "TODO: RECURSOS DIGITALES",
+    "floriachaHeading": "TODO: FLORIACHA Y SANTUCHA",
+    "jumpTo": "TODO: IR A",
+    "jumpLinks": {
+      "workshops": "TODO: Talleres",
+      "floriacha": "TODO: Floriacha y Santucha",
+      "materials": "TODO: Recursos digitales"
+    },
     "imageAlt": "TODO: Casona Museo",
     "download": "TODO: descargar",
     "open": "TODO: abrir",

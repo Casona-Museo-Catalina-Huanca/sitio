@@ -31,7 +31,14 @@
     "primaria": "PRIMARIA",
     "secundaria": "SECUNDARIA",
     "workshopsHeading": "TALLERES",
-    "materialsHeading": "PARA APRENDER EN CASA",
+    "materialsHeading": "RECURSOS DIGITALES",
+    "floriachaHeading": "FLORIACHA Y SANTUCHA",
+    "jumpTo": "SALTAR A",
+    "jumpLinks": {
+      "workshops": "Talleres",
+      "floriacha": "Floriacha y Santucha",
+      "materials": "Recursos digitales"
+    },
     "imageAlt": "Casona Museo",
     "download": "descargar",
     "open": "abrir",
