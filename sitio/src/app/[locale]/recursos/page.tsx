@@ -35,7 +35,7 @@ type WorkshopCategory = keyof typeof WORKSHOP_CATEGORY_COLORS;
 // jumpLinks (not capitalized like the headings). Add a section here when it gets its own heading on the page.
 const WORKSHOPS_SECTION_ID = "talleres";
 const FLORIACHA_SECTION_ID = "floriacha-y-santucha";
-const MATERIALS_SECTION_ID = "recursos-digitales";
+const MATERIALS_SECTION_ID = "recursos-descargables";
 const JUMP_SECTIONS = [
   { id: WORKSHOPS_SECTION_ID, labelKey: "jumpLinks.workshops" },
   { id: FLORIACHA_SECTION_ID, labelKey: "jumpLinks.floriacha" },

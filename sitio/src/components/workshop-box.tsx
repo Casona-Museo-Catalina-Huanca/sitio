@@ -27,9 +27,10 @@ export default function WorkshopBox({ number, title, tag, sections, defaultOpen 
         >
           {number}
         </div>
-        {/* Title and tag share a wrapping row, so on narrow screens the tag drops below the title instead of squeezing it. */}
+        {/* Below md the tag always sits on its own line under the title. From md up it always stays beside the title,
+            and a long title wraps instead, so every box looks the same at a given screen size. */}
         <div
-          className="px-3 py-2 flex-grow-1 d-flex flex-wrap align-items-center column-gap-3 row-gap-1"
+          className="px-3 py-2 flex-grow-1 d-flex flex-column flex-md-row align-items-start align-items-md-center column-gap-3 row-gap-1"
           style={{ minWidth: 0 }}
         >
           <div className="flex-grow-1" style={{ minWidth: 0 }}>
