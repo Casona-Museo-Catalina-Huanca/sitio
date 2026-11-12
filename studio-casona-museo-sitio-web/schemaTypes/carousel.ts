@@ -7,7 +7,7 @@ export const carouselField = () =>
     name: 'carousel',
     title: 'Carrusel de fotos',
     description:
-      'Cada diapositiva muestra una o más fotos lado a lado. Añade un elemento para agregar una nueva diapositiva. Puedes reorganizar las diapositivas arrastrando y soltando.',
+      'Cada diapositiva muestra una o más fotos lado a lado. Añada un elemento para agregar una nueva diapositiva. Puede reorganizar las diapositivas arrastrándolas y soltándolas.',
     type: 'array',
     of: [
       defineArrayMember({
@@ -18,7 +18,7 @@ export const carouselField = () =>
           defineField({
             name: 'images',
             title: 'Fotos',
-            description: 'Sube una o más fotos para esta diapositiva. Se mostrarán lado a lado.',
+            description: 'Suba una o más fotos para esta diapositiva. Se mostrarán lado a lado.',
             type: 'array',
             of: [
               defineArrayMember({
