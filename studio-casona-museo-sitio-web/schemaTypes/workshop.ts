@@ -31,7 +31,7 @@ export const workshop = defineType({
         list: [
           {title: 'Arte y performance', value: 'arte'},
           {title: 'Plantas nativas', value: 'plantas'},
-          {title: 'Vestimenta huanca', value: 'vestimenta'},
+          {title: 'Vestimenta wanka', value: 'vestimenta'},
           {title: 'Arquitectura', value: 'arquitectura'},
           {title: 'Objetos del museo', value: 'objetos'},
         ],
