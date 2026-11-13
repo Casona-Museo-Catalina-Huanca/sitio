@@ -6,7 +6,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Col, Row } from "react-bootstrap";
 import PhotoCarousel from "@/src/components/photo-carousel";
 import FileLinks from "@/src/components/file-links";
-import SectionHeading from "@/src/components/section-heading";
+import { SectionHeading, SubsectionHeading } from "@/src/components/headings";
 import WorkshopBox from "@/src/components/workshop-box";
 
 const PAGE_QUERY = defineQuery(
@@ -161,9 +161,7 @@ export default async function RecursosPage() {
             {page?.intro && <div>{page.intro}</div>}
             {LEVELS.map((level) => (
               <div key={level}>
-                <div className="d-inline-block mb-3">
-                  <h5 className="text-uppercase mb-2 p-2 bg-dark text-light">{t(level)}</h5>
-                </div>
+                <SubsectionHeading>{t(level)}</SubsectionHeading>
                 <div className="d-flex flex-column gap-3">
                   {(recursos ?? [])
                     // stegaClean: level carries edit markers in draft mode.

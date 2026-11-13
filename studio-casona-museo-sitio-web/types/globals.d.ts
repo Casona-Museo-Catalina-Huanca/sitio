@@ -45,6 +45,7 @@ interface ExhibitionRow {
   title?: LocalizedItem[]
   // Whether this copy of the exhibition lists the artifact being edited.
   included: boolean
+  subsections?: {_key: string; title?: LocalizedItem[]}[] | null
 }
 
 // One checkbox in ArtifactExhibitionsInput: an exhibition with its draft and published
@@ -54,6 +55,7 @@ interface ExhibitionOption {
   id: string
   title: string
   included: boolean
+  subsections: {key: string; title: string}[]
   // The draft and/or published document IDs to patch when the checkbox changes.
   documentIds: string[]
 }

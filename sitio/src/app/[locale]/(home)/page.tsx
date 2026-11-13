@@ -6,7 +6,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Col, Row } from "react-bootstrap";
 import HomePageContent from "@/src/components/home-page-content";
 import FileLinks from "@/src/components/file-links";
-import SectionHeading from "@/src/components/section-heading";
+import { SectionHeading } from "@/src/components/headings";
 
 const section = (field: string) =>
   `"${field}": ${field}{ "heading": ${localized("heading")}, "body": ${localized("body")} }`;

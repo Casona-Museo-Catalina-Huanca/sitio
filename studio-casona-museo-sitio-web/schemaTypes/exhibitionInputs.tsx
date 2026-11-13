@@ -1,22 +1,31 @@
 import {useCallback, useEffect, useState} from 'react'
-import {Checkbox, Flex, Spinner, Stack, Text} from '@sanity/ui'
-import {getPublishedId, useClient, useFormValue, type StringInputProps} from 'sanity'
+import {Box, Checkbox, Flex, Select, Spinner, Stack, Text} from '@sanity/ui'
+import {
+  getPublishedId,
+  set,
+  unset,
+  useClient,
+  useFormValue,
+  type ArrayOfPrimitivesInputProps,
+} from 'sanity'
 import {spanishValue} from './localized'
 
 const API_VERSION = '2025-02-19'
 
 // Every exhibition with whether it lists this artifact. Drafts and published copies come
 // back as separate rows; the draft is what the client sees, so it wins when both exist.
-const EXHIBITIONS_QUERY = `*[_type == "exhibition"]{_id, title, "included": $artifactId in artifacts[]._ref}`
+const EXHIBITIONS_QUERY = `*[_type == "exhibition"]{_id, title, "included": $artifactId in artifacts[]._ref, "subsections": subsections[]{_key, title}}`
 
-// Stores nothing on the artifact: the exhibition stays the one place that holds the list and its
-// order. Both the draft and the published copy are patched, so the client doesn't have to go and
-// publish the exhibition too.
-export function ArtifactExhibitionsInput(_props: StringInputProps) {
+// The checkboxes store nothing on the artifact: the exhibition stays the one place that holds the
+// list and its order. Both the draft and the published copy are patched, so the client doesn't have
+// to go and publish the exhibition too. The subsection selects store the chosen subsection's _key in
+// this field, at most one per exhibition.
+export function ArtifactExhibitionsInput({value, onChange}: ArrayOfPrimitivesInputProps) {
   const client = useClient({apiVersion: API_VERSION})
   const artifactId = getPublishedId(String(useFormValue(['_id']) ?? ''))
   const [options, setOptions] = useState<ExhibitionOption[] | null>(null)
   const [saving, setSaving] = useState<string | null>(null)
+  const subsectionKeys = (value ?? []).map(String)
 
   const load = useCallback(
     () =>
@@ -36,6 +45,10 @@ export function ArtifactExhibitionsInput(_props: StringInputProps) {
               id,
               title: spanishValue(row.title) || 'Exhibición sin nombre',
               included: row.included,
+              subsections: (row.subsections ?? []).map((subsection) => ({
+                key: subsection._key,
+                title: spanishValue(subsection.title) || 'Sección sin nombre',
+              })),
               documentIds: [row._id, ...(existing?.documentIds ?? [])],
             })
           }
@@ -51,6 +64,13 @@ export function ArtifactExhibitionsInput(_props: StringInputProps) {
       .subscribe(() => load())
     return () => subscription.unsubscribe()
   }, [client, load])
+
+  // Replaces whatever subsection of this exhibition was chosen; an empty key just clears it.
+  const setSubsection = (option: ExhibitionOption, key: string) => {
+    const optionKeys = option.subsections.map((subsection) => subsection.key)
+    const next = [...subsectionKeys.filter((k) => !optionKeys.includes(k)), ...(key ? [key] : [])]
+    onChange(next.length > 0 ? set(next) : unset())
+  }
 
   const toggle = async (option: ExhibitionOption) => {
     setSaving(option.id)
@@ -78,6 +98,7 @@ export function ArtifactExhibitionsInput(_props: StringInputProps) {
     }
     try {
       await transaction.commit({visibility: 'sync'})
+      if (option.included) setSubsection(option, '')
       await load()
     } finally {
       setSaving(null)
@@ -96,15 +117,36 @@ export function ArtifactExhibitionsInput(_props: StringInputProps) {
   return (
     <Stack gap={3}>
       {options.map((option) => (
-        <Flex key={option.id} as="label" align="center" gap={3}>
-          <Checkbox
-            checked={option.included}
-            disabled={saving !== null}
-            onChange={() => toggle(option)}
-          />
-          <Text size={2}>{option.title}</Text>
-          {saving === option.id && <Spinner muted />}
-        </Flex>
+        <Stack key={option.id} gap={2}>
+          <Flex as="label" align="center" gap={3}>
+            <Checkbox
+              checked={option.included}
+              disabled={saving !== null}
+              onChange={() => toggle(option)}
+            />
+            <Text size={2}>{option.title}</Text>
+            {saving === option.id && <Spinner muted />}
+          </Flex>
+          {option.included && option.subsections.length > 0 && (
+            <Box paddingLeft={5}>
+              <Select
+                aria-label={`Sección en ${option.title}`}
+                value={
+                  option.subsections.find((subsection) => subsectionKeys.includes(subsection.key))
+                    ?.key ?? ''
+                }
+                onChange={(event) => setSubsection(option, event.currentTarget.value)}
+              >
+                <option value="">Sin sección</option>
+                {option.subsections.map((subsection) => (
+                  <option key={subsection.key} value={subsection.key}>
+                    {subsection.title}
+                  </option>
+                ))}
+              </Select>
+            </Box>
+          )}
+        </Stack>
       ))}
     </Stack>
   )

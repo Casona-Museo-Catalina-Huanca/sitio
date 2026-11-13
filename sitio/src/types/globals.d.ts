@@ -58,6 +58,10 @@ interface SectionHeadingProps {
   children: import("react").ReactNode;
 }
 
+interface SubsectionHeadingProps {
+  children: import("react").ReactNode;
+}
+
 interface BoxImage {
   src: string;
   width: number;
@@ -68,9 +72,14 @@ interface BoxImage {
 interface ImageTextBoxProps {
   title: string;
   description?: string;
-  image?: BoxImage;
+  images?: BoxImage[];
   href?: string;
   audioUrl?: string;
+}
+
+interface BoxImageCarouselProps {
+  images: BoxImage[];
+  alt: string;
 }
 
 interface AudioPlayerProps {
@@ -224,13 +233,16 @@ interface ExhibitionArtifact {
   _id: string;
   title: string;
   description?: string;
-  image?: SanityBoxImage | null;
+  images?: SanityBoxImage[] | null;
   audioUrl?: string | null;
+  // At most one subsection _key per exhibition the artifact is in.
+  subsectionKeys?: string[] | null;
 }
 
 interface ExhibitionDetail {
   title: string;
   description?: string;
+  subsections?: { _key: string; title: string }[] | null;
   artifacts?: ExhibitionArtifact[] | null;
 }
 

@@ -5,7 +5,7 @@ import { defineQuery, PortableText, stegaClean } from "next-sanity";
 import { getLocale, getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { Col, Row } from "react-bootstrap";
-import SectionHeading from "@/src/components/section-heading";
+import { SectionHeading } from "@/src/components/headings";
 
 const VISIT_QUERY = defineQuery(
   `*[_id == "visitPage"][0]{

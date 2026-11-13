@@ -5,7 +5,7 @@ import { defineQuery, PortableText } from "next-sanity";
 import { getLocale, getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { Badge, Col, Row } from "react-bootstrap";
-import SectionHeading from "@/src/components/section-heading";
+import { SectionHeading } from "@/src/components/headings";
 
 // News and events share one feed ordered by feedDate: the event date for events, the publish date otherwise.
 const NOTICIAS_QUERY = defineQuery(
