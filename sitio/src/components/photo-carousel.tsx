@@ -4,8 +4,6 @@
 import { Image } from "next-sanity/image";
 import Carousel from "react-bootstrap/Carousel";
 
-// Slides come from a page document's "carousel" field in Sanity (home and recursos pages).
-// Each slide shows its images side by side, splitting the width evenly.
 export default function PhotoCarousel({
   slides,
   alt,

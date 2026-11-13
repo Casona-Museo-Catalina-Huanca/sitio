@@ -39,7 +39,8 @@ export const exhibition = defineType({
     defineField({
       name: 'artifacts',
       title: 'Artefactos',
-      description: 'Los artefactos de esta exhibición, en el orden en que aparecen en la página web.',
+      description:
+        'Los artefactos de esta exhibición, en el orden en que aparecen en la página web.',
       type: 'array',
       of: [defineArrayMember({type: 'reference', to: [{type: 'artifact'}], weak: true})],
       validation: (Rule) => Rule.unique(),

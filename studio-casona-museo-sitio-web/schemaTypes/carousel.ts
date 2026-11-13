@@ -27,7 +27,9 @@ export const carouselField = () =>
                 // An added photo item with nothing uploaded breaks the carousel on the site, so it blocks publishing.
                 validation: (Rule) =>
                   Rule.custom((value) =>
-                    value?.asset ? true : 'Falta subir la foto. Suba una foto o borre este elemento.',
+                    value?.asset
+                      ? true
+                      : 'Falta subir la foto. Suba una foto o borre este elemento.',
                   ),
               }),
             ],
@@ -35,7 +37,9 @@ export const carouselField = () =>
               Rule.required()
                 .min(1)
                 .max(3)
-                .error('Cada diapositiva necesita entre 1 y 3 fotos. Suba una foto o borre esta diapositiva.'),
+                .error(
+                  'Cada diapositiva necesita entre 1 y 3 fotos. Suba una foto o borre esta diapositiva.',
+                ),
           }),
           defineField({
             name: 'caption',
@@ -56,7 +60,9 @@ export const carouselField = () =>
     // Repeats the per-slide checks at the top of the field, so an empty slide is flagged even while the list is collapsed.
     validation: (Rule) =>
       Rule.custom((slides?: CarouselSlideValue[]) =>
-        (slides ?? []).every((slide) => slide.images?.length && slide.images.every((image) => image.asset))
+        (slides ?? []).every(
+          (slide) => slide.images?.length && slide.images.every((image) => image.asset),
+        )
           ? true
           : 'Hay una diapositiva sin foto. Suba una foto o borre esa diapositiva.',
       ),

@@ -39,10 +39,6 @@ interface UsageManualSection {
   notes?: string[]
 }
 
-interface ManualSectionProps {
-  section: UsageManualSection
-}
-
 // One exhibition document (draft or published) as fetched by ArtifactExhibitionsInput.
 interface ExhibitionRow {
   _id: string

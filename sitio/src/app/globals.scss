@@ -1,5 +1,3 @@
-@import "tailwindcss";
-
 $success: rgb(103, 171, 158);
 $danger: #b086da;
 $warning: #69acdc;
@@ -19,38 +17,11 @@ $form-range-track-bg: rgba($dark, 0.25);
 $custom-colors: (
   "primary2": #eec59a
 );
-
-// Merge custom colors with existing theme colors
 $theme-colors: map-merge($theme-colors, $custom-colors);
 
 @import "bootstrap/scss/bootstrap";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-h1, h2, h3, h4, h5, h6 {
-  font-family: Garamond, "Goudy", "Baskerville", "Times New Roman", serif;
-}
-
 body {
-  background: var(--background);
-  color: var(--foreground);
   font-family: Garamond, "Goudy", "Baskerville", "Times New Roman", serif;
-  // font size up by one
   font-size: 1.15rem;
 }
-// not sure if the fonts are showing as desired

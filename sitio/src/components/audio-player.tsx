@@ -10,7 +10,6 @@ function formatTime(seconds: number) {
   return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`;
 }
 
-// A large play/pause button on the left and a timeline across the rest of the row.
 // preload="metadata" fetches only the length, so the audio itself downloads when someone presses play.
 export default function AudioPlayer({ src, label }: AudioPlayerProps) {
   const t = useTranslations("AudioPlayer");
@@ -58,7 +57,6 @@ export default function AudioPlayer({ src, label }: AudioPlayerProps) {
         <i className={`bi ${playing ? "bi-pause-fill" : "bi-play-fill"} fs-2`} aria-hidden="true" />
       </button>
       <div className="flex-grow-1">
-        {/* The thumb's position on the line shows how far the audio has played; dragging it jumps there. */}
         <input
           type="range"
           className="form-range d-block"

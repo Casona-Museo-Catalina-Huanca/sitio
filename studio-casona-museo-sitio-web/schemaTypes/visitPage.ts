@@ -22,7 +22,11 @@ export const visitPage = defineType({
   fieldsets: [
     {name: 'admission', title: 'Visitas al museo', options: {collapsible: true, collapsed: false}},
     {name: 'contact', title: 'Contactos del museo', options: {collapsible: true, collapsed: false}},
-    {name: 'restaurant', title: 'Detalles del restaurante', options: {collapsible: true, collapsed: false}},
+    {
+      name: 'restaurant',
+      title: 'Detalles del restaurante',
+      options: {collapsible: true, collapsed: false},
+    },
     {name: 'shop', title: 'Tienda de souvenirs', options: {collapsible: true, collapsed: false}},
     {name: 'lodging', title: 'Hospedaje', options: {collapsible: true, collapsed: false}},
     {name: 'location', title: 'Ubicación', options: {collapsible: true, collapsed: false}},

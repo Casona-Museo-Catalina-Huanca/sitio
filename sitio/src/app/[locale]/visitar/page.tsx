@@ -1,12 +1,12 @@
-import { urlFor } from "@/src/sanity/client";
+import { IMAGE_REQUEST_WIDTH, urlFor } from "@/src/sanity/client";
 import { sanityFetch } from "@/src/sanity/live";
 import { localized } from "@/src/sanity/localized";
 import { defineQuery, PortableText, stegaClean } from "next-sanity";
 import { getLocale, getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { Col, Row } from "react-bootstrap";
+import SectionHeading from "@/src/components/section-heading";
 
-// Image dimensions are fetched so the drawn map renders at its original proportions.
 const VISIT_QUERY = defineQuery(
   `*[_id == "visitPage"][0]{
     email,
@@ -34,41 +34,36 @@ const VISIT_QUERY = defineQuery(
   }`
 );
 
-// Shows a URL without its protocol and "www.", e.g. facebook.com/CasonaMuseoCatalinaHuanca.
+// e.g. facebook.com/CasonaMuseoCatalinaHuanca.
 const displayUrl = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "");
 
-// Links are built from cleaned values; stega's invisible edit markers (draft mode only) would break them.
+// stegaClean: edit markers (draft mode only) would break the link.
 const telHref = (phone: string) => `tel:${stegaClean(phone).replace(/\s/g, "")}`;
 
-// Section heading with a dark rule underneath, matching the home and recursos pages; inline-block makes
-// the rule end where the heading text does.
-// The rule is a filled span rather than a border, since border-2 would draw all four sides under Tailwind's preflight.
-function SectionHeading({ children }: SectionHeadingProps) {
-  return (
-    <div className="d-inline-block mb-2">
-      <h5 className="mb-2">{children}</h5>
-      <span className="d-block bg-dark" style={{ height: 2 }} aria-hidden="true" />
-    </div>
-  );
-}
-
-// One entry of a section (opening times, prices, a group of contacts) in a white box with no border or
-// rounding, matching the home page and noticias boxes: a header line (with an icon, outside the contacts
-// section), with the details below it.
+// A white box: with a header, an uppercase header line and the details below it; without one, the details
+// beside the icon.
 function InfoBlock({ icon, header, children }: InfoBlockProps) {
+  const iconElement = <i className={`bi ${icon} me-2`} aria-hidden="true" />;
   return (
     <div className="bg-white text-dark p-3">
-      <div>
-        {icon && <i className={`bi ${icon} me-2`} aria-hidden="true" />}
-        {header}
-      </div>
-      {children && <div className="mt-1">{children}</div>}
+      {header ? (
+        <>
+          <div>
+            {iconElement}
+            <span className="text-uppercase">{header}</span>
+          </div>
+          <div className="mt-1">{children}</div>
+        </>
+      ) : (
+        <div>
+          {iconElement}
+          {children}
+        </div>
+      )}
     </div>
   );
 }
 
-// A contact line with a label in front, e.g. "Información general: correo@ejemplo.com", and an optional
-// icon before the label.
 function LabeledLine({ icon, label, children }: LabeledLineProps) {
   return (
     <div>
@@ -78,7 +73,6 @@ function LabeledLine({ icon, label, children }: LabeledLineProps) {
   );
 }
 
-// An external link that opens in a new tab.
 function ExternalLink({ href, children }: ExternalLinkProps) {
   return (
     <a href={href} target="_blank" rel="noopener noreferrer">
@@ -93,10 +87,9 @@ export default async function VisitarPage() {
     getTranslations("VisitarPage"),
     sanityFetch({ query: VISIT_QUERY, params: { locale } }) as Promise<{ data: VisitPage | null }>,
   ]);
-  // Google Maps doesn't support wanka limay, so fall back to Spanish map labels.
+  // Google Maps doesn't support Wanka limay, so it falls back to Spanish map labels.
   const mapLanguage = locale === "en" ? "en" : "es";
-  // Embedded by coordinates rather than place name, since the Google listing is
-  // labeled "Restaurante Catalina Huanca".
+  // By coordinates rather than place name, since the Google listing is labeled "Restaurante Catalina Huanca".
   const map = page?.mapLocation;
   const mapSrc = map && `https://maps.google.com/maps?q=${map.lat},${map.lng}&z=17&hl=${mapLanguage}&output=embed`;
   const drawnMap = page?.directionsMap?.asset ? page.directionsMap : undefined;
@@ -110,15 +103,12 @@ export default async function VisitarPage() {
 
   return (
     <div className="px-4 px-md-5 py-3">
-      {/* Same centered column as the noticias and recursos pages, so text doesn't run across wide screens.
-          Visiting information (hours, prices, notes) comes first, then location, then contacts (the museum's team, the museum and the restaurant). */}
       <Row className="justify-content-center">
         <Col lg={9} xl={7} className="d-flex flex-column gap-4">
           {hasAdmission && (
             <div>
               <SectionHeading>{t("admissionHeading")}</SectionHeading>
               <div className="d-flex flex-column gap-2">
-                {/* All opening hours (museum, restaurant) share one box, one labeled line per place. */}
                 {page?.hours?.length ? (
                   <InfoBlock icon="bi-clock-fill" header={t("hoursHeading")}>
                     {page.hours.map((entry) => (
@@ -128,7 +118,6 @@ export default async function VisitarPage() {
                     ))}
                   </InfoBlock>
                 ) : null}
-                {/* All prices share one box: each type of ticket on the left, its price on the right. */}
                 {page?.admissionPrices?.length ? (
                   <InfoBlock icon="bi-ticket-perforated" header={t("pricesHeader")}>
                     {page.admissionPrices.map((entry) => (
@@ -139,36 +128,33 @@ export default async function VisitarPage() {
                     ))}
                   </InfoBlock>
                 ) : null}
-                {/* The group-visit and free-entry notes have no header of their own, so their text is the box's only line. */}
-                {page?.groupVisits && <InfoBlock icon="bi-people-fill" header={page.groupVisits} />}
-                {page?.freeEntry && <InfoBlock icon="bi-calendar-heart" header={page.freeEntry} />}
+                {page?.groupVisits && <InfoBlock icon="bi-people-fill">{page.groupVisits}</InfoBlock>}
+                {page?.freeEntry && <InfoBlock icon="bi-calendar-heart">{page.freeEntry}</InfoBlock>}
               </div>
             </div>
           )}
           <div>
             <SectionHeading>{t("locationHeading")}</SectionHeading>
-            {page?.address && <InfoBlock icon="bi-geo-alt-fill" header={page.address} />}
-            {/* The map fills the text column, which already bounds its width on wide screens. */}
+            {page?.address && <InfoBlock icon="bi-geo-alt-fill">{page.address}</InfoBlock>}
             {mapSrc && (
               <div className="ratio ratio-16x9 mt-3">
                 <iframe
                   src={mapSrc}
                   title="Casona Museo Catalina Huanca"
-                  style={{ border: 0 }}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                   allowFullScreen
+                  className="border-0"
                 />
               </div>
             )}
-            {/* Directions sit in a white box under the map, as part of the location section. */}
             {(page?.directions || drawnMap) && (
               <div className="mt-3">
                 <InfoBlock icon="bi-bus-front" header={t("directionsHeading")}>
                   {page?.directions && <PortableText value={page.directions} />}
                   {drawnMap && drawnMapDimensions && (
                     <Image
-                      src={urlFor(drawnMap).width(1600).url()}
+                      src={urlFor(drawnMap).width(IMAGE_REQUEST_WIDTH).url()}
                       alt={t("directionsMapAlt")}
                       width={drawnMapDimensions.width}
                       height={drawnMapDimensions.height}
@@ -183,7 +169,6 @@ export default async function VisitarPage() {
           <div>
             <SectionHeading>{t("contactHeading")}</SectionHeading>
             <div className="d-flex flex-column gap-2">
-              {/* The whole team shares one box: each role on the left, the person's name on the right. */}
               {team.length > 0 && (
                 <InfoBlock icon="bi-person-fill" header={t("teamHeading")}>
                   {team.map((member) => (
@@ -194,7 +179,7 @@ export default async function VisitarPage() {
                   ))}
                 </InfoBlock>
               )}
-              {/* Museum box: one labeled line per contact (including the lodging), then WhatsApp and Facebook. */}
+              {/* WhatsApp and Facebook go last, after the labeled contacts. */}
               {hasMuseumContacts && (
                 <InfoBlock icon="bi-bank" header={t("museumContactsHeader")}>
                   {page?.email && (
@@ -217,7 +202,6 @@ export default async function VisitarPage() {
                       <ExternalLink href={page.lodgingUrl}>{displayUrl(page.lodgingUrl)}</ExternalLink>
                     </LabeledLine>
                   )}
-                  {/* WhatsApp and social media go last, after the labeled contacts. */}
                   {page?.phone && (
                     <LabeledLine icon="bi-whatsapp" label={t("whatsappLabel")}>
                       <a href={telHref(page.phone)}>{page.phone}</a>
@@ -230,7 +214,6 @@ export default async function VisitarPage() {
                   )}
                 </InfoBlock>
               )}
-              {/* Restaurant box: description first, then its WhatsApp and Facebook page. */}
               {page?.restaurantName && (
                 <InfoBlock icon="bi-fork-knife" header={t("restaurantContactsHeader")}>
                   {page.restaurantDescription && <div>{page.restaurantDescription}</div>}

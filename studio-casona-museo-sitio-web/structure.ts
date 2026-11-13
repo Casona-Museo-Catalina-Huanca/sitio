@@ -12,24 +12,15 @@ import {ThListIcon} from '@sanity/icons/ThList'
 import {UsageManual} from './manual'
 
 // Singletons open straight into their one document, whose ID is the type name.
-const singletonItem = (
-  S: StructureBuilder,
-  type: string,
-  title: string,
-  icon: ComponentType,
-) =>
+const singletonItem = (S: StructureBuilder, type: string, title: string, icon: ComponentType) =>
   S.listItem()
     .title(title)
     .id(type)
     .icon(icon)
     .child(S.document().schemaType(type).documentId(type).title(title))
 
-const collectionItem = (
-  S: StructureBuilder,
-  type: string,
-  title: string,
-  icon: ComponentType,
-) => S.documentTypeListItem(type).title(title).icon(icon)
+const collectionItem = (S: StructureBuilder, type: string, title: string, icon: ComponentType) =>
+  S.documentTypeListItem(type).title(title).icon(icon)
 
 // Page titles match the nav bar labels in sitio/src/messages/es.json.
 export const structure: StructureResolver = (S) =>

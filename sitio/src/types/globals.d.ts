@@ -1,24 +1,28 @@
+// Ambient declarations: types from packages are referenced with import("...") so this file stays global
+// (a top-level import would turn it into a module and hide these types from the rest of the code).
+
+// --- Component props ---
+
 interface MenuItem {
-    name: string;
-    href: string;
+  name: string;
+  href: string;
 }
 
 interface HeaderProps {
   menuItems: MenuItem[];
-};
+}
 
 interface LanguageSwitcherProps {
   className?: string;
-  // Called when a language is picked, e.g. to close the mobile menu.
+  // e.g. to close the mobile menu.
   onSelect?: () => void;
 }
 
 interface CarouselImage {
   key: string;
   src: string;
-  // CSS object-position: which part of the photo stays visible when it's cropped.
+  // CSS object-position from the Studio hotspot.
   position: string;
-  // Tiny blurred preview from Sanity, shown while the full photo loads.
   blurDataURL?: string;
 }
 
@@ -27,11 +31,6 @@ interface CarouselSlide {
   images: CarouselImage[];
   caption?: string;
 }
-
-// Ambient declarations: types from packages are referenced with import("...") so this file stays global
-// (a top-level import would turn it into a module and hide these types from the rest of the code).
-
-// --- Component props ---
 
 interface PhotoCarouselProps {
   slides: CarouselSlide[];
@@ -52,13 +51,17 @@ interface FileLinksProps {
   openLabel: string;
 }
 
-// A photo for ImageTextBox, built from a Sanity image by toBoxImage.
+interface SectionHeadingProps {
+  id?: string;
+  // Extra classes for the h5.
+  className?: string;
+  children: import("react").ReactNode;
+}
+
 interface BoxImage {
   src: string;
-  // The photo's original size, so it renders whole at its own proportions.
   width: number;
   height: number;
-  // Tiny blurred preview from Sanity, shown while the full photo loads.
   blurDataURL?: string;
 }
 
@@ -66,36 +69,29 @@ interface ImageTextBoxProps {
   title: string;
   description?: string;
   image?: BoxImage;
-  // When set, the whole box links here.
   href?: string;
-  // When set, an audio player is shown below the description.
   audioUrl?: string;
 }
 
 interface AudioPlayerProps {
   src: string;
-  // What the recording is about, read out by screen readers on the play button and timeline.
+  // Read out by screen readers on the play button and timeline.
   label: string;
 }
 
-// One numbered taller on the recursos page; the sections arrive already labeled and translated.
 interface WorkshopBoxProps {
   number: number;
   title: string;
-  // The workshop's category label, already translated, and its theme color name (e.g. "success").
+  // color is a theme color name, e.g. "success".
   tag?: { label: string; color: string };
   sections: { label: string; text: string }[];
   defaultOpen?: boolean;
 }
 
-interface SectionHeadingProps {
-  children: import("react").ReactNode;
-}
-
 interface InfoBlockProps {
-  icon?: string;
-  header: import("react").ReactNode;
-  children?: import("react").ReactNode;
+  icon: string;
+  header?: import("react").ReactNode;
+  children: import("react").ReactNode;
 }
 
 interface LabeledLineProps {
@@ -118,11 +114,9 @@ type SanityCarouselImage = import("@sanity/image-url").SanityImageSource & {
   lqip?: string;
 };
 
-// A page document's "carousel" field, as projected by CAROUSEL_PROJECTION.
 type SanityCarousel = { _key: string; caption?: string; images?: SanityCarouselImage[] }[];
 
-// The home page's fixed text sections (welcome, mission, vision, about) each have a heading and text,
-// resolved to the active locale; a section the client hasn't filled in comes back null.
+// A section the client hasn't filled in comes back null.
 interface HomePage {
   carousel?: SanityCarousel;
   welcome?: { heading?: string; body?: import("next-sanity").PortableTextBlock[] } | null;
@@ -134,20 +128,15 @@ interface HomePage {
 
 interface ResourcesPage {
   carousel?: SanityCarousel;
-  // Shown above the workshops list.
   workshopsIntro?: string;
-  // The Floriacha y Santucha section: a YouTube link and the text shown below the video.
   floriachaVideo?: string;
   floriachaDescription?: string;
-  // Shown above the downloadable resources.
   intro?: string;
 }
 
-// One workshop document on the Recursos educativos page.
 interface Workshop {
   _id: string;
   title: string;
-  // One of the Studio's category values, e.g. "objetos".
   category?: string;
   // In minutes.
   duration?: number;
@@ -163,13 +152,30 @@ interface ResourceFile {
   filename: string;
 }
 
-// One educationalMaterial document on the Recursos educativos page, with its fields resolved to the active locale.
 interface EducationalMaterial {
   _id: string;
   name: string;
   description?: string;
   level: "inicial" | "primaria" | "secundaria";
   files?: ResourceFile[] | null;
+}
+
+interface Noticia {
+  _id: string;
+  title: string;
+  publishedAt: string;
+  eventDate?: string | null;
+  // eventDate if set, otherwise publishedAt.
+  feedDate: string;
+  description?: import("next-sanity").PortableTextBlock[] | null;
+  image?: import("@sanity/image-url").SanityImageSource | null;
+  imageDimensions?: { width: number; height: number } | null;
+}
+
+interface MonthGroup {
+  key: string;
+  date: string;
+  items: Noticia[];
 }
 
 interface VisitPage {
@@ -197,22 +203,20 @@ interface VisitPage {
   directionsMapDimensions?: { width: number; height: number };
 }
 
-// An image field as projected by BOX_IMAGE_PROJECTION; null when the field is empty.
+// As projected by BOX_IMAGE_PROJECTION; null when the field is empty.
 interface SanityBoxImage {
   asset?: import("@sanity/image-url").SanityImageSource;
   dimensions?: { width: number; height: number };
   lqip?: string;
 }
 
-// One exhibition on the exhibitions list page.
 interface ExhibitionListItem {
   _id: string;
   title: string;
-  // The Spanish title, which the exhibition's URL is built from.
+  // The exhibition's URL is built from it.
   spanishTitle: string;
   description?: string;
   coverImage?: SanityBoxImage | null;
-  // The first of the exhibition's artifacts that has an image, used when there's no cover image.
   artifactImage?: SanityBoxImage | null;
 }
 
@@ -234,15 +238,7 @@ interface SiteSettings {
   description?: string;
 }
 
-// The visitPage fields the footer shows.
 interface FooterContact {
   address?: string;
   email?: string;
-}
-
-// A month of noticias on the noticias page.
-interface MonthGroup {
-  key: string;
-  date: string;
-  items: import("next-sanity").SanityDocument[];
 }

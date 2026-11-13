@@ -74,6 +74,9 @@ export const workshop = defineType({
   ],
   preview: {
     select: {title: 'title', audience: 'audience'},
-    prepare: ({title, audience}) => ({title: spanishValue(title), subtitle: spanishValue(audience)}),
+    prepare: ({title, audience}) => ({
+      title: spanishValue(title),
+      subtitle: spanishValue(audience),
+    }),
   },
 })

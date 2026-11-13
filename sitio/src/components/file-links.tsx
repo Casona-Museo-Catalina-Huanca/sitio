@@ -1,5 +1,3 @@
-// Icon-only download/open links for a Sanity file. title shows the label in the browser's own tooltip
-// after hovering a moment, and aria-label gives screen readers the same label, since the links have no visible text.
 // Sanity's CDN sends a download header when ?dl= is present; the download attribute alone is ignored cross-origin.
 export default function FileLinks({ url, downloadLabel, openLabel }: FileLinksProps) {
   return (

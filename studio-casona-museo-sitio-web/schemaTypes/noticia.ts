@@ -63,9 +63,10 @@ export const noticia = defineType({
     // Matches the site: events show their event date, plain news their publish date.
     prepare: ({title, media, publishedAt, eventDate}) => ({
       title: spanishValue(title),
-      subtitle: (eventDate ?? publishedAt)
-        ? new Date(eventDate ?? publishedAt).toLocaleDateString('es-PE')
-        : undefined,
+      subtitle:
+        (eventDate ?? publishedAt)
+          ? new Date(eventDate ?? publishedAt).toLocaleDateString('es-PE')
+          : undefined,
       // Posts without a photo get an icon for their kind: event or plain news.
       media: media ?? (eventDate ? CalendarIcon : DocumentTextIcon),
     }),

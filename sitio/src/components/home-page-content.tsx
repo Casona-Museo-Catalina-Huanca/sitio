@@ -6,7 +6,7 @@ import PhotoCarousel from "@/src/components/photo-carousel";
 // Show the page anyway after this long (ms), so a slow or broken photo never leaves it blank.
 const REVEAL_TIMEOUT = 4000;
 
-// Keeps the home page hidden until the first carousel slide's photos have loaded, then fades it in.
+// Keeps the home page hidden until the first slide's photos have loaded.
 export default function HomePageContent({
   slides,
   alt,

@@ -1,11 +1,9 @@
-import { urlFor } from "@/src/sanity/client";
+import { IMAGE_REQUEST_WIDTH, urlFor } from "@/src/sanity/client";
 
-// GROQ projection for an image shown in an ImageTextBox: `"image": image${BOX_IMAGE_PROJECTION}`.
-// Dimensions are fetched so the photo renders whole, at its original proportions.
+// Usage: `"image": image${BOX_IMAGE_PROJECTION}`.
 export const BOX_IMAGE_PROJECTION = `{ asset, "dimensions": asset->metadata.dimensions, "lqip": asset->metadata.lqip }`;
 
-// Exhibitions have no slug field: their URL is the Spanish title, slugified, so renaming
-// an exhibition changes its URL. Keep in step with slugify in the Studio's presentation/resolve.ts.
+// Keep in step with slugify in the Studio's presentation/resolve.ts.
 // "Cerámica del Valle" → "ceramica-del-valle"
 export const slugify = (text: string) =>
   text
@@ -16,10 +14,7 @@ export const slugify = (text: string) =>
     .replace(/^-+|-+$/g, "")
     .slice(0, 96);
 
-// Width requested from Sanity: about twice the widest the content column gets, for sharp images on high-density screens.
-const IMAGE_REQUEST_WIDTH = 1600;
-
-// Images with nothing uploaded are skipped. No crop or hotspot is applied, so the whole photo shows.
+// No crop or hotspot is applied, so the whole photo shows.
 export function toBoxImage(image: SanityBoxImage | null | undefined): BoxImage | undefined {
   if (!image?.asset || !image.dimensions) return undefined;
   return {

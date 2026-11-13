@@ -12,7 +12,8 @@ export const resourcesPage = defineType({
     defineField({
       name: 'workshopsIntro',
       title: 'Descripción de los talleres',
-      description: 'El texto que aparece arriba de la lista de talleres. Ponga una descripción breve de los talleres que ofrece el museo.',
+      description:
+        'El texto que aparece arriba de la lista de talleres. Ponga una descripción breve de los talleres que ofrece el museo.',
       type: 'internationalizedArrayText',
     }),
     // The Floriacha y Santucha section, between the workshops and the downloadable resources.
@@ -40,7 +41,8 @@ export const resourcesPage = defineType({
     defineField({
       name: 'intro',
       title: 'Descripción de los recursos descargables',
-      description: 'El texto que aparece arriba de la lista de recursos para descargar. Ponga una descripción breve de los recursos educativos y cómo se pueden usar.',
+      description:
+        'El texto que aparece arriba de la lista de recursos para descargar. Ponga una descripción breve de los recursos educativos y cómo se pueden usar.',
       type: 'internationalizedArrayText',
     }),
   ],

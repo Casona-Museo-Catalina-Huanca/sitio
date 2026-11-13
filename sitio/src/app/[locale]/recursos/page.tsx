@@ -6,6 +6,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Col, Row } from "react-bootstrap";
 import PhotoCarousel from "@/src/components/photo-carousel";
 import FileLinks from "@/src/components/file-links";
+import SectionHeading from "@/src/components/section-heading";
 import WorkshopBox from "@/src/components/workshop-box";
 
 const PAGE_QUERY = defineQuery(
@@ -13,16 +14,15 @@ const PAGE_QUERY = defineQuery(
 );
 const LEVELS = ["inicial", "primaria", "secundaria"] as const;
 
-// Fetch educational materials filtered by level and locale, ordered by name.
 const RECURSOS_QUERY = defineQuery(
   `*[_type == "educationalMaterial" && defined(name[language == "es"][0].value) && level in $levels]{ _id, "name": ${localized("name")}, "description": ${localized("description")}, level, "files": files[]{ _key, "url": asset->url, "filename": asset->originalFilename } } | order(name asc)`
 );
-// Workshop documents, oldest first, which is their order within each category group. Workshops with no Spanish name are left out.
+// Oldest first, which is their order within each category group.
 const WORKSHOPS_QUERY = defineQuery(
   `*[_type == "workshop" && defined(title[language == "es"][0].value)] | order(_createdAt asc){ _id, "title": ${localized("title")}, category, duration, "audience": ${localized("audience")}, "mediation": ${localized("mediation")}, "activity": ${localized("activity")}, "result": ${localized("result")} }`
 );
-// The workshop category values set in the Studio, each with its tag's theme color (from globals.scss).
-// Each value doubles as its tag label key in the RecursosPage messages, and this order is the order the groups show in.
+// The Studio's category values with their tag's theme color. Each value is also its label key under
+// workshop.categories, and this order is the order the groups show in.
 const WORKSHOP_CATEGORY_COLORS = {
   arte: "danger",
   plantas: "success",
@@ -31,8 +31,8 @@ const WORKSHOP_CATEGORY_COLORS = {
   objetos: "info",
 } as const;
 type WorkshopCategory = keyof typeof WORKSHOP_CATEGORY_COLORS;
-// Each section's anchor id, and the jump-to box's links in page order, each labeled with its message key under
-// jumpLinks (not capitalized like the headings). Add a section here when it gets its own heading on the page.
+const WORKSHOP_CATEGORIES = Object.keys(WORKSHOP_CATEGORY_COLORS) as WorkshopCategory[];
+
 const WORKSHOPS_SECTION_ID = "talleres";
 const FLORIACHA_SECTION_ID = "floriacha-y-santucha";
 const MATERIALS_SECTION_ID = "recursos-descargables";
@@ -42,38 +42,10 @@ const JUMP_SECTIONS = [
   { id: MATERIALS_SECTION_ID, labelKey: "jumpLinks.materials" },
 ] as const;
 
-const WORKSHOP_CATEGORIES = Object.keys(WORKSHOP_CATEGORY_COLORS) as WorkshopCategory[];
-
-// The video id from a YouTube link (youtube.com/watch?v=…, youtu.be/…, youtube.com/shorts/… or /embed/…), or undefined.
-function youtubeVideoId(url: string | undefined): string | undefined {
-  if (!url) return undefined;
-  try {
-    const parsed = new URL(url);
-    const host = parsed.hostname.replace(/^(www\.|m\.)/, "");
-    if (host === "youtu.be") return parsed.pathname.slice(1) || undefined;
-    if (host !== "youtube.com") return undefined;
-    return parsed.searchParams.get("v") ?? parsed.pathname.match(/^\/(?:shorts|embed|live)\/([^/]+)/)?.[1];
-  } catch {
-    return undefined;
-  }
-}
-
-// A workshop's category, or undefined if it has none or one this page doesn't know.
-// category carries invisible edit markers in draft mode, so clean it before looking it up.
+// undefined for a missing or unknown category. stegaClean: category carries edit markers in draft mode.
 function workshopCategory(workshop: Workshop): WorkshopCategory | undefined {
-  const cleanCategory = stegaClean(workshop.category);
-  return cleanCategory && cleanCategory in WORKSHOP_CATEGORY_COLORS ? (cleanCategory as WorkshopCategory) : undefined;
-}
-
-// Groups the workshops by category, in WORKSHOP_CATEGORIES order, keeping them oldest first within each group.
-// Workshops without a known category go last.
-function groupWorkshops(workshops: Workshop[]): Workshop[] {
-  const rank = (workshop: Workshop) => {
-    const category = workshopCategory(workshop);
-    return category ? WORKSHOP_CATEGORIES.indexOf(category) : WORKSHOP_CATEGORIES.length;
-  };
-  // sort is stable, so the query's oldest-first order holds within each category.
-  return [...workshops].sort((a, b) => rank(a) - rank(b));
+  const category = stegaClean(workshop.category);
+  return category && category in WORKSHOP_CATEGORY_COLORS ? (category as WorkshopCategory) : undefined;
 }
 
 export default async function RecursosPage() {
@@ -85,27 +57,41 @@ export default async function RecursosPage() {
     sanityFetch({ query: RECURSOS_QUERY, params: { locale, levels: LEVELS } }) as Promise<{ data: EducationalMaterial[] | null }>,
   ]);
   const slides = toCarouselSlides(page?.carousel);
-  // The link carries invisible edit markers in draft mode, so clean it before reading the video id.
-  const floriachaVideoId = youtubeVideoId(stegaClean(page?.floriachaVideo));
-  // The Floriacha y Santucha section, and its jump-to link, only show once it has a video or a description.
+
+  // Accepts youtube.com/watch?v=…, youtu.be/…, and youtube.com/shorts/…, /embed/… or /live/… links.
+  let floriachaVideoId: string | undefined;
+  const floriachaVideo = stegaClean(page?.floriachaVideo);
+  if (floriachaVideo) {
+    try {
+      const url = new URL(floriachaVideo);
+      const host = url.hostname.replace(/^(www\.|m\.)/, "");
+      if (host === "youtu.be") {
+        floriachaVideoId = url.pathname.slice(1) || undefined;
+      } else if (host === "youtube.com") {
+        floriachaVideoId = url.searchParams.get("v") ?? url.pathname.match(/^\/(?:shorts|embed|live)\/([^/]+)/)?.[1];
+      }
+    } catch {
+      // Not a valid URL: the section shows without a video.
+    }
+  }
   const showFloriacha = Boolean(floriachaVideoId || page?.floriachaDescription);
   const jumpSections = JUMP_SECTIONS.filter((section) => section.id !== FLORIACHA_SECTION_ID || showFloriacha);
 
+  const categoryRank = (workshop: Workshop) => {
+    const category = workshopCategory(workshop);
+    return category ? WORKSHOP_CATEGORIES.indexOf(category) : WORKSHOP_CATEGORIES.length;
+  };
+  // sort is stable, so the query's oldest-first order holds within each category.
+  const sortedWorkshops = [...(workshops ?? [])].sort((a, b) => categoryRank(a) - categoryRank(b));
+
   return (
     <div className="text-dark mt-2">
-      {/* Full-width carousel above the content column, as on the home page. */}
       {slides.length > 0 && <PhotoCarousel slides={slides} alt={t("imageAlt")} />}
-      {/* position-relative anchors the jump-to box to this area's top right corner. */}
       <div className="px-4 px-md-5 py-3 position-relative">
-        {/* Jump-to box, on extra-wide screens only, where there's room beside the main column.
-            The outer layer runs this area's full height, so the sticky box inside stays in view while scrolling. */}
+        {/* The outer layer runs this area's full height, so the sticky box inside stays in view while scrolling. */}
         <nav className="d-none d-xl-block position-absolute top-0 end-0 h-100 pt-3 pe-5" aria-label={t("jumpTo")}>
           <div className="position-sticky bg-white text-dark px-3 py-2" style={{ top: 16, width: 200 }}>
-            {/* Same heading with a dark rule underneath as the section headings. */}
-            <div className="d-inline-block mb-2">
-              <h5 className="mb-2">{t("jumpTo")}</h5>
-              <span className="d-block bg-dark" style={{ height: 2 }} aria-hidden="true" />
-            </div>
+            <SectionHeading>{t("jumpTo")}</SectionHeading>
             <div className="d-flex flex-column gap-1">
               {jumpSections.map((section) => (
                 <a key={section.id} href={`#${section.id}`} className="link-dark text-decoration-none">
@@ -115,20 +101,13 @@ export default async function RecursosPage() {
             </div>
           </div>
         </nav>
-        {/* Same centered column as the noticias page, so the boxes don't stretch across wide screens. */}
         <Row className="justify-content-center">
           <Col lg={9} xl={7} className="d-flex flex-column gap-4 mb-4">
-            {/* Same heading with a dark rule underneath as the grade levels below. */}
-            <div id={WORKSHOPS_SECTION_ID} className="d-inline-block align-self-start">
-              <h5 className="mb-2">{t("workshopsHeading")}</h5>
-              <span className="d-block bg-dark" style={{ height: 2 }} aria-hidden="true" />
-            </div>
+            <SectionHeading id={WORKSHOPS_SECTION_ID}>{t("workshopsHeading")}</SectionHeading>
             {page?.workshopsIntro && <div>{page.workshopsIntro}</div>}
             <ol className="list-unstyled d-flex flex-column gap-3 mb-0">
-              {groupWorkshops(workshops ?? []).map((workshop, index) => {
-                // Subsections in display order, each with its label; empty ones are left out.
+              {sortedWorkshops.map((workshop, index) => {
                 const sections = [
-                  // Stored as a number of minutes; the message adds the word "minutos" in each language.
                   {
                     label: t("workshop.duration"),
                     text: workshop.duration ? t("workshop.minutes", { count: workshop.duration }) : undefined,
@@ -139,7 +118,7 @@ export default async function RecursosPage() {
                   { label: t("workshop.result"), text: workshop.result },
                 ].filter((section): section is { label: string; text: string } => Boolean(section.text));
                 const category = workshopCategory(workshop);
-                // Numbered in display order. The first taller starts open, so visitors see that the boxes open.
+                // The first starts open, so visitors see that the boxes open.
                 return (
                   <WorkshopBox
                     key={workshop._id}
@@ -157,14 +136,9 @@ export default async function RecursosPage() {
         {showFloriacha && (
           <Row className="justify-content-center">
             <Col lg={9} xl={7} className="d-flex flex-column gap-4 mb-4">
-              {/* Same heading with a dark rule underneath as Talleres above. */}
-              <div id={FLORIACHA_SECTION_ID} className="d-inline-block align-self-start">
-                <h5 className="mb-2">{t("floriachaHeading")}</h5>
-                <span className="d-block bg-dark" style={{ height: 2 }} aria-hidden="true" />
-              </div>
-              {/* The video fills the column at 16:9 and waits for a click to play (no autoplay).
-                  It uses youtube.com rather than youtube-nocookie.com, whose player stayed black in some browsers.
-                  rel=0 keeps the suggestions shown after the video to the museum's own channel. */}
+              <SectionHeading id={FLORIACHA_SECTION_ID}>{t("floriachaHeading")}</SectionHeading>
+              {/* youtube.com rather than youtube-nocookie.com, whose player stayed black in some browsers.
+                  rel=0 keeps the suggestions after the video to the museum's own channel. */}
               {floriachaVideoId && (
                 <div className="ratio ratio-16x9">
                   <iframe
@@ -173,6 +147,7 @@ export default async function RecursosPage() {
                     allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     referrerPolicy="strict-origin-when-cross-origin"
                     allowFullScreen
+                    className="border-0"
                   />
                 </div>
               )}
@@ -182,26 +157,22 @@ export default async function RecursosPage() {
         )}
         <Row className="justify-content-center">
           <Col lg={9} xl={7} className="d-flex flex-column gap-4">
-            {/* Same heading with a dark rule underneath as Talleres above. */}
-            <div id={MATERIALS_SECTION_ID} className="d-inline-block align-self-start">
-              <h5 className="mb-2">{t("materialsHeading")}</h5>
-              <span className="d-block bg-dark" style={{ height: 2 }} aria-hidden="true" />
-            </div>
+            <SectionHeading id={MATERIALS_SECTION_ID}>{t("materialsHeading")}</SectionHeading>
             {page?.intro && <div>{page.intro}</div>}
             {LEVELS.map((level) => (
               <div key={level}>
                 <div className="d-inline-block mb-3">
-                  <h5 className="mb-2 p-2 bg-dark text-light">{t(level)}</h5>
+                  <h5 className="text-uppercase mb-2 p-2 bg-dark text-light">{t(level)}</h5>
                 </div>
                 <div className="d-flex flex-column gap-3">
                   {(recursos ?? [])
-                    // level carries invisible edit markers in draft mode, so clean it before comparing.
+                    // stegaClean: level carries edit markers in draft mode.
                     .filter((recurso) => stegaClean(recurso.level) === level)
                     .map((recurso) => {
                       const files = recurso.files ?? [];
                       return (
-                        // Text on the left; with a single file, its links sit on the right, at the top when there's a
-                        // description so they stay beside the name, otherwise centered on the box's height.
+                        // A single file's links sit on the right: at the top beside the name when there's a
+                        // description, otherwise centered on the box's height.
                         <div
                           key={recurso._id}
                           className={`bg-white text-dark px-3 py-2 d-flex gap-3 ${recurso.description ? "align-items-start" : "align-items-center"}`}
@@ -211,10 +182,7 @@ export default async function RecursosPage() {
                               <i className="bi bi-file-earmark-text me-2" aria-hidden="true" />
                               {recurso.name}
                             </div>
-                            {recurso.description && (
-                              <div className="mt-1">{recurso.description}</div>
-                            )}
-                            {/* With several files, each gets its own row of links under the name and description. */}
+                            {recurso.description && <div className="mt-1">{recurso.description}</div>}
                             {files.length > 1 && (
                               <div className="d-flex flex-column gap-1 mt-1">
                                 {files.map((file) => (

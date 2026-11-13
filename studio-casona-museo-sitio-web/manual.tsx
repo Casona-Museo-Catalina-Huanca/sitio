@@ -91,7 +91,6 @@ const SECTIONS: UsageManualSection[] = [
   },
 ]
 
-// Read-only usage manual, shown as its own pane at the top of the Studio sidebar.
 export function UsageManual() {
   return (
     <Card height="fill" overflow="auto">
@@ -100,44 +99,38 @@ export function UsageManual() {
           <Stack gap={4}>
             <Heading size={2}>Instrucciones de uso</Heading>
             <Text size={2} muted>
-              Esta guía explica cómo cambiar el contenido de la página web de la Casona Museo.
-              Puede volver a leerla cuando quiera: siempre está arriba en la lista de la izquierda.
+              Esta guía explica cómo cambiar el contenido de la página web de la Casona Museo. Puede
+              volver a leerla cuando quiera: siempre está arriba en la lista de la izquierda.
             </Text>
           </Stack>
-          {SECTIONS.map((section) => (
-            <ManualSection key={section.title} section={section} />
+          {SECTIONS.map(({icon: Icon, title, intro, items, numbered, notes}) => (
+            <Card key={title} padding={4} radius={2} border>
+              <Stack gap={4}>
+                <Flex align="center" gap={3}>
+                  <Text size={3}>
+                    <Icon />
+                  </Text>
+                  <Heading size={1}>{title}</Heading>
+                </Flex>
+                {intro && <Text size={2}>{intro}</Text>}
+                {items.map((item, index) => (
+                  <Flex key={item} gap={2}>
+                    <Box style={{flexShrink: 0}}>
+                      <Text size={2}>{numbered ? `${index + 1}.` : '•'}</Text>
+                    </Box>
+                    <Text size={2}>{item}</Text>
+                  </Flex>
+                ))}
+                {notes?.map((note) => (
+                  <Text key={note} size={2} muted>
+                    {note}
+                  </Text>
+                ))}
+              </Stack>
+            </Card>
           ))}
         </Stack>
       </Container>
-    </Card>
-  )
-}
-
-function ManualSection({section: {icon: Icon, title, intro, items, numbered, notes}}: ManualSectionProps) {
-  return (
-    <Card padding={4} radius={2} border>
-      <Stack gap={4}>
-        <Flex align="center" gap={3}>
-          <Text size={3}>
-            <Icon />
-          </Text>
-          <Heading size={1}>{title}</Heading>
-        </Flex>
-        {intro && <Text size={2}>{intro}</Text>}
-        {items.map((item, index) => (
-          <Flex key={item} gap={2}>
-            <Box style={{flexShrink: 0}}>
-              <Text size={2}>{numbered ? `${index + 1}.` : '•'}</Text>
-            </Box>
-            <Text size={2}>{item}</Text>
-          </Flex>
-        ))}
-        {notes?.map((note) => (
-          <Text key={note} size={2} muted>
-            {note}
-          </Text>
-        ))}
-      </Stack>
     </Card>
   )
 }

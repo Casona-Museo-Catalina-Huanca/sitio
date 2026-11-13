@@ -12,7 +12,11 @@ const slugify = (text: string) =>
     .slice(0, 96)
 
 // Spanish pages are unprefixed; English and Wanka limay live under /en and /wl.
-const localizedRoutes = (path: string) => [path, `/en${path === '/' ? '' : path}`, `/wl${path === '/' ? '' : path}`]
+const localizedRoutes = (path: string) => [
+  path,
+  `/en${path === '/' ? '' : path}`,
+  `/wl${path === '/' ? '' : path}`,
+]
 
 export const resolve: PresentationPluginOptions['resolve'] = {
   // Which document opens in the editor panel when the preview navigates to a page.
