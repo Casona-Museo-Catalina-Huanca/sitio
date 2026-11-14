@@ -153,8 +153,10 @@ export default async function RecursosPage() {
         )}
         <Row className="justify-content-center">
           <Col lg={9} xl={7} className="d-flex flex-column gap-4">
-            <SectionHeading id={MATERIALS_SECTION_ID}>{t("materialsHeading")}</SectionHeading>
-            {page?.intro && <div>{page.intro}</div>}
+            <div>
+              <SectionHeading id={MATERIALS_SECTION_ID}>{t("materialsHeading")}</SectionHeading>
+              {page?.intro && <div>{page.intro}</div>}
+            </div>
             {LEVELS.map((level) => (
               <div key={level}>
                 <SubsectionHeading>{t(level)}</SubsectionHeading>
