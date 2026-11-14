@@ -1,7 +1,7 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import Image from "next/image";
+import { Image } from "next-sanity/image";
 import Carousel from "react-bootstrap/Carousel";
 
 // Every slide takes the tallest photo's proportions, so the box doesn't change height between slides and no photo is

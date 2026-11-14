@@ -23,7 +23,7 @@ export default function Header({ menuItems }: HeaderProps) {
     >
       <div className="d-flex w-100 justify-content-between align-items-center">
         <Link href="/" onClick={closeMenu} className="d-flex align-items-center text-decoration-none text-light">
-          <Image src="/images/logo-sin-texto.png" alt="" width={80} height={80} className="me-2" />
+          <Image src="/images/logo-sin-texto-small.png" alt="" width={80} height={80} unoptimized className="me-2" />
           <h1 className="mb-0">{t("siteTitle")}</h1>
         </Link>
         <LanguageSwitcher className="d-none d-md-flex ms-auto" />

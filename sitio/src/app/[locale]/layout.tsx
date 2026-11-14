@@ -89,7 +89,7 @@ export default async function RootLayout({
           <footer className="bg-dark text-light px-3 py-3 d-flex flex-column flex-md-row align-items-start align-items-md-center gap-3 gap-md-4 justify-content-between">
             {/* flex-shrink-0 keeps the title on one line beside the contact info, so the address and email wrap first. */}
             <div className="d-flex align-items-center gap-2 text-start flex-shrink-0 mw-100">
-              <Image src="/images/logo-sin-texto.png" alt="" width={60} height={60} className="flex-shrink-0" />
+              <Image src="/images/logo-sin-texto-small.png" alt="" width={60} height={60} unoptimized className="flex-shrink-0" />
               <h4 className="mb-0">{tFooter("name")}</h4>
             </div>
             <div className="d-flex flex-column gap-1 align-items-start align-items-md-end text-start text-md-end text-break" style={{ minWidth: 0 }}>

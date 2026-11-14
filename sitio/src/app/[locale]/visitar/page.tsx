@@ -1,9 +1,9 @@
-import { IMAGE_REQUEST_WIDTH, urlFor } from "@/src/sanity/client";
+import { urlFor } from "@/src/sanity/client";
 import { sanityFetch } from "@/src/sanity/live";
 import { localized } from "@/src/sanity/localized";
 import { defineQuery, PortableText, stegaClean } from "next-sanity";
 import { getLocale, getTranslations } from "next-intl/server";
-import Image from "next/image";
+import { Image } from "next-sanity/image";
 import { Col, Row } from "react-bootstrap";
 import { SectionHeading } from "@/src/components/headings";
 
@@ -154,7 +154,7 @@ export default async function VisitarPage() {
                   {page?.directions && <PortableText value={page.directions} />}
                   {drawnMap && drawnMapDimensions && (
                     <Image
-                      src={urlFor(drawnMap).width(IMAGE_REQUEST_WIDTH).url()}
+                      src={urlFor(drawnMap).url()}
                       alt={t("directionsMapAlt")}
                       width={drawnMapDimensions.width}
                       height={drawnMapDimensions.height}

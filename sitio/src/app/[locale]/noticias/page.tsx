@@ -1,9 +1,9 @@
-import { IMAGE_REQUEST_WIDTH, urlFor } from "@/src/sanity/client";
+import { urlFor } from "@/src/sanity/client";
 import { sanityFetch } from "@/src/sanity/live";
 import { localized } from "@/src/sanity/localized";
 import { defineQuery, PortableText } from "next-sanity";
 import { getLocale, getTranslations } from "next-intl/server";
-import Image from "next/image";
+import { Image } from "next-sanity/image";
 import { Badge, Col, Row } from "react-bootstrap";
 import { SectionHeading } from "@/src/components/headings";
 
@@ -75,7 +75,7 @@ export default async function NoticiasPage() {
                         {noticia.description && <PortableText value={noticia.description} />}
                         {noticia.image && noticia.imageDimensions && (
                           <Image
-                            src={urlFor(noticia.image).width(IMAGE_REQUEST_WIDTH).url()}
+                            src={urlFor(noticia.image).url()}
                             alt={noticia.title}
                             width={noticia.imageDimensions.width}
                             height={noticia.imageDimensions.height}

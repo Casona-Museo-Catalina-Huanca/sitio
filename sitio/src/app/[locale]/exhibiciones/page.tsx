@@ -1,7 +1,7 @@
 import { defineQuery, stegaClean } from "next-sanity";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Col, Row } from "react-bootstrap";
-import Image from "next/image";
+import { Image } from "next-sanity/image";
 import { Link } from "@/src/i18n/navigation";
 import { sanityFetch } from "@/src/sanity/live";
 import { localized } from "@/src/sanity/localized";

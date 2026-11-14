@@ -1,4 +1,4 @@
-import { IMAGE_REQUEST_WIDTH, urlFor } from "@/src/sanity/client";
+import { urlFor } from "@/src/sanity/client";
 
 // Usage: `"image": image${BOX_IMAGE_PROJECTION}`.
 export const BOX_IMAGE_PROJECTION = `{ asset, "dimensions": asset->metadata.dimensions, "lqip": asset->metadata.lqip }`;
@@ -18,7 +18,7 @@ export const slugify = (text: string) =>
 export function toBoxImage(image: SanityBoxImage | null | undefined): BoxImage | undefined {
   if (!image?.asset || !image.dimensions) return undefined;
   return {
-    src: urlFor(image.asset).width(IMAGE_REQUEST_WIDTH).url(),
+    src: urlFor(image.asset).url(),
     width: image.dimensions.width,
     height: image.dimensions.height,
     blurDataURL: image.lqip,

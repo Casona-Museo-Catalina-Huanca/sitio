@@ -16,7 +16,4 @@ export const client = createClient({
 
 const builder = createImageUrlBuilder(client);
 
-// About twice the widest the content column gets, for sharp images on high-density screens.
-export const IMAGE_REQUEST_WIDTH = 1600;
-
 export const urlFor = (source: SanityImageSource) => builder.image(source);

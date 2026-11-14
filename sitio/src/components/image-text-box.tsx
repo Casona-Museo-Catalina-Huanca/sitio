@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Image } from "next-sanity/image";
 import AudioPlayer from "@/src/components/audio-player";
 import BoxImageCarousel from "@/src/components/box-image-carousel";
 
