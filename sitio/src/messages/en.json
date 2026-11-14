@@ -22,6 +22,9 @@
     "download": "download",
     "open": "open"
   },
+  "ExhibicionesPage": {
+    "discover": "Discover"
+  },
   "NoticiasPage": {
     "tagEvent": "Event",
     "tagNews": "News"

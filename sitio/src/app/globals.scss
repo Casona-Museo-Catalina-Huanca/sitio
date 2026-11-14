@@ -25,3 +25,18 @@ body {
   font-family: Garamond, "Goudy", "Baskerville", "Times New Roman", serif;
   font-size: 1.15rem;
 }
+
+// Exhibiciones list: the "Descubrir" overlay shows only while its link is hovered or keyboard-focused.
+.exhibition-overlay {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+a:hover .exhibition-overlay,
+a:focus-visible .exhibition-overlay {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .exhibition-overlay {
+    transition: none;
+  }
+}

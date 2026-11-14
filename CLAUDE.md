@@ -67,7 +67,7 @@ Adding a page means updating: the page directory, `menuItems` in `layout.tsx`, a
 
 ### Styling
 - Use `react-bootstrap` and Bootstrap utility classes only. Brand colors are Bootstrap SCSS variables in `sitio/src/app/globals.scss`.
-- Headers on information pages are `h5`; only the main site title and the exhibition page's centered title (`h2` with the `h1` class) are larger. Section headings use `SectionHeading` and subsection headings `SubsectionHeading` (`sitio/src/components/headings.tsx`).
+- Headers on information pages are `h5`; only the main site title and the exhibition page's title (`h2` with the `h1` class) are larger. Section headings use `SectionHeading` and subsection headings `SubsectionHeading` (`sitio/src/components/headings.tsx`).
 - Headers and titles are uppercased with the `text-uppercase` class; message strings stay in normal case.
 - Text is a `div`, left-aligned, never centered, never bold (no `fw-bold`, `<strong>`, `<b>`).
 - Text always contrasts with its background.

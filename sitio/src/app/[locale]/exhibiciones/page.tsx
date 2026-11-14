@@ -1,5 +1,5 @@
 import { defineQuery, stegaClean } from "next-sanity";
-import { getLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Col, Row } from "react-bootstrap";
 import Image from "next/image";
 import { Link } from "@/src/i18n/navigation";
@@ -15,7 +15,7 @@ const EXHIBITIONS_QUERY = defineQuery(
 );
 
 export default async function ExhibicionesPage() {
-  const locale = await getLocale();
+  const [locale, t] = await Promise.all([getLocale(), getTranslations("ExhibicionesPage")]);
   const { data: exhibitions } = (await sanityFetch({ query: EXHIBITIONS_QUERY, params: { locale } })) as {
     data: ExhibitionListItem[];
   };
@@ -48,8 +48,16 @@ export default async function ExhibicionesPage() {
                     sizes="(max-width: 992px) 100vw, 900px"
                     placeholder={image.blurDataURL ? "blur" : "empty"}
                     blurDataURL={image.blurDataURL}
-                    className="d-block w-100 h-auto border border-dark border-4"
+                    className="d-block w-100 h-auto"
                   />
+                )}
+                {image && (
+                  <div
+                    className="exhibition-overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-dark bg-opacity-50 text-light text-uppercase fs-3"
+                    aria-hidden="true"
+                  >
+                    {t("discover")}
+                  </div>
                 )}
                 <div
                   className={`${image ? "position-absolute top-0 start-0" : "d-inline-block"} bg-dark text-light text-uppercase p-2`}

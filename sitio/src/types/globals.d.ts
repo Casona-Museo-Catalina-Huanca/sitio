@@ -53,8 +53,6 @@ interface FileLinksProps {
 
 interface SectionHeadingProps {
   id?: string;
-  // Extra classes for the h5.
-  className?: string;
   children: import("react").ReactNode;
 }
 

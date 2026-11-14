@@ -46,7 +46,7 @@ export default async function NoticiasPage() {
           {months.map((month) => (
             <div key={month.key}>
               <div className="ps-4">
-                <SectionHeading className="fs-6">
+                <SectionHeading>
                   {new Date(month.date).toLocaleDateString(monthLocale, { month: "long", year: "numeric", timeZone: TIME_ZONE })}
                 </SectionHeading>
               </div>
