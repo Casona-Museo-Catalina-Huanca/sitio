@@ -29,7 +29,7 @@ body {
 // Exhibiciones list: the "Descubrir" overlay shows only while its link is hovered or keyboard-focused.
 .exhibition-overlay {
   opacity: 0;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.4s ease;
 }
 a:hover .exhibition-overlay,
 a:focus-visible .exhibition-overlay {
