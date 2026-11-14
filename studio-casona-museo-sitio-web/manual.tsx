@@ -29,7 +29,7 @@ const SECTIONS: UsageManualSection[] = [
       'Cada taller tiene su nombre, tiempo, público, mediación, actividad y resultado. Los talleres se muestran en la página Recursos educativos, agrupados por tema.',
       'La sección Floriacha y Santucha está en "Editar las páginas", en la página Recursos educativos. Ahí se pone el enlace del video de YouTube y el texto que va debajo. La sección no aparece en la página web hasta que tenga un video o un texto.',
       'Una exhibición es una lista de artefactos. Primero suba cada artefacto en "Artefactos". Después, en "Exhibiciones", elija qué artefactos van en cada exhibición y en qué orden.',
-      'Una exhibición puede dividirse en secciones. Agréguelas en "Secciones" dentro de la exhibición y ordénelas arrastrándolas. Después, en cada artefacto, elija su sección debajo del nombre de la exhibición.',
+      'Una exhibición puede dividirse en secciones. Agréguelas en "Secciones" dentro de la exhibición y ordénelas arrastrándolas. Cada sección tiene un nombre y, si quiere, una descripción que aparece debajo del nombre. Después, en cada artefacto, elija su sección debajo del nombre de la exhibición.',
       'Un artefacto puede tener varias fotos. La página web las muestra una tras otra, con flechas para pasarlas.',
       '"Configuración del sitio" tiene la descripción de la página que muestran Google y las redes sociales. Casi nunca hace falta cambiarla.',
     ],

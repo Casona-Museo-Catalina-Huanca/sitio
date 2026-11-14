@@ -14,7 +14,7 @@ export const exhibition = defineType({
       'Si quiere, suba una foto en "Foto de portada". Es la foto que aparece en la lista de exhibiciones. Si no sube una, se usa la foto del primer artefacto.',
       'En "Artefactos", haga clic en "Agregar elemento" y elija un artefacto. Repita esto para cada artefacto de la exhibición.',
       'Para cambiar el orden, arrastre cada artefacto con los puntitos que tiene a la izquierda. La página web los muestra en este orden.',
-      'Si quiere dividir la exhibición en partes, agregue cada parte en "Secciones" y ordénelas arrastrándolas. Después, en cada artefacto, elija su sección.',
+      'Si quiere dividir la exhibición en partes, agregue cada parte en "Secciones" y ordénelas arrastrándolas. Cada sección puede tener una descripción. Después, en cada artefacto, elija su sección.',
       PUBLISH_STEP,
     ]),
     defineField({
@@ -65,6 +65,12 @@ export const exhibition = defineType({
               title: 'Nombre de la sección',
               type: 'internationalizedArrayString',
               validation: (Rule) => Rule.custom(requireSpanish),
+            }),
+            defineField({
+              name: 'description',
+              title: 'Descripción',
+              description: 'Opcional. Aparece debajo del nombre de la sección.',
+              type: 'internationalizedArrayText',
             }),
           ],
           preview: {

@@ -226,6 +226,8 @@ interface ExhibitionListItem {
   title: string;
   // The exhibition's URL is built from it.
   spanishTitle: string;
+  // Only used for sorting.
+  artifactCount: number;
   coverImage?: SanityBoxImage | null;
   artifactImage?: SanityBoxImage | null;
 }
@@ -243,7 +245,7 @@ interface ExhibitionArtifact {
 interface ExhibitionDetail {
   title: string;
   description?: string;
-  subsections?: { _key: string; title: string }[] | null;
+  subsections?: { _key: string; title: string; description?: string | null }[] | null;
   artifacts?: ExhibitionArtifact[] | null;
 }
 
