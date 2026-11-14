@@ -35,8 +35,19 @@ a:hover .exhibition-overlay,
 a:focus-visible .exhibition-overlay {
   opacity: 1;
 }
+// "Saltar a" entries: the rule keeps a wrapped name reading as one entry. On hover or focus only the rule takes the
+// brand color; the text stays dark because $primary on white is below text contrast.
+.jump-link {
+  border-left: 2px solid $dark;
+  transition: border-color 0.3s ease;
+}
+.jump-link:hover,
+.jump-link:focus-visible {
+  border-left-color: $primary;
+}
 @media (prefers-reduced-motion: reduce) {
-  .exhibition-overlay {
+  .exhibition-overlay,
+  .jump-link {
     transition: none;
   }
 }

@@ -59,6 +59,8 @@ export default async function ExhibicionPage({ params }: PageProps<"/[locale]/ex
     // stegaClean: the title carries edit markers in draft mode.
     .map((group) => ({ ...group, id: slugify(stegaClean(group.title)) }));
 
+  const jumpLinks = groups.map((group) => ({ id: group.id, label: group.title }));
+
   const renderArtifact = (artifact: ExhibitionArtifact) => (
     <ImageTextBox
       key={artifact._id}
@@ -85,7 +87,7 @@ export default async function ExhibicionPage({ params }: PageProps<"/[locale]/ex
           {backIcon}
         </Link>
       </div>
-      <JumpLinks links={groups.map((group) => ({ id: group.id, label: group.title }))} />
+      <JumpLinks links={jumpLinks} />
       <Row className="justify-content-center">
         <Col lg={9} xl={7} className="d-flex flex-column gap-4">
           <div>
@@ -98,6 +100,7 @@ export default async function ExhibicionPage({ params }: PageProps<"/[locale]/ex
             </div>
             {exhibition.description && <div style={{ whiteSpace: "pre-line" }}>{exhibition.description}</div>}
           </div>
+          <JumpLinks links={jumpLinks} inline />
           {ungrouped.map(renderArtifact)}
           {groups.map((group) => (
             <div key={group._key}>

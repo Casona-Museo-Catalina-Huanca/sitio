@@ -63,6 +63,8 @@ interface SubsectionHeadingProps {
 interface JumpLinksProps {
   // Each id is an element id on the page.
   links: { id: string; label: string }[];
+  // In the content column below xl, instead of the sticky sidebar from xl.
+  inline?: boolean;
 }
 
 interface BoxImage {

@@ -3,7 +3,6 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Col, Row } from "react-bootstrap";
 import Image from "next/image";
 import { Link } from "@/src/i18n/navigation";
-import JumpLinks from "@/src/components/jump-links";
 import { sanityFetch } from "@/src/sanity/live";
 import { localized } from "@/src/sanity/localized";
 import { BOX_IMAGE_PROJECTION, slugify, toBoxImage } from "@/src/sanity/exhibitions";
@@ -27,8 +26,7 @@ export default async function ExhibicionesPage() {
   }));
 
   return (
-    <div className="px-4 px-md-5 py-3 position-relative">
-      <JumpLinks links={items.map((item) => ({ id: item.slug, label: item.title }))} />
+    <div className="px-4 px-md-5 py-3">
       <Row className="justify-content-center">
         <Col lg={9} xl={7} className="d-flex flex-column gap-4">
           {items.map((item) => {
@@ -36,7 +34,6 @@ export default async function ExhibicionesPage() {
             return (
               <Link
                 key={item._id}
-                id={item.slug}
                 href={`/exhibiciones/${item.slug}`}
                 className="d-block position-relative text-decoration-none"
               >

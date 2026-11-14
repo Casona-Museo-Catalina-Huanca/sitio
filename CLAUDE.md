@@ -54,7 +54,7 @@ Adding a page means updating: the page directory, `menuItems` in `layout.tsx`, a
 - New singletons and collections must be added by hand to `structure.ts`. Import icons individually (`import {UploadIcon} from '@sanity/icons/Upload'`).
 - Update the usage manual (`manual.tsx`) when the structure or fields change.
 - Workshop categories must match in three places: the Studio's `category` list, `WORKSHOP_CATEGORY_COLORS` in `recursos/page.tsx`, and `RecursosPage.workshop.categories` in the message files.
-- The "Saltar a" box is `JumpLinks` (`sitio/src/components/jump-links.tsx`), used on Recursos, Exhibiciones and exhibition pages. Recursos links come from `JUMP_SECTIONS` in `recursos/page.tsx`; a new section needs an id, an entry there and a `jumpLinks` label.
+- The "Saltar a" box is `JumpLinks` (`sitio/src/components/jump-links.tsx`), used on Recursos and exhibition pages. Recursos links come from `JUMP_SECTIONS` in `recursos/page.tsx`; a new section needs an id, an entry there and a `jumpLinks` label.
 
 ### Routing & i18n
 - next-intl: config in `sitio/src/i18n/`, routing in `sitio/src/proxy.ts`. Don't add a `middleware.ts`; Next.js 16 ignores it.

@@ -76,7 +76,9 @@ export default async function RecursosPage() {
     }
   }
   const showFloriacha = Boolean(floriachaVideoId || page?.floriachaDescription);
-  const jumpSections = JUMP_SECTIONS.filter((section) => section.id !== FLORIACHA_SECTION_ID || showFloriacha);
+  const jumpLinks = JUMP_SECTIONS.filter((section) => section.id !== FLORIACHA_SECTION_ID || showFloriacha).map(
+    (section) => ({ id: section.id, label: t(section.labelKey) })
+  );
 
   const categoryRank = (workshop: Workshop) => {
     const category = workshopCategory(workshop);
@@ -89,9 +91,12 @@ export default async function RecursosPage() {
     <div className="text-dark mt-2">
       {slides.length > 0 && <PhotoCarousel slides={slides} alt={t("imageAlt")} />}
       <div className="px-4 px-md-5 py-3 position-relative">
-        <JumpLinks links={jumpSections.map((section) => ({ id: section.id, label: t(section.labelKey) }))} />
+        <JumpLinks links={jumpLinks} />
         <Row className="justify-content-center">
           <Col lg={9} xl={7} className="d-flex flex-column mb-4">
+            <div className="d-xl-none mb-4">
+              <JumpLinks links={jumpLinks} inline />
+            </div>
             <div className="mb-4">
               <SectionHeading id={WORKSHOPS_SECTION_ID}>{t("workshopsHeading")}</SectionHeading>
               {page?.workshopsIntro && <div>{page.workshopsIntro}</div>}
