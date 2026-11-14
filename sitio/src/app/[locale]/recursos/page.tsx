@@ -8,6 +8,7 @@ import PhotoCarousel from "@/src/components/photo-carousel";
 import FileLinks from "@/src/components/file-links";
 import { SectionHeading, SubsectionHeading } from "@/src/components/headings";
 import WorkshopBox from "@/src/components/workshop-box";
+import JumpLinks from "@/src/components/jump-links";
 
 const PAGE_QUERY = defineQuery(
   `*[_id == "resourcesPage"][0]{ ${CAROUSEL_PROJECTION}, "workshopsIntro": ${localized("workshopsIntro")}, floriachaVideo, "floriachaDescription": ${localized("floriachaDescription")}, "intro": ${localized("intro")} }`
@@ -88,23 +89,13 @@ export default async function RecursosPage() {
     <div className="text-dark mt-2">
       {slides.length > 0 && <PhotoCarousel slides={slides} alt={t("imageAlt")} />}
       <div className="px-4 px-md-5 py-3 position-relative">
-        {/* The outer layer runs this area's full height, so the sticky box inside stays in view while scrolling. */}
-        <nav className="d-none d-xl-block position-absolute top-0 end-0 h-100 pt-3 pe-5" aria-label={t("jumpTo")}>
-          <div className="position-sticky bg-white text-dark px-3 py-2" style={{ top: 16, width: 200 }}>
-            <SectionHeading>{t("jumpTo")}</SectionHeading>
-            <div className="d-flex flex-column gap-1">
-              {jumpSections.map((section) => (
-                <a key={section.id} href={`#${section.id}`} className="link-dark text-decoration-none">
-                  {t(section.labelKey)}
-                </a>
-              ))}
-            </div>
-          </div>
-        </nav>
+        <JumpLinks links={jumpSections.map((section) => ({ id: section.id, label: t(section.labelKey) }))} />
         <Row className="justify-content-center">
-          <Col lg={9} xl={7} className="d-flex flex-column gap-4 mb-4">
-            <SectionHeading id={WORKSHOPS_SECTION_ID}>{t("workshopsHeading")}</SectionHeading>
-            {page?.workshopsIntro && <div>{page.workshopsIntro}</div>}
+          <Col lg={9} xl={7} className="d-flex flex-column mb-4">
+            <div className="mb-4">
+              <SectionHeading id={WORKSHOPS_SECTION_ID}>{t("workshopsHeading")}</SectionHeading>
+              {page?.workshopsIntro && <div>{page.workshopsIntro}</div>}
+            </div>
             <ol className="list-unstyled d-flex flex-column gap-3 mb-0">
               {sortedWorkshops.map((workshop, index) => {
                 const sections = [

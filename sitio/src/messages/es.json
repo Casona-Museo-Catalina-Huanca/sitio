@@ -33,7 +33,6 @@
     "workshopsHeading": "Talleres",
     "materialsHeading": "Recursos descargables",
     "floriachaHeading": "Floriacha y Santucha",
-    "jumpTo": "Saltar a",
     "jumpLinks": {
       "workshops": "Talleres",
       "floriacha": "Floriacha y Santucha",
@@ -78,6 +77,12 @@
     "es": "Español",
     "wl": "Wanka limay",
     "en": "English"
+  },
+  "ExhibicionPage": {
+    "back": "Volver a exhibiciones"
+  },
+  "JumpLinks": {
+    "heading": "Saltar a"
   },
   "DraftMode": {
     "exit": "Salir de la vista previa"

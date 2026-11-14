@@ -11,7 +11,7 @@ export default function Header({ menuItems }: HeaderProps) {
   const pathname = usePathname();
   const t = useTranslations("Header");
   const [expanded, setExpanded] = useState(false);
-  const isActive = (href: string) => pathname === href;
+  const isActive = (href: string) => pathname.startsWith(href) && (href !== "/" || pathname === "/");
   const closeMenu = () => setExpanded(false);
   return (
     <Navbar

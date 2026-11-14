@@ -1,7 +1,9 @@
 import { defineQuery, stegaClean } from "next-sanity";
 import { getLocale } from "next-intl/server";
 import { Col, Row } from "react-bootstrap";
-import ImageTextBox from "@/src/components/image-text-box";
+import Image from "next/image";
+import { Link } from "@/src/i18n/navigation";
+import JumpLinks from "@/src/components/jump-links";
 import { sanityFetch } from "@/src/sanity/live";
 import { localized } from "@/src/sanity/localized";
 import { BOX_IMAGE_PROJECTION, slugify, toBoxImage } from "@/src/sanity/exhibitions";
@@ -9,7 +11,7 @@ import { BOX_IMAGE_PROJECTION, slugify, toBoxImage } from "@/src/sanity/exhibiti
 // The artifact filter runs on the references before dereferencing: a filter after `artifacts[]->` would run on each
 // artifact separately and leave nulls. Sorted after projecting, so exhibitions are alphabetical in the active language.
 const EXHIBITIONS_QUERY = defineQuery(
-  `*[_type == "exhibition" && defined(title[language == "es"][0].value)]{ _id, "title": ${localized("title")}, "spanishTitle": title[language == "es"][0].value, "description": ${localized("description")}, "coverImage": coverImage${BOX_IMAGE_PROJECTION}, "artifactImage": artifacts[defined(@->images[0].asset)][0]->images[0]${BOX_IMAGE_PROJECTION} } | order(title asc)`
+  `*[_type == "exhibition" && defined(title[language == "es"][0].value)]{ _id, "title": ${localized("title")}, "spanishTitle": title[language == "es"][0].value,"coverImage": coverImage${BOX_IMAGE_PROJECTION}, "artifactImage": artifacts[defined(@->images[0].asset)][0]->images[0]${BOX_IMAGE_PROJECTION} } | order(title asc)`
 );
 
 export default async function ExhibicionesPage() {
@@ -18,20 +20,43 @@ export default async function ExhibicionesPage() {
     data: ExhibitionListItem[];
   };
 
+  const items = exhibitions.map((exhibition) => ({
+    ...exhibition,
+    slug: slugify(stegaClean(exhibition.spanishTitle)),
+  }));
+
   return (
-    <div className="px-4 px-md-5 py-3">
+    <div className="px-4 px-md-5 py-3 position-relative">
+      <JumpLinks links={items.map((item) => ({ id: item.slug, label: item.title }))} />
       <Row className="justify-content-center">
         <Col lg={9} xl={7} className="d-flex flex-column gap-4">
-          {exhibitions.map((exhibition) => {
-            const image = toBoxImage(exhibition.coverImage) ?? toBoxImage(exhibition.artifactImage);
+          {items.map((item) => {
+            const image = toBoxImage(item.coverImage) ?? toBoxImage(item.artifactImage);
             return (
-              <ImageTextBox
-                key={exhibition._id}
-                title={exhibition.title}
-                description={exhibition.description}
-                images={image && [image]}
-                href={`/exhibiciones/${slugify(stegaClean(exhibition.spanishTitle))}`}
-              />
+              <Link
+                key={item._id}
+                id={item.slug}
+                href={`/exhibiciones/${item.slug}`}
+                className="d-block position-relative text-decoration-none"
+              >
+                {image && (
+                  <Image
+                    src={image.src}
+                    alt=""
+                    width={image.width}
+                    height={image.height}
+                    sizes="(max-width: 992px) 100vw, 900px"
+                    placeholder={image.blurDataURL ? "blur" : "empty"}
+                    blurDataURL={image.blurDataURL}
+                    className="d-block w-100 h-auto border border-dark border-4"
+                  />
+                )}
+                <div
+                  className={`${image ? "position-absolute top-0 start-0" : "d-inline-block"} bg-dark text-light text-uppercase p-2`}
+                >
+                  {item.title}
+                </div>
+              </Link>
             );
           })}
         </Col>

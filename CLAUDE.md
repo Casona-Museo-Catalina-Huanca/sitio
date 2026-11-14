@@ -54,7 +54,7 @@ Adding a page means updating: the page directory, `menuItems` in `layout.tsx`, a
 - New singletons and collections must be added by hand to `structure.ts`. Import icons individually (`import {UploadIcon} from '@sanity/icons/Upload'`).
 - Update the usage manual (`manual.tsx`) when the structure or fields change.
 - Workshop categories must match in three places: the Studio's `category` list, `WORKSHOP_CATEGORY_COLORS` in `recursos/page.tsx`, and `RecursosPage.workshop.categories` in the message files.
-- Recursos "Ir a" links come from `JUMP_SECTIONS` in `recursos/page.tsx`; a new section needs an id, an entry there and a `jumpLinks` label.
+- The "Saltar a" box is `JumpLinks` (`sitio/src/components/jump-links.tsx`), used on Recursos, Exhibiciones and exhibition pages. Recursos links come from `JUMP_SECTIONS` in `recursos/page.tsx`; a new section needs an id, an entry there and a `jumpLinks` label.
 
 ### Routing & i18n
 - next-intl: config in `sitio/src/i18n/`, routing in `sitio/src/proxy.ts`. Don't add a `middleware.ts`; Next.js 16 ignores it.
@@ -67,7 +67,7 @@ Adding a page means updating: the page directory, `menuItems` in `layout.tsx`, a
 
 ### Styling
 - Use `react-bootstrap` and Bootstrap utility classes only. Brand colors are Bootstrap SCSS variables in `sitio/src/app/globals.scss`.
-- Headers on information pages are `h5`; only the main site title is larger. Section headings use `SectionHeading` and subsection headings `SubsectionHeading` (`sitio/src/components/headings.tsx`).
+- Headers on information pages are `h5`; only the main site title and the exhibition page's centered title (`h2` with the `h1` class) are larger. Section headings use `SectionHeading` and subsection headings `SubsectionHeading` (`sitio/src/components/headings.tsx`).
 - Headers and titles are uppercased with the `text-uppercase` class; message strings stay in normal case.
 - Text is a `div`, left-aligned, never centered, never bold (no `fw-bold`, `<strong>`, `<b>`).
 - Text always contrasts with its background.

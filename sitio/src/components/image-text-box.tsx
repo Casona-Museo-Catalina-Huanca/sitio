@@ -1,11 +1,9 @@
 import Image from "next/image";
-import { Link } from "@/src/i18n/navigation";
 import AudioPlayer from "@/src/components/audio-player";
 import BoxImageCarousel from "@/src/components/box-image-carousel";
 
-// Don't pass href with audioUrl or more than one image: a button can't sit inside a link.
-export default function ImageTextBox({ title, description, images = [], href, audioUrl }: ImageTextBoxProps) {
-  const box = (
+export default function ImageTextBox({ title, description, images = [], audioUrl }: ImageTextBoxProps) {
+  return (
     <div className="bg-white text-dark">
       {images.length > 1 ? (
         <BoxImageCarousel images={images} alt={title} />
@@ -33,13 +31,5 @@ export default function ImageTextBox({ title, description, images = [], href, au
         )}
       </div>
     </div>
-  );
-
-  return href ? (
-    <Link href={href} className="d-block text-decoration-none text-dark">
-      {box}
-    </Link>
-  ) : (
-    box
   );
 }

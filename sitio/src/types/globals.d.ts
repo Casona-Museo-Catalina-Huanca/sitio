@@ -62,6 +62,11 @@ interface SubsectionHeadingProps {
   children: import("react").ReactNode;
 }
 
+interface JumpLinksProps {
+  // Each id is an element id on the page.
+  links: { id: string; label: string }[];
+}
+
 interface BoxImage {
   src: string;
   width: number;
@@ -73,7 +78,6 @@ interface ImageTextBoxProps {
   title: string;
   description?: string;
   images?: BoxImage[];
-  href?: string;
   audioUrl?: string;
 }
 
@@ -224,7 +228,6 @@ interface ExhibitionListItem {
   title: string;
   // The exhibition's URL is built from it.
   spanishTitle: string;
-  description?: string;
   coverImage?: SanityBoxImage | null;
   artifactImage?: SanityBoxImage | null;
 }

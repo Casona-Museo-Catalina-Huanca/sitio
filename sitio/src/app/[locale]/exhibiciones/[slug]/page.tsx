@@ -1,9 +1,11 @@
 import { notFound } from "next/navigation";
 import { defineQuery, stegaClean } from "next-sanity";
-import { getLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Col, Row } from "react-bootstrap";
+import { Link } from "@/src/i18n/navigation";
 import ImageTextBox from "@/src/components/image-text-box";
-import { SectionHeading, SubsectionHeading } from "@/src/components/headings";
+import JumpLinks from "@/src/components/jump-links";
+import { SectionHeading } from "@/src/components/headings";
 import { sanityFetch } from "@/src/sanity/live";
 import { localized } from "@/src/sanity/localized";
 import { BOX_IMAGE_PROJECTION, slugify, toBoxImage } from "@/src/sanity/exhibitions";
@@ -20,7 +22,7 @@ const EXHIBITION_QUERY = defineQuery(
 );
 
 export default async function ExhibicionPage({ params }: PageProps<"/[locale]/exhibiciones/[slug]">) {
-  const [{ slug }, locale] = await Promise.all([params, getLocale()]);
+  const [{ slug }, locale, t] = await Promise.all([params, getLocale(), getTranslations("ExhibicionPage")]);
 
   // stega off: the titles are only compared, never shown.
   const { data: titles } = (await sanityFetch({ query: EXHIBITION_TITLES_QUERY, stega: false })) as {
@@ -53,7 +55,9 @@ export default async function ExhibicionPage({ params }: PageProps<"/[locale]/ex
       ...subsection,
       artifacts: artifacts.filter((artifact) => subsectionKeyOf(artifact) === subsection._key),
     }))
-    .filter((group) => group.artifacts.length > 0);
+    .filter((group) => group.artifacts.length > 0)
+    // stegaClean: the title carries edit markers in draft mode.
+    .map((group) => ({ ...group, id: slugify(stegaClean(group.title)) }));
 
   const renderArtifact = (artifact: ExhibitionArtifact) => (
     <ImageTextBox
@@ -65,18 +69,39 @@ export default async function ExhibicionPage({ params }: PageProps<"/[locale]/ex
     />
   );
 
+  const backIcon = <i className="bi bi-chevron-left" aria-hidden="true" />;
+
   return (
-    <div className="px-4 px-md-5 py-3">
+    <div className="px-4 px-md-5 py-3 position-relative">
+      {/* From xl, mirrors the "Saltar a" box: same offsets on the left that it has on the right. Below xl the column
+          reaches this spot, so the arrow sits beside the title instead. */}
+      <div className="d-none d-xl-block position-absolute top-0 start-0 h-100 pt-3 ps-5">
+        <Link
+          href="/exhibiciones"
+          className="link-dark d-inline-block position-sticky z-3 px-3 py-2 fs-3"
+          style={{ top: 16 }}
+          aria-label={t("back")}
+        >
+          {backIcon}
+        </Link>
+      </div>
+      <JumpLinks links={groups.map((group) => ({ id: group.id, label: group.title }))} />
       <Row className="justify-content-center">
         <Col lg={9} xl={7} className="d-flex flex-column gap-4">
           <div>
-            <SectionHeading>{exhibition.title}</SectionHeading>
+            <div className="d-flex align-items-center gap-2 mb-3">
+              <Link href="/exhibiciones" className="link-dark d-xl-none fs-3" aria-label={t("back")}>
+                {backIcon}
+              </Link>
+              {/* h2 at h1 size: the site title in the header is the page's h1. */}
+              <h2 className="h1 text-uppercase text-dark mb-0">{exhibition.title}</h2>
+            </div>
             {exhibition.description && <div style={{ whiteSpace: "pre-line" }}>{exhibition.description}</div>}
           </div>
           {ungrouped.map(renderArtifact)}
           {groups.map((group) => (
             <div key={group._key}>
-              <SubsectionHeading>{group.title}</SubsectionHeading>
+              <SectionHeading id={group.id}>{group.title}</SectionHeading>
               <div className="d-flex flex-column gap-4">{group.artifacts.map(renderArtifact)}</div>
             </div>
           ))}
