@@ -47,7 +47,7 @@ export default async function RootLayout({
     <html lang={locale}>
       <body className="min-vh-100 d-flex flex-column">
         <NextIntlClientProvider>
-          <Header menuItems={menuItems} />
+          <Header menuItems={menuItems} showHiddenLocales={isDraftMode} />
           {/* Fills the rest of the screen so the light background shows even while the page is blank. */}
           <div className="bg-light text-dark flex-grow-1">
             {children}

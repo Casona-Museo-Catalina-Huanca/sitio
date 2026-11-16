@@ -10,12 +10,15 @@ interface MenuItem {
 
 interface HeaderProps {
   menuItems: MenuItem[];
+  showHiddenLocales?: boolean;
 }
 
 interface LanguageSwitcherProps {
   className?: string;
   // e.g. to close the mobile menu.
   onSelect?: () => void;
+  // True in draft mode, so translators can reach locales hidden from visitors.
+  showHiddenLocales?: boolean;
 }
 
 interface CarouselImage {

@@ -5,14 +5,17 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/src/i18n/navigation";
 import { routing } from "@/src/i18n/routing";
 
-// Temporarily hidden until the Wanka limay translations are done; /wl URLs still work.
+// Hidden from visitors until the Wanka limay translations are done; shown in draft mode for the translator.
+// /wl URLs still work.
 const HIDDEN_LOCALES: string[] = ["wl"];
-const pickerLocales = routing.locales.filter((locale) => !HIDDEN_LOCALES.includes(locale));
 
-export default function LanguageSwitcher({ className = "", onSelect }: LanguageSwitcherProps) {
+export default function LanguageSwitcher({ className = "", onSelect, showHiddenLocales }: LanguageSwitcherProps) {
   const pathname = usePathname();
   const activeLocale = useLocale();
   const t = useTranslations("LanguageSwitcher");
+  const pickerLocales = showHiddenLocales
+    ? routing.locales
+    : routing.locales.filter((locale) => !HIDDEN_LOCALES.includes(locale));
 
   return (
     <div className={`d-flex align-items-center ${className}`}>

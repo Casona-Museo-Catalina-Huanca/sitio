@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/src/i18n/navigation";
 import LanguageSwitcher from "@/src/components/language-switcher";
 
-export default function Header({ menuItems }: HeaderProps) {
+export default function Header({ menuItems, showHiddenLocales }: HeaderProps) {
   const pathname = usePathname();
   const t = useTranslations("Header");
   const [expanded, setExpanded] = useState(false);
@@ -26,7 +26,7 @@ export default function Header({ menuItems }: HeaderProps) {
           <Image src="/images/logo-sin-texto-small.png" alt="" width={80} height={80} unoptimized className="me-2" />
           <h1 className="mb-0">{t("siteTitle")}</h1>
         </Link>
-        <LanguageSwitcher className="d-none d-md-flex ms-auto" />
+        <LanguageSwitcher className="d-none d-md-flex ms-auto" showHiddenLocales={showHiddenLocales} />
         <Navbar.Toggle aria-controls="main-nav" aria-label={t("menu")} className="border-0 shadow-none mt-3 ms-2 px-1 text-light">
           <i className={`bi ${expanded ? "bi-x-lg" : "bi-list"} fs-2`} aria-hidden="true" />
         </Navbar.Toggle>
@@ -40,7 +40,7 @@ export default function Header({ menuItems }: HeaderProps) {
               </Link>
             </div>
           ))}
-          <LanguageSwitcher className="d-md-none px-3 py-3" onSelect={closeMenu} />
+          <LanguageSwitcher className="d-md-none px-3 py-3" onSelect={closeMenu} showHiddenLocales={showHiddenLocales} />
         </div>
       </Navbar.Collapse>
     </Navbar>
