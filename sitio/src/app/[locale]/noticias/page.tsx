@@ -52,7 +52,7 @@ export default async function NoticiasPage() {
               </div>
               {month.items.map((noticia) => (
                 <div key={noticia._id} className="ps-4 pb-4">
-                  <div className="bg-white p-3">
+                  <div className="bg-white px-3 py-2">
                     <Row className="g-3">
                       <Col xs={12} md={2} className="small">
                         {/* Without the year, which the month heading shows. */}

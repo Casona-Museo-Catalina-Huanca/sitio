@@ -41,14 +41,6 @@ export const visitPage = defineType({
       validation: (Rule) => Rule.email(),
     }),
     defineField({
-      name: 'educationEmail',
-      title: 'Correo de educación',
-      description: 'Para preguntas sobre visitas educativas y materiales educativos',
-      type: 'string',
-      fieldset: 'contact',
-      validation: (Rule) => Rule.email(),
-    }),
-    defineField({
       name: 'phone',
       title: 'WhatsApp del museo',
       description: 'Con código de país, por ejemplo: +51 912 345 678',
@@ -260,13 +252,6 @@ export const visitPage = defineType({
       name: 'directions',
       title: 'Cómo llegar',
       type: 'internationalizedArrayBlockContent',
-      fieldset: 'location',
-    }),
-    defineField({
-      name: 'directionsMap',
-      title: 'Mapa dibujado de cómo llegar',
-      description: 'Se muestra debajo de "Cómo llegar"',
-      type: 'image',
       fieldset: 'location',
     }),
   ],

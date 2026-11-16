@@ -193,7 +193,6 @@ interface MonthGroup {
 
 interface VisitPage {
   email?: string;
-  educationEmail?: string;
   phone?: string;
   facebookUrl?: string;
   restaurantName?: string;
@@ -212,8 +211,6 @@ interface VisitPage {
   address?: string;
   mapLocation?: { lat: number; lng: number };
   directions?: import("next-sanity").PortableTextBlock[];
-  directionsMap?: import("@sanity/image-url").SanityImageSource & { asset?: unknown };
-  directionsMapDimensions?: { width: number; height: number };
 }
 
 // As projected by BOX_IMAGE_PROJECTION; null when the field is empty.

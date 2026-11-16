@@ -14,7 +14,8 @@
     "menu": "TODO: Menú"
   },
   "Footer": {
-    "name": "Casona Museo Catalina Huanca"
+    "name": "Casona Museo Catalina Huanca",
+    "siteCredit": "TODO: Sitio web diseñado y desarrollado por Rachel Wilson"
   },
   "HomePage": {
     "imageAlt": "TODO: Casona Museo",
@@ -23,7 +24,8 @@
     "open": "TODO: abrir"
   },
   "ExhibicionesPage": {
-    "discover": "TODO: Descubrir"
+    "discover": "TODO: Descubrir",
+    "photographerCredit": "TODO: Fotografías cortesía de Rowan Glass"
   },
   "NoticiasPage": {
     "tagEvent": "TODO: Evento",
@@ -67,12 +69,10 @@
     "directionsHeading": "TODO: Cómo llegar",
     "admissionHeading": "TODO: Visitas al museo",
     "teamHeading": "TODO: Equipo",
-    "directionsMapAlt": "TODO: Mapa dibujado de cómo llegar a la casona museo",
     "pricesHeader": "TODO: Entradas",
     "museumContactsHeader": "TODO: Museo",
     "restaurantContactsHeader": "TODO: Restaurante",
     "generalInfoLabel": "TODO: Información general",
-    "educationLabel": "TODO: Educación",
     "whatsappLabel": "WhatsApp",
     "facebookLabel": "Facebook"
   },

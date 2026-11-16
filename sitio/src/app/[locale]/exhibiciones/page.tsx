@@ -9,9 +9,10 @@ import { BOX_IMAGE_PROJECTION, slugify, toBoxImage } from "@/src/sanity/exhibiti
 
 // The artifact filters run on the references before dereferencing: a filter after `artifacts[]->` would run on each
 // artifact separately and leave nulls. The count uses the exhibition page's filter, so it counts the artifacts that
-// page shows. Sorted after projecting: most artifacts first, ties alphabetical by Spanish title.
+// page shows; exhibitions without such artifacts are left out. Sorted after projecting: most artifacts first, ties
+// alphabetical by Spanish title.
 const EXHIBITIONS_QUERY = defineQuery(
-  `*[_type == "exhibition" && defined(title[language == "es"][0].value)]{ _id, "title": ${localized("title")}, "spanishTitle": title[language == "es"][0].value, "artifactCount": count(artifacts[defined(@->title[language == "es"][0].value)]), "coverImage": coverImage${BOX_IMAGE_PROJECTION}, "artifactImage": artifacts[defined(@->images[0].asset)][0]->images[0]${BOX_IMAGE_PROJECTION} } | order(artifactCount desc, spanishTitle asc)`
+  `*[_type == "exhibition" && defined(title[language == "es"][0].value) && count(artifacts[defined(@->title[language == "es"][0].value)]) > 0]{ _id, "title": ${localized("title")}, "spanishTitle": title[language == "es"][0].value, "artifactCount": count(artifacts[defined(@->title[language == "es"][0].value)]), "coverImage": coverImage${BOX_IMAGE_PROJECTION}, "artifactImage": artifacts[defined(@->images[0].asset)][0]->images[0]${BOX_IMAGE_PROJECTION} } | order(artifactCount desc, spanishTitle asc)`
 );
 
 export default async function ExhibicionesPage() {
@@ -65,6 +66,10 @@ export default async function ExhibicionesPage() {
               </Link>
             );
           })}
+          <div className="bg-white text-dark px-3 py-2">
+            <i className={`bi bi-camera-fill me-2`} aria-hidden="true" />
+            {t("photographerCredit")}
+          </div>
         </Col>
       </Row>
     </div>

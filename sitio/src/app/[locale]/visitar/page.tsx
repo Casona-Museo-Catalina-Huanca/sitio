@@ -1,16 +1,13 @@
-import { urlFor } from "@/src/sanity/client";
 import { sanityFetch } from "@/src/sanity/live";
 import { localized } from "@/src/sanity/localized";
 import { defineQuery, PortableText, stegaClean } from "next-sanity";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Image } from "next-sanity/image";
 import { Col, Row } from "react-bootstrap";
 import { SectionHeading } from "@/src/components/headings";
 
 const VISIT_QUERY = defineQuery(
   `*[_id == "visitPage"][0]{
     email,
-    educationEmail,
     phone,
     facebookUrl,
     "restaurantName": ${localized("restaurantName")},
@@ -28,9 +25,7 @@ const VISIT_QUERY = defineQuery(
     "team": team[]{ _key, "role": ${localized("role")}, name },
     address,
     mapLocation,
-    "directions": ${localized("directions")},
-    directionsMap,
-    "directionsMapDimensions": directionsMap.asset->metadata.dimensions
+    "directions": ${localized("directions")}
   }`
 );
 
@@ -45,7 +40,7 @@ const telHref = (phone: string) => `tel:${stegaClean(phone).replace(/\s/g, "")}`
 function InfoBlock({ icon, header, children }: InfoBlockProps) {
   const iconElement = <i className={`bi ${icon} me-2`} aria-hidden="true" />;
   return (
-    <div className="bg-white text-dark p-3">
+    <div className="bg-white text-dark px-3 py-2">
       {header ? (
         <>
           <div>
@@ -66,9 +61,14 @@ function InfoBlock({ icon, header, children }: InfoBlockProps) {
 
 function LabeledLine({ icon, label, children }: LabeledLineProps) {
   return (
-    <div>
-      {icon && <i className={`bi ${icon} me-2`} aria-hidden="true" />}
-      {label}: {children}
+    <div className="d-flex gap-3">
+      <div>
+        {icon && <i className={`bi ${icon} me-2`} aria-hidden="true" />}
+        {label}:
+      </div>
+      <div style={{ whiteSpace: "pre-line"}} className="text-end flex-grow-1">
+        {children}
+      </div>
     </div>
   );
 }
@@ -92,12 +92,10 @@ export default async function VisitarPage() {
   // By coordinates rather than place name, since the Google listing is labeled "Restaurante Catalina Huanca".
   const map = page?.mapLocation;
   const mapSrc = map && `https://maps.google.com/maps?q=${map.lat},${map.lng}&z=17&hl=${mapLanguage}&output=embed`;
-  const drawnMap = page?.directionsMap?.asset ? page.directionsMap : undefined;
-  const drawnMapDimensions = page?.directionsMapDimensions;
   const hasAdmission = Boolean(page?.hours?.length || page?.admissionPrices?.length || page?.groupVisits || page?.freeEntry);
   const team = page?.team?.filter((member) => member.name) ?? [];
   const hasMuseumContacts = Boolean(
-    page?.email || page?.educationEmail || (page?.shopName && page.shopPhone) || page?.phone ||
+    page?.email || (page?.shopName && page.shopPhone) || page?.phone ||
       page?.facebookUrl || (page?.lodgingLabel && page.lodgingUrl)
   );
 
@@ -148,20 +146,10 @@ export default async function VisitarPage() {
                 />
               </div>
             )}
-            {(page?.directions || drawnMap) && (
+            {page?.directions && (
               <div className="mt-3">
                 <InfoBlock icon="bi-bus-front" header={t("directionsHeading")}>
-                  {page?.directions && <PortableText value={page.directions} />}
-                  {drawnMap && drawnMapDimensions && (
-                    <Image
-                      src={urlFor(drawnMap).url()}
-                      alt={t("directionsMapAlt")}
-                      width={drawnMapDimensions.width}
-                      height={drawnMapDimensions.height}
-                      sizes="(max-width: 992px) 100vw, 800px"
-                      className="d-block w-100 h-auto mt-3"
-                    />
-                  )}
+                  <PortableText value={page.directions} />
                 </InfoBlock>
               </div>
             )}
@@ -185,11 +173,6 @@ export default async function VisitarPage() {
                   {page?.email && (
                     <LabeledLine label={t("generalInfoLabel")}>
                       <a href={`mailto:${stegaClean(page.email)}`}>{page.email}</a>
-                    </LabeledLine>
-                  )}
-                  {page?.educationEmail && (
-                    <LabeledLine label={t("educationLabel")}>
-                      <a href={`mailto:${stegaClean(page.educationEmail)}`}>{page.educationEmail}</a>
                     </LabeledLine>
                   )}
                   {page?.shopName && page.shopPhone && (
