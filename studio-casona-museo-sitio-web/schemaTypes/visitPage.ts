@@ -32,7 +32,7 @@ export const visitPage = defineType({
     {name: 'location', title: 'Ubicación', options: {collapsible: true, collapsed: false}},
   ],
   fields: [
-    pageInstructionsField('Visitar y contactarnos'),
+    pageInstructionsField(),
     defineField({
       name: 'email',
       title: 'Correo de información general',

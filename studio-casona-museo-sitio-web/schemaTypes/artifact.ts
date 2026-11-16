@@ -1,6 +1,6 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
 import {spanishValue} from './localized'
-import {FIND_NEW_BUTTON, instructionsField, LANGUAGES_NOTE, PUBLISH_STEP} from './instructions'
+import {instructionsField} from './instructions'
 import {ArtifactExhibitionsInput} from './exhibitionInputs'
 
 export const artifact = defineType({
@@ -9,15 +9,7 @@ export const artifact = defineType({
   type: 'document',
   description: 'Artefactos que forman parte de las exposiciones del museo.',
   fields: [
-    instructionsField('Cómo agregar un artefacto', [
-      FIND_NEW_BUTTON,
-      `Escriba el nombre del artefacto en "Nombre del artefacto". ${LANGUAGES_NOTE}`,
-      'Suba una o más fotos del artefacto en "Fotos del artefacto". Si sube varias, se muestran una tras otra.',
-      'Escriba qué es el artefacto en "Descripción".',
-      'Si tiene una grabación que describe el artefacto, súbala en "Audio". Es opcional.',
-      'Si quiere mostrarlo en una exhibición, márquela en "Exhibiciones". Se agrega al final de esa exhibición. El orden se cambia desde la exhibición. Si la exhibición tiene secciones, elija la sección debajo de su nombre.',
-      PUBLISH_STEP,
-    ]),
+    instructionsField(),
     defineField({
       name: 'title',
       title: 'Nombre del artefacto',

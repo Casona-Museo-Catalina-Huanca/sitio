@@ -33,7 +33,7 @@ export const homePage = defineType({
   title: 'Página: Quiénes somos',
   type: 'document',
   fields: [
-    pageInstructionsField('Quiénes somos'),
+    pageInstructionsField(),
     carouselField(),
     sectionField('welcome', 'Bienvenida', 'El primer texto, debajo del carrusel.'),
     sectionField('mission', 'Misión', 'Se muestra al lado de la visión.'),

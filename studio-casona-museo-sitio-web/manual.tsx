@@ -42,7 +42,7 @@ const SECTIONS: UsageManualSection[] = [
     items: [
       'En la lista de la izquierda, bajo "Subir contenido", haga clic en la sección que corresponde. Por ejemplo: "Noticias y eventos".',
       'Haga clic en el más (+) que está arriba de la lista.',
-      'Llene el formulario. Arriba del formulario hay un recuadro azul que explica cada paso.',
+      'Llene el formulario. Debajo del nombre de cada campo se explica qué poner.',
       'Haga clic en el botón "Publicar".',
     ],
   },

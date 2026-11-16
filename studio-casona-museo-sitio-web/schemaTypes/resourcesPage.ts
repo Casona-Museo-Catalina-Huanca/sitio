@@ -7,7 +7,7 @@ export const resourcesPage = defineType({
   title: 'Página: Recursos educativos',
   type: 'document',
   fields: [
-    pageInstructionsField('Recursos educativos'),
+    pageInstructionsField(),
     carouselField(),
     defineField({
       name: 'workshopsIntro',

@@ -1,6 +1,6 @@
 import {defineField, defineType} from 'sanity'
 import {requireSpanish, spanishValue} from './localized'
-import {FIND_NEW_BUTTON, instructionsField, LANGUAGES_NOTE, PUBLISH_STEP} from './instructions'
+import {instructionsField} from './instructions'
 
 // One workshop. The recursos page lists them oldest first and numbers them in that order.
 export const workshop = defineType({
@@ -8,13 +8,7 @@ export const workshop = defineType({
   title: 'Taller',
   type: 'document',
   fields: [
-    instructionsField('Cómo agregar un taller', [
-      FIND_NEW_BUTTON,
-      `Escriba el nombre del taller en "Nombre del taller". ${LANGUAGES_NOTE}`,
-      'Elija el tema del taller en "Tema".',
-      'Llene "Tiempo", "Público", "Mediación", "Actividad" y "Resultado". Si alguno no aplica, déjelo vacío.',
-      PUBLISH_STEP,
-    ]),
+    instructionsField(),
     defineField({
       name: 'title',
       title: 'Nombre del taller',

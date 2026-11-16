@@ -2,7 +2,7 @@ import {defineField, defineType} from 'sanity'
 import {CalendarIcon} from '@sanity/icons/Calendar'
 import {DocumentTextIcon} from '@sanity/icons/DocumentText'
 import {requireSpanish, spanishValue} from './localized'
-import {FIND_NEW_BUTTON, instructionsField, LANGUAGES_NOTE, PUBLISH_STEP} from './instructions'
+import {instructionsField} from './instructions'
 
 export const noticia = defineType({
   name: 'noticia',
@@ -16,15 +16,7 @@ export const noticia = defineType({
     },
   ],
   fields: [
-    instructionsField('Cómo agregar una noticia o un evento', [
-      FIND_NEW_BUTTON,
-      `Escriba el título en "Título". ${LANGUAGES_NOTE}`,
-      '"Fecha de publicación" ya tiene la fecha de hoy. No hace falta cambiarla.',
-      'Si es un evento, ponga el día y la hora en "Fecha del evento". Si es solo una noticia, deje ese espacio vacío.',
-      'Si tiene una foto, haga clic en "Subir" debajo de "Imagen" y elija la foto en su computadora. La foto no es obligatoria.',
-      'Escriba el texto de la noticia en "Descripción".',
-      PUBLISH_STEP,
-    ]),
+    instructionsField(),
     defineField({
       name: 'title',
       title: 'Título',
