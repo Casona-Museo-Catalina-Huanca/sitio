@@ -6,6 +6,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Image } from "next-sanity/image";
 import { Badge, Col, Row } from "react-bootstrap";
 import { SectionHeading } from "@/src/components/headings";
+import { shareMetadata } from "@/src/sanity/share";
 
 // News and events share one feed ordered by feedDate: the event date for events, the publish date otherwise.
 const NOTICIAS_QUERY = defineQuery(
@@ -15,6 +16,10 @@ const NOTICIAS_QUERY = defineQuery(
 const TIME_ZONE = "America/Lima";
 
 const IMAGE_MAX_HEIGHT = 500;
+
+export function generateMetadata() {
+  return shareMetadata({ page: "news" });
+}
 
 export default async function NoticiasPage() {
   const locale = await getLocale();

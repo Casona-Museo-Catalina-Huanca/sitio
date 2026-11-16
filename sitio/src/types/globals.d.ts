@@ -250,7 +250,11 @@ interface ExhibitionDetail {
 
 interface SiteSettings {
   description?: string;
+  shareImage?: ShareImage | null;
 }
+
+// A Sanity image field as stored, so its crop and hotspot reach the URL builder.
+type ShareImage = import("@sanity/image-url").SanityImageSource & { asset?: unknown };
 
 interface FooterContact {
   address?: string;

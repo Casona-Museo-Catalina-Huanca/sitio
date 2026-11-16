@@ -32,6 +32,7 @@ const SECTIONS: UsageManualSection[] = [
       'Una exhibición puede dividirse en secciones. Agréguelas en "Secciones" dentro de la exhibición y ordénelas arrastrándolas. Cada sección tiene un nombre y, si quiere, una descripción que aparece debajo del nombre. Después, en cada artefacto, elija su sección debajo del nombre de la exhibición.',
       'Un artefacto puede tener varias fotos. La página web las muestra una tras otra, con flechas para pasarlas.',
       '"Configuración del sitio" tiene la descripción de la página que muestran Google y las redes sociales. Casi nunca hace falta cambiarla.',
+      'En "Configuración del sitio" también puede elegir la foto que se ve al enviar el enlace de cada página por WhatsApp o redes sociales. El enlace de una exhibición usa su propia foto de portada.',
     ],
   },
   {

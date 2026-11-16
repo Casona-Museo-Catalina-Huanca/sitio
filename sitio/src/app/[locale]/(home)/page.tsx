@@ -7,6 +7,7 @@ import { Col, Row } from "react-bootstrap";
 import HomePageContent from "@/src/components/home-page-content";
 import FileLinks from "@/src/components/file-links";
 import { SectionHeading } from "@/src/components/headings";
+import { shareMetadata } from "@/src/sanity/share";
 
 const section = (field: string) =>
   `"${field}": ${field}{ "heading": ${localized("heading")}, "body": ${localized("body")} }`;
@@ -21,6 +22,10 @@ const HOME_QUERY = defineQuery(
     "legendUrl": legend.asset->url
   }`
 );
+
+export function generateMetadata() {
+  return shareMetadata({ page: "home" });
+}
 
 export default async function Home() {
   const locale = await getLocale();

@@ -6,6 +6,7 @@ import { Link } from "@/src/i18n/navigation";
 import { sanityFetch } from "@/src/sanity/live";
 import { localized } from "@/src/sanity/localized";
 import { BOX_IMAGE_PROJECTION, slugify, toBoxImage } from "@/src/sanity/exhibitions";
+import { shareMetadata } from "@/src/sanity/share";
 
 // The artifact filters run on the references before dereferencing: a filter after `artifacts[]->` would run on each
 // artifact separately and leave nulls. The count uses the exhibition page's filter, so it counts the artifacts that
@@ -14,6 +15,10 @@ import { BOX_IMAGE_PROJECTION, slugify, toBoxImage } from "@/src/sanity/exhibiti
 const EXHIBITIONS_QUERY = defineQuery(
   `*[_type == "exhibition" && defined(title[language == "es"][0].value) && count(artifacts[defined(@->title[language == "es"][0].value)]) > 0]{ _id, "title": ${localized("title")}, "spanishTitle": title[language == "es"][0].value, "artifactCount": count(artifacts[defined(@->title[language == "es"][0].value)]), "coverImage": coverImage${BOX_IMAGE_PROJECTION}, "artifactImage": artifacts[defined(@->images[0].asset)][0]->images[0]${BOX_IMAGE_PROJECTION} } | order(artifactCount desc, spanishTitle asc)`
 );
+
+export function generateMetadata() {
+  return shareMetadata({ page: "exhibitions" });
+}
 
 export default async function ExhibicionesPage() {
   const [locale, t] = await Promise.all([getLocale(), getTranslations("ExhibicionesPage")]);

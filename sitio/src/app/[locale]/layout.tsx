@@ -1,7 +1,5 @@
-import type { Metadata } from "next";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
-import { getLocale, getTranslations, setRequestLocale } from "next-intl/server";
-import { defineQuery } from "next-sanity";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { VisualEditing } from "next-sanity/visual-editing";
 import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
@@ -11,43 +9,16 @@ import DisableDraftMode from "@/src/components/disable-draft-mode";
 import Footer from "@/src/components/footer";
 import Header from "@/src/components/header";
 import { routing } from "@/src/i18n/routing";
-import { SanityLive, sanityFetch } from "@/src/sanity/live";
-import { localized } from "@/src/sanity/localized";
+import { SanityLive } from "@/src/sanity/live";
+import { shareMetadata } from "@/src/sanity/share";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-const SITE_SETTINGS_QUERY = defineQuery(
-  `*[_id == "siteSettings"][0]{ "description": ${localized("description")} }`
-);
-
-export async function generateMetadata(): Promise<Metadata> {
-  const locale = await getLocale();
-  const [t, { data: settings }] = await Promise.all([
-    getTranslations("Metadata"),
-    // stega off: edit markers must never end up in <head>.
-    sanityFetch({ query: SITE_SETTINGS_QUERY, params: { locale }, stega: false }) as Promise<{
-      data: SiteSettings | null;
-    }>,
-  ]);
-  return {
-    ...(process.env.NEXT_PUBLIC_SITE_URL && { metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL) }),
-    title: t("title"),
-    description: settings?.description,
-    icons: {
-      icon: "/images/logo-sin-texto.png",
-      apple: "/images/logo-sin-texto.png",
-    },
-    openGraph: {
-      title: t("title"),
-      description: settings?.description,
-      siteName: t("title"),
-      locale,
-      type: "website",
-      images: [{ url: "/images/logo-sin-texto.png", width: 1735, height: 2209 }],
-    },
-  };
+// Pages without their own generateMetadata (e.g. 404s) show the logo.
+export function generateMetadata() {
+  return shareMetadata({});
 }
 
 export default async function RootLayout({

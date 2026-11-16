@@ -4,6 +4,7 @@ import { defineQuery, PortableText, stegaClean } from "next-sanity";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Col, Row } from "react-bootstrap";
 import { SectionHeading } from "@/src/components/headings";
+import { shareMetadata } from "@/src/sanity/share";
 
 const VISIT_QUERY = defineQuery(
   `*[_id == "visitPage"][0]{
@@ -79,6 +80,10 @@ function ExternalLink({ href, children }: ExternalLinkProps) {
       {children}
     </a>
   );
+}
+
+export function generateMetadata() {
+  return shareMetadata({ page: "visit" });
 }
 
 export default async function VisitarPage() {

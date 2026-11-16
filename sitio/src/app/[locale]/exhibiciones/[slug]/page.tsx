@@ -9,6 +9,7 @@ import { SectionHeading } from "@/src/components/headings";
 import { sanityFetch } from "@/src/sanity/live";
 import { localized } from "@/src/sanity/localized";
 import { BOX_IMAGE_PROJECTION, slugify, toBoxImage } from "@/src/sanity/exhibitions";
+import { shareMetadata } from "@/src/sanity/share";
 
 // Exhibitions have no slug field, so the URL's slug is matched against every exhibition's slugified Spanish title.
 const EXHIBITION_TITLES_QUERY = defineQuery(
@@ -21,21 +22,45 @@ const EXHIBITION_QUERY = defineQuery(
   `*[_id == $id][0]{ "title": ${localized("title")}, "description": ${localized("description")}, "subsections": subsections[defined(title[language == "es"][0].value)]{ _key, "title": ${localized("title")}, "description": ${localized("description")} }, "artifacts": artifacts[defined(@->title[language == "es"][0].value)]->{ _id, "title": ${localized("title")}, "description": ${localized("description")}, "images": images[]${BOX_IMAGE_PROJECTION}, "audioUrl": audio.asset->url, subsectionKeys } }`
 );
 
-export default async function ExhibicionPage({ params }: PageProps<"/[locale]/exhibiciones/[slug]">) {
-  const [{ slug }, locale, t] = await Promise.all([params, getLocale(), getTranslations("ExhibicionPage")]);
+// Same photo as the exhibition's box on the Exhibiciones page.
+const EXHIBITION_SHARE_QUERY = defineQuery(
+  `*[_id == $id][0]{ "title": ${localized("title")}, "image": coalesce(coverImage, artifacts[defined(@->images[0].asset)][0]->images[0]) }`
+);
 
+async function findExhibitionId(slug: string) {
   // stega off: the titles are only compared, never shown.
   const { data: titles } = (await sanityFetch({ query: EXHIBITION_TITLES_QUERY, stega: false })) as {
     data: { _id: string; spanishTitle: string }[];
   };
-  const match = titles.find((exhibition) => slugify(exhibition.spanishTitle) === decodeURIComponent(slug));
-  if (!match) {
+  return titles.find((exhibition) => slugify(exhibition.spanishTitle) === decodeURIComponent(slug))?._id;
+}
+
+export async function generateMetadata({ params }: PageProps<"/[locale]/exhibiciones/[slug]">) {
+  const [{ slug }, locale] = await Promise.all([params, getLocale()]);
+  const id = await findExhibitionId(slug);
+  if (!id) {
+    return shareMetadata({ page: "exhibitions" });
+  }
+  // stega off: edit markers must never end up in <head>.
+  const { data: exhibition } = (await sanityFetch({
+    query: EXHIBITION_SHARE_QUERY,
+    params: { id, locale },
+    stega: false,
+  })) as { data: { title?: string; image?: ShareImage | null } | null };
+  return shareMetadata({ page: "exhibitions", image: exhibition?.image, title: exhibition?.title });
+}
+
+export default async function ExhibicionPage({ params }: PageProps<"/[locale]/exhibiciones/[slug]">) {
+  const [{ slug }, locale, t] = await Promise.all([params, getLocale(), getTranslations("ExhibicionPage")]);
+
+  const id = await findExhibitionId(slug);
+  if (!id) {
     notFound();
   }
 
   const { data: exhibition } = (await sanityFetch({
     query: EXHIBITION_QUERY,
-    params: { id: match._id, locale },
+    params: { id, locale },
   })) as { data: ExhibitionDetail | null };
   if (!exhibition) {
     notFound();

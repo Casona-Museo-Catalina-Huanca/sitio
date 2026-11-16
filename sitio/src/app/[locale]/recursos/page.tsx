@@ -9,6 +9,7 @@ import FileLinks from "@/src/components/file-links";
 import { SectionHeading, SubsectionHeading } from "@/src/components/headings";
 import WorkshopBox from "@/src/components/workshop-box";
 import JumpLinks from "@/src/components/jump-links";
+import { shareMetadata } from "@/src/sanity/share";
 
 const PAGE_QUERY = defineQuery(
   `*[_id == "resourcesPage"][0]{ ${CAROUSEL_PROJECTION}, "workshopsIntro": ${localized("workshopsIntro")}, floriachaVideo, "floriachaDescription": ${localized("floriachaDescription")}, "intro": ${localized("intro")} }`
@@ -47,6 +48,10 @@ const JUMP_SECTIONS = [
 function workshopCategory(workshop: Workshop): WorkshopCategory | undefined {
   const category = stegaClean(workshop.category);
   return category && category in WORKSHOP_CATEGORY_COLORS ? (category as WorkshopCategory) : undefined;
+}
+
+export function generateMetadata() {
+  return shareMetadata({ page: "resources" });
 }
 
 export default async function RecursosPage() {
