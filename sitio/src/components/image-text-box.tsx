@@ -2,7 +2,8 @@ import { Image } from "next-sanity/image";
 import AudioPlayer from "@/src/components/audio-player";
 import BoxImageCarousel from "@/src/components/box-image-carousel";
 
-export default function ImageTextBox({ title, description, images = [], audioUrl }: ImageTextBoxProps) {
+export default function ImageTextBox({ title, hideTitle = false, description, images = [], audioUrl }: ImageTextBoxProps) {
+  const showTitle = Boolean(title) && !hideTitle;
   return (
     <div className="bg-white text-dark">
       {images.length > 1 ? (
@@ -21,15 +22,17 @@ export default function ImageTextBox({ title, description, images = [], audioUrl
           />
         )
       )}
-      <div className="p-3">
-        {title && <div className="text-uppercase mb-2">{title}</div>}
-        {description && <div style={{ whiteSpace: "pre-line" }}>{description}</div>}
-        {audioUrl && (
-          <div className="mt-3">
-            <AudioPlayer src={audioUrl} label={title} />
-          </div>
-        )}
-      </div>
+      {(showTitle || description || audioUrl) && (
+        <div className="p-3">
+          {showTitle && <div className="text-uppercase mb-2">{title}</div>}
+          {description && <div style={{ whiteSpace: "pre-line" }}>{description}</div>}
+          {audioUrl && (
+            <div className={showTitle || description ? "mt-3" : undefined}>
+              <AudioPlayer src={audioUrl} label={title} />
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }

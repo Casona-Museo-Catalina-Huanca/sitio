@@ -78,7 +78,9 @@ interface BoxImage {
 }
 
 interface ImageTextBoxProps {
+  // Still used as the photos' alt text and the audio player's label when hidden.
   title: string;
+  hideTitle?: boolean;
   description?: string;
   images?: BoxImage[];
   audioUrl?: string;
@@ -240,6 +242,7 @@ interface ExhibitionArtifact {
   description?: string;
   images?: SanityBoxImage[] | null;
   audioUrl?: string | null;
+  hideTitle?: boolean | null;
   // At most one subsection _key per exhibition the artifact is in.
   subsectionKeys?: string[] | null;
 }

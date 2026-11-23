@@ -20,7 +20,7 @@ const EXHIBITION_TITLES_QUERY = defineQuery(
 // The filter runs on the references before dereferencing, so unpublished, deleted or untitled artifacts are dropped
 // rather than coming back as nulls.
 const EXHIBITION_QUERY = defineQuery(
-  `*[_id == $id][0]{ "title": ${localized("title")}, "description": ${localized("description")}, "worksPdf": worksPdf{ "name": ${localized("name")}, "url": file.asset->url }, "subsections": subsections[defined(title[language == "es"][0].value)]{ _key, "title": ${localized("title")}, "description": ${localized("description")} }, "artifacts": artifacts[defined(@->title[language == "es"][0].value)]->{ _id, "title": ${localized("title")}, "description": ${localized("description")}, "images": images[]${BOX_IMAGE_PROJECTION}, "audioUrl": audio.asset->url, subsectionKeys } }`
+  `*[_id == $id][0]{ "title": ${localized("title")}, "description": ${localized("description")}, "worksPdf": worksPdf{ "name": ${localized("name")}, "url": file.asset->url }, "subsections": subsections[defined(title[language == "es"][0].value)]{ _key, "title": ${localized("title")}, "description": ${localized("description")} }, "artifacts": artifacts[defined(@->title[language == "es"][0].value)]->{ _id, "title": ${localized("title")}, "description": ${localized("description")}, "images": images[]${BOX_IMAGE_PROJECTION}, "audioUrl": audio.asset->url, hideTitle, subsectionKeys } }`
 );
 
 // Same photo as the exhibition's box on the Exhibiciones page.
@@ -91,6 +91,7 @@ export default async function ExhibicionPage({ params }: PageProps<"/[locale]/ex
     <ImageTextBox
       key={artifact._id}
       title={artifact.title}
+      hideTitle={artifact.hideTitle ?? false}
       description={artifact.description}
       images={(artifact.images ?? []).map(toBoxImage).filter((image) => image !== undefined)}
       audioUrl={artifact.audioUrl ?? undefined}

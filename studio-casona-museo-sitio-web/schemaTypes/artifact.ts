@@ -1,5 +1,5 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
-import {spanishValue} from './localized'
+import {requireSpanish, spanishValue} from './localized'
 import {instructionsField} from './instructions'
 import {ArtifactExhibitionsInput} from './exhibitionInputs'
 
@@ -13,7 +13,18 @@ export const artifact = defineType({
     defineField({
       name: 'title',
       title: 'Nombre del artefacto',
+      description:
+        'Llénelo siempre, aunque oculte el nombre. Sin nombre, el artefacto no aparece en la página web.',
       type: 'internationalizedArrayString',
+      validation: (Rule) => Rule.custom(requireSpanish),
+    }),
+    defineField({
+      name: 'hideTitle',
+      title: 'Ocultar el nombre en la página web',
+      description:
+        'Opcional. Si lo marca, la página web no muestra el nombre del artefacto, solo la foto.',
+      type: 'boolean',
+      initialValue: false,
     }),
     defineField({
       name: 'images',

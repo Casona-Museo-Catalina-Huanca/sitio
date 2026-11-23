@@ -13,7 +13,7 @@ export default function PhotoCarousel({
     <Carousel>
       {slides.map(({ key, images, caption }, slideIndex) => (
         <Carousel.Item key={key}>
-          <div className="d-flex w-100" style={{ height: "350px" }}>
+          <div className="d-flex w-100" style={{ height: "370px" }}>
             {images.map(({ key, src, position, blurDataURL }) => (
               <div key={key} className="position-relative flex-fill h-100">
                 <Image
