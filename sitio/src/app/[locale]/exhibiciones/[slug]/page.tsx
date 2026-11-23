@@ -3,6 +3,7 @@ import { defineQuery, stegaClean } from "next-sanity";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Col, Row } from "react-bootstrap";
 import { Link } from "@/src/i18n/navigation";
+import FileLinks from "@/src/components/file-links";
 import ImageTextBox from "@/src/components/image-text-box";
 import JumpLinks from "@/src/components/jump-links";
 import { SectionHeading } from "@/src/components/headings";
@@ -19,7 +20,7 @@ const EXHIBITION_TITLES_QUERY = defineQuery(
 // The filter runs on the references before dereferencing, so unpublished, deleted or untitled artifacts are dropped
 // rather than coming back as nulls.
 const EXHIBITION_QUERY = defineQuery(
-  `*[_id == $id][0]{ "title": ${localized("title")}, "description": ${localized("description")}, "subsections": subsections[defined(title[language == "es"][0].value)]{ _key, "title": ${localized("title")}, "description": ${localized("description")} }, "artifacts": artifacts[defined(@->title[language == "es"][0].value)]->{ _id, "title": ${localized("title")}, "description": ${localized("description")}, "images": images[]${BOX_IMAGE_PROJECTION}, "audioUrl": audio.asset->url, subsectionKeys } }`
+  `*[_id == $id][0]{ "title": ${localized("title")}, "description": ${localized("description")}, "worksPdf": worksPdf{ "name": ${localized("name")}, "url": file.asset->url }, "subsections": subsections[defined(title[language == "es"][0].value)]{ _key, "title": ${localized("title")}, "description": ${localized("description")} }, "artifacts": artifacts[defined(@->title[language == "es"][0].value)]->{ _id, "title": ${localized("title")}, "description": ${localized("description")}, "images": images[]${BOX_IMAGE_PROJECTION}, "audioUrl": audio.asset->url, subsectionKeys } }`
 );
 
 // Same photo as the exhibition's box on the Exhibiciones page.
@@ -124,6 +125,15 @@ export default async function ExhibicionPage({ params }: PageProps<"/[locale]/ex
               <h2 className="h1 text-uppercase text-dark mb-0">{exhibition.title}</h2>
             </div>
             {exhibition.description && <div style={{ whiteSpace: "pre-line" }}>{exhibition.description}</div>}
+            {exhibition.worksPdf?.url && exhibition.worksPdf.name && (
+              <div className="bg-white px-3 py-2 mt-3 d-flex align-items-center gap-3">
+                <div className="fs-5 d-flex align-items-center flex-grow-1" style={{ minWidth: 0 }}>
+                  <i className="bi bi-file-earmark-text me-2" aria-hidden="true" />
+                  {exhibition.worksPdf.name}
+                </div>
+                <FileLinks url={exhibition.worksPdf.url} downloadLabel={t("download")} openLabel={t("open")} />
+              </div>
+            )}
           </div>
           <JumpLinks links={jumpLinks} inline />
           {ungrouped.map(renderArtifact)}

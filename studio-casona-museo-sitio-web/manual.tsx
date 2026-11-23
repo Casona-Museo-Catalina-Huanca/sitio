@@ -30,6 +30,7 @@ const SECTIONS: UsageManualSection[] = [
       'La sección Floriacha y Santucha está en "Editar las páginas", en la página Recursos educativos. Ahí se pone el enlace del video de YouTube y el texto que va debajo. La sección no aparece en la página web hasta que tenga un video o un texto.',
       'Una exhibición es una lista de artefactos. Primero suba cada artefacto en "Artefactos". Después, en "Exhibiciones", elija qué artefactos van en cada exhibición y en qué orden.',
       'Una exhibición puede dividirse en secciones. Agréguelas en "Secciones" dentro de la exhibición y ordénelas arrastrándolas. Cada sección tiene un nombre y, si quiere, una descripción que aparece debajo del nombre. Después, en cada artefacto, elija su sección debajo del nombre de la exhibición.',
+      'En la exhibición "Pinacoteca de Guillermo Guzmán Manzaneda" puede subir un PDF sobre su obra en "Documento sobre la obra" y escribir el nombre que se ve en la página. Aparece debajo de la descripción para descargarlo o abrirlo.',
       'Un artefacto puede tener varias fotos. La página web las muestra una tras otra, con flechas para pasarlas.',
       '"Configuración del sitio" tiene la descripción de la página que muestran Google y las redes sociales. Casi nunca hace falta cambiarla.',
       'En "Configuración del sitio" también puede elegir la foto que se ve al enviar el enlace de cada página por WhatsApp o redes sociales. El enlace de una exhibición usa su propia foto de portada.',

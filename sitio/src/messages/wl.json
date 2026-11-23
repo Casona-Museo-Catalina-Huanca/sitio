@@ -82,7 +82,9 @@
     "en": "English"
   },
   "ExhibicionPage": {
-    "back": "TODO: Volver a exhibiciones"
+    "back": "TODO: Volver a exhibiciones",
+    "download": "TODO: descargar",
+    "open": "TODO: abrir"
   },
   "JumpLinks": {
     "heading": "TODO: Saltar a"

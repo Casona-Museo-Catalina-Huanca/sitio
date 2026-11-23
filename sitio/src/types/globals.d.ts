@@ -247,6 +247,8 @@ interface ExhibitionArtifact {
 interface ExhibitionDetail {
   title: string;
   description?: string;
+  // Only set on the Guillermo Guzmán Manzaneda exhibition.
+  worksPdf?: { name?: string | null; url?: string | null } | null;
   subsections?: { _key: string; title: string; description?: string | null }[] | null;
   artifacts?: ExhibitionArtifact[] | null;
 }
