@@ -7,7 +7,9 @@ import { Col, Row } from "react-bootstrap";
 import HomePageContent from "@/src/components/home-page-content";
 import FileLinks from "@/src/components/file-links";
 import { SectionHeading } from "@/src/components/headings";
+import YoutubeVideo from "@/src/components/youtube-video";
 import { shareMetadata } from "@/src/sanity/share";
+import { youtubeVideoId } from "@/src/sanity/youtube";
 
 const section = (field: string) =>
   `"${field}": ${field}{ "heading": ${localized("heading")}, "body": ${localized("body")} }`;
@@ -19,7 +21,8 @@ const HOME_QUERY = defineQuery(
     ${section("mission")},
     ${section("vision")},
     ${section("about")},
-    "legendUrl": legend.asset->url
+    "legendUrl": legend.asset->url,
+    "video": video{ "heading": ${localized("heading")}, "body": ${localized("body")}, url }
   }`
 );
 
@@ -35,6 +38,8 @@ export default async function Home() {
   ]);
 
   const slides = toCarouselSlides(page?.carousel);
+  const video = page?.video;
+  const videoId = youtubeVideoId(video?.url);
 
   return (
     <div className="text-dark mt-2">
@@ -72,6 +77,17 @@ export default async function Home() {
                         {t("legend")}
                       </div>
                       <FileLinks url={page.legendUrl} downloadLabel={t("download")} openLabel={t("open")} />
+                    </div>
+                  )}
+                </div>
+              )}
+              {(video?.heading || video?.body || videoId) && (
+                <div>
+                  {video?.heading && <SectionHeading>{video.heading}</SectionHeading>}
+                  {video?.body && <PortableText value={video.body} />}
+                  {videoId && (
+                    <div className="mt-3">
+                      <YoutubeVideo videoId={videoId} title={video?.heading ?? t("video")} />
                     </div>
                   )}
                 </div>

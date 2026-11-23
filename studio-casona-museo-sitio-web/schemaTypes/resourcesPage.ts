@@ -1,6 +1,7 @@
 import {defineField, defineType} from 'sanity'
 import {pageInstructionsField} from './instructions'
 import {carouselField} from './carousel'
+import {youtubeField} from './youtube'
 
 export const resourcesPage = defineType({
   name: 'resourcesPage',
@@ -18,23 +19,11 @@ export const resourcesPage = defineType({
     }),
     // The Floriacha y Santucha section, between the workshops and the downloadable resources.
     // The site hides the section while both fields are empty.
-    defineField({
-      name: 'floriachaVideo',
-      title: 'Video de Floriacha y Santucha',
-      description:
-        'El enlace del video en YouTube. Para copiarlo: abra el video en YouTube, haga clic en "Compartir" y después en "Copiar".',
-      type: 'url',
-      validation: (Rule) =>
-        Rule.custom((value: string | undefined) =>
-          !value || /(youtube\.com|youtu\.be)\//.test(value)
-            ? true
-            : 'Este enlace no es de YouTube. Copie el enlace desde el botón "Compartir" del video.',
-        ),
-    }),
+    youtubeField('floriachaVideo', 'Video de Floriacha y Santucha'),
     defineField({
       name: 'floriachaDescription',
       title: 'Descripción de Floriacha y Santucha',
-      description: 'El texto que aparece debajo del video.',
+      description: 'El texto que aparece arriba del video.',
       type: 'internationalizedArrayText',
     }),
     // Kept under its old name "intro" so the text already written isn't lost.

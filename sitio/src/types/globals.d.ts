@@ -54,6 +54,12 @@ interface FileLinksProps {
   openLabel: string;
 }
 
+interface YoutubeVideoProps {
+  videoId: string;
+  // The iframe's accessible name.
+  title: string;
+}
+
 interface SectionHeadingProps {
   id?: string;
   children: import("react").ReactNode;
@@ -142,6 +148,7 @@ interface HomePage {
   vision?: { heading?: string; body?: import("next-sanity").PortableTextBlock[] } | null;
   about?: { heading?: string; body?: import("next-sanity").PortableTextBlock[] } | null;
   legendUrl?: string | null;
+  video?: { heading?: string; body?: import("next-sanity").PortableTextBlock[]; url?: string } | null;
 }
 
 interface ResourcesPage {

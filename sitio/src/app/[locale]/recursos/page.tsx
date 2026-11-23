@@ -9,7 +9,9 @@ import FileLinks from "@/src/components/file-links";
 import { SectionHeading, SubsectionHeading } from "@/src/components/headings";
 import WorkshopBox from "@/src/components/workshop-box";
 import JumpLinks from "@/src/components/jump-links";
+import YoutubeVideo from "@/src/components/youtube-video";
 import { shareMetadata } from "@/src/sanity/share";
+import { youtubeVideoId } from "@/src/sanity/youtube";
 
 const PAGE_QUERY = defineQuery(
   `*[_id == "resourcesPage"][0]{ ${CAROUSEL_PROJECTION}, "workshopsIntro": ${localized("workshopsIntro")}, floriachaVideo, "floriachaDescription": ${localized("floriachaDescription")}, "intro": ${localized("intro")} }`
@@ -64,22 +66,7 @@ export default async function RecursosPage() {
   ]);
   const slides = toCarouselSlides(page?.carousel);
 
-  // Accepts youtube.com/watch?v=…, youtu.be/…, and youtube.com/shorts/…, /embed/… or /live/… links.
-  let floriachaVideoId: string | undefined;
-  const floriachaVideo = stegaClean(page?.floriachaVideo);
-  if (floriachaVideo) {
-    try {
-      const url = new URL(floriachaVideo);
-      const host = url.hostname.replace(/^(www\.|m\.)/, "");
-      if (host === "youtu.be") {
-        floriachaVideoId = url.pathname.slice(1) || undefined;
-      } else if (host === "youtube.com") {
-        floriachaVideoId = url.searchParams.get("v") ?? url.pathname.match(/^\/(?:shorts|embed|live)\/([^/]+)/)?.[1];
-      }
-    } catch {
-      // Not a valid URL: the section shows without a video.
-    }
-  }
+  const floriachaVideoId = youtubeVideoId(page?.floriachaVideo);
   const showFloriacha = Boolean(floriachaVideoId || page?.floriachaDescription);
   const jumpLinks = JUMP_SECTIONS.filter((section) => section.id !== FLORIACHA_SECTION_ID || showFloriacha).map(
     (section) => ({ id: section.id, label: t(section.labelKey) })
@@ -138,21 +125,8 @@ export default async function RecursosPage() {
           <Row className="justify-content-center">
             <Col lg={9} xl={7} className="d-flex flex-column gap-4 mb-4">
               <SectionHeading id={FLORIACHA_SECTION_ID}>{t("floriachaHeading")}</SectionHeading>
-              {/* youtube.com rather than youtube-nocookie.com, whose player stayed black in some browsers.
-                  rel=0 keeps the suggestions after the video to the museum's own channel. */}
-              {floriachaVideoId && (
-                <div className="ratio ratio-16x9">
-                  <iframe
-                    src={`https://www.youtube.com/embed/${encodeURIComponent(floriachaVideoId)}?rel=0`}
-                    title={t("jumpLinks.floriacha")}
-                    allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    allowFullScreen
-                    className="border-0"
-                  />
-                </div>
-              )}
               {page?.floriachaDescription && <div>{page.floriachaDescription}</div>}
+              {floriachaVideoId && <YoutubeVideo videoId={floriachaVideoId} title={t("jumpLinks.floriacha")} />}
             </Col>
           </Row>
         )}
