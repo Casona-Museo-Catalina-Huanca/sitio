@@ -114,11 +114,16 @@ export default async function VisitarPage() {
               <div className="d-flex flex-column gap-2">
                 {page?.hours?.length ? (
                   <InfoBlock icon="bi-clock-fill" header={t("hoursHeading")}>
-                    {page.hours.map((entry) => (
-                      <LabeledLine key={entry._key} label={entry.place}>
-                        {entry.schedule}
-                      </LabeledLine>
-                    ))}
+                    {/* With only the museum's schedule there's nothing to tell apart, so it goes without its label. */}
+                    {page.hours.length === 1 ? (
+                      <div style={{ whiteSpace: "pre-line" }}>{page.hours[0].schedule}</div>
+                    ) : (
+                      page.hours.map((entry) => (
+                        <LabeledLine key={entry._key} label={entry.place}>
+                          {entry.schedule}
+                        </LabeledLine>
+                      ))
+                    )}
                   </InfoBlock>
                 ) : null}
                 {page?.admissionPrices?.length ? (

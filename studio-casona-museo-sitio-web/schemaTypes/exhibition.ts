@@ -1,9 +1,6 @@
-import {defineArrayMember, defineField, defineType, getPublishedId} from 'sanity'
+import {defineArrayMember, defineField, defineType} from 'sanity'
 import {requireSpanish, spanishValue} from './localized'
 import {instructionsField} from './instructions'
-
-// The works PDF field only shows on this exhibition.
-const GUZMAN_EXHIBITION_ID = '744158e2-5dcf-4feb-9062-3d907577755f'
 
 export const exhibition = defineType({
   name: 'exhibition',
@@ -23,29 +20,6 @@ export const exhibition = defineType({
       name: 'description',
       title: 'Descripción',
       type: 'internationalizedArrayText',
-    }),
-    defineField({
-      name: 'worksPdf',
-      title: 'Documento sobre la obra',
-      description: 'Opcional. Aparece debajo de la descripción para descargarlo o abrirlo.',
-      type: 'object',
-      hidden: ({document}) => getPublishedId(String(document?._id ?? '')) !== GUZMAN_EXHIBITION_ID,
-      fields: [
-        defineField({
-          name: 'name',
-          title: 'Nombre del documento',
-          description: 'El texto que se ve en la página web.',
-          type: 'internationalizedArrayString',
-          validation: (Rule) => Rule.custom(requireSpanish),
-        }),
-        defineField({
-          name: 'file',
-          title: 'Archivo',
-          description: 'Use un archivo .pdf.',
-          type: 'file',
-          options: {accept: 'application/pdf'},
-        }),
-      ],
     }),
     // Shown in the exhibitions list; the site falls back to the first artifact's image.
     defineField({
@@ -96,6 +70,28 @@ export const exhibition = defineType({
             select: {title: 'title'},
             prepare: ({title}) => ({title: spanishValue(title) || 'Sección sin nombre'}),
           },
+        }),
+      ],
+    }),
+    defineField({
+      name: 'worksPdf',
+      title: 'Documento sobre la obra',
+      description:
+        'Solo para la exhibición "Pinacoteca de Guillermo Guzmán Manzaneda". Déjelo vacío en las demás exhibiciones.',
+      type: 'object',
+      fields: [
+        defineField({
+          name: 'name',
+          title: 'Nombre del documento',
+          description: 'El texto que se ve en la página web.',
+          type: 'internationalizedArrayString',
+        }),
+        defineField({
+          name: 'file',
+          title: 'Archivo',
+          description: 'Use un archivo .pdf.',
+          type: 'file',
+          options: {accept: 'application/pdf'},
         }),
       ],
     }),

@@ -22,7 +22,7 @@ export default function ImageTextBox({ title, description, images = [], audioUrl
         )
       )}
       <div className="p-3">
-        <div className="text-uppercase mb-2">{title}</div>
+        {title && <div className="text-uppercase mb-2">{title}</div>}
         {description && <div style={{ whiteSpace: "pre-line" }}>{description}</div>}
         {audioUrl && (
           <div className="mt-3">
