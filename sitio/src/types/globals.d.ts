@@ -38,8 +38,8 @@ interface CarouselSlide {
 interface PhotoCarouselProps {
   slides: CarouselSlide[];
   alt: string;
-  // Called once for each photo on the first slide when it finishes loading.
-  onFirstSlideImageLoad?: () => void;
+  // Called once, when every photo on the first slide has loaded.
+  onFirstSlideLoad?: () => void;
 }
 
 interface HomePageContentProps {

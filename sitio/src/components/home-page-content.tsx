@@ -12,8 +12,7 @@ export default function HomePageContent({
   alt,
   children,
 }: HomePageContentProps) {
-  const firstSlideImageCount = slides[0]?.images.length ?? 0;
-  const [loadedCount, setLoadedCount] = useState(0);
+  const [firstSlideLoaded, setFirstSlideLoaded] = useState(slides.length === 0);
   const [timedOut, setTimedOut] = useState(false);
 
   useEffect(() => {
@@ -21,7 +20,7 @@ export default function HomePageContent({
     return () => clearTimeout(timer);
   }, []);
 
-  const ready = timedOut || loadedCount >= firstSlideImageCount;
+  const ready = timedOut || firstSlideLoaded;
 
   return (
     <div className={`fade ${ready ? "show" : ""}`}>
@@ -29,7 +28,7 @@ export default function HomePageContent({
         <PhotoCarousel
           slides={slides}
           alt={alt}
-          onFirstSlideImageLoad={() => setLoadedCount((count) => count + 1)}
+          onFirstSlideLoad={() => setFirstSlideLoaded(true)}
         />
       )}
       {children}
